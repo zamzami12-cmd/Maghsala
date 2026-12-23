@@ -96,7 +96,7 @@ th.unpaid-th{background:#C62828 !important;color:#fff}
 
 <div class="wrap">
 <h1 data-t="title">🚗 مغسلة السيارات</h1>
-<div class="sub" data-t="subtitle">تليفون واحد - شغال على تليفونين</div>
+<div class="sub" data-t="subtitle">تليفون واحد - مباشر من السحابة</div>
 
 <div class="topnav">
 <button id="mt2" onclick="goMain(2)"><span data-t="today">🧾 اليوم</span></button>
@@ -114,6 +114,7 @@ th.unpaid-th{background:#C62828 !important;color:#fff}
 <div class="count-box"><b id="todayCount">0</b><span data-t="todayCars">🚗 اليوم</span></div>
 <div class="count-box"><b id="allTotal">0</b><span data-t="allMoney">💰 الإجمالي</span></div>
 </div>
+<div style="text-align:center"><button onclick="forceSync()" style="padding:8px 16px;border:0;border-radius:99px;background:#FFD54F;font-weight:900">🔄 مزامنة الآن - لو الأرقام مختلفة</button></div>
 
 <div id="main1">
 <div class="progress" id="prog"><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
@@ -319,14 +320,12 @@ th.unpaid-th{background:#C62828 !important;color:#fff}
 <b>📋 استيراد من اللصق - لو النسخة اتبعتت حروف في واتساب:</b>
 <textarea id="pasteBackup" rows="4" placeholder="الصق هنا الحروف اللي اتبعتت في واتساب اللي بتبدأ بـ [{ ..." style="font-size:11px;margin-top:8px"></textarea>
 <button onclick="importFromPaste()" style="width:100%;padding:14px;border:0;border-radius:12px;background:#EF6C00;color:#fff;font-size:18px;font-weight:900;margin-top:6px">📥 استيراد من اللصق</button>
-<div style="font-size:12px;color:#666;margin-top:4px">انسخ رسالة الواتساب كلها والصقها هنا</div>
 </div>
 <div class="card" id="backupBox" hidden>
 <b>📋 نسخة للنسخ - اضغط وانسخ الكل:</b>
 <textarea id="backupText" rows="4" readonly onclick="this.select()" style="font-size:11px;margin-top:8px"></textarea>
 <button onclick="copyBackup()" style="width:100%;padding:12px;border:0;border-radius:12px;background:#1565C0;color:#fff;font-weight:900;margin-top:6px">📋 نسخ الكل</button>
 </div>
-<div class="card" style="background:#E8F5E9;text-align:center;font-size:13px">☁️ التخزين موحد في السحابة - التليفونين = تليفون واحد<br>لو النت قطع، البيانات بتتحفظ وتترفع أول ما النت يرجع</div>
 </div>
 
 </div>
@@ -343,15 +342,15 @@ const firebaseConfig = {
 };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
-db.enablePersistence({synchronizeTabs:true}).catch(()=>{});
+// بدون Persistence - قراءة مباشرة من السحابة عشان التليفونين يبقوا واحد
 let cloudReady = false;
 
 let curLang = localStorage.getItem('washLang') || 'ar';
 let todayFilter='all'; let custFilter='all'; let tableFilter='all';
 let T = {
-ar:{new:'➕ جديد',title:'🚗 مغسلة السيارات',subtitle:'تليفون واحد - شغال على تليفونين',today:'🧾 اليوم',customers:'👥 العملاء',monthly:'📅 شهري',yearly:'📊 سنوي',custData:'📋 بيانات العملاء',todayCars:'🚗 اليوم',allMoney:'💰 الإجمالي',enterPhone:'📞 أدخل رقم العميل',oldCust:'✅ عميل سابق',newCust:'🆕 عميل جديد',custCarPage:'👤 بيانات العميل والسيارة',custName:'👤 اسم العميل',optional:'(اختياري)',custNamePh:'مثال: محمد',carModel:'🚙 موديل السيارة',pressBelow:'- اضغط على الزر بالأسفل 👇',chooseCar:'اضغط هنا - اختر السيارة من القائمة',searchCar:'🔍 ابحث باسم السيارة...',carType:'نوع السيارة',sedan:'🚗 سيدان',suv:'🚙 جيب',pickup:'🛻 بيك أب',van:'🚐 فان',other:'❓ أخرى',plateTitle:'🔢 لوحة السيارة',plateNum:'1️⃣ رقم اللوحة',plateCity:'2️⃣ مدينة اللوحة',sharjah:'الشارقة',dubai:'دبي',abudhabi:'أبوظبي',ajman:'عجمان',rak:'رأس الخيمة',fujairah:'الفجيرة',uaq:'أم القيوين',alain:'العين',plateCat:'3️⃣ فئة اللوحة',letters:'🔤 حروف',numbers:'🔢 أرقام',selected:'المختار:',skip:'تخطي ⏭️ - غير مهم',washType:'🧽 نوع الغسيل',wash1:'🚿 غسيل عادي',wash2:'🧽 غسيل كامل',wash3:'✨ تلميع',wash4:'🪑 + 🚿 داخلي وخارجي',wash5:'⚙️ غسيل محرك',amountPay:'💰 المبلغ والدفع',amount:'💰 المبلغ',photoCar:'📸 تصوير السيارة',pressPhoto:'اضغط هنا للتصوير',cameraOpen:'ستفتح الكاميرا',skipPhoto:'تخطي الصورة ⏭️',confirm:'✅ تأكيد قبل الحفظ',save:'✅ حفظ',back:'⬅️ رجوع',next:'التالي ➡️',searchByPhone:'🔍 البحث برقم العميل',monthlyTable:'📅 الجدول الشهري - جميع الأيام',chooseMonth:'اختر الشهر',yearlyTable:'📊 الجدول السنوي - جميع الأشهر',chooseYear:'اختر السنة',mostWanted:'🏆 الفئات الأكثر طلباً',custTableTitle:'📋 جدول بيانات العملاء',sorted:'مرتب من الأعلى دفعاً - والغير مدفوع باللون الأحمر',backup:'💾 حفظ نسخة',import:'📤 استيراد',paid:'مدفوع',unpaid:'غير مدفوع',all:'الكل',only:'فقط',
+ar:{new:'➕ جديد',title:'🚗 مغسلة السيارات',subtitle:'تليفون واحد - مباشر من السحابة',today:'🧾 اليوم',customers:'👥 العملاء',monthly:'📅 شهري',yearly:'📊 سنوي',custData:'📋 بيانات العملاء',todayCars:'🚗 اليوم',allMoney:'💰 الإجمالي',enterPhone:'📞 أدخل رقم العميل',oldCust:'✅ عميل سابق',newCust:'🆕 عميل جديد',custCarPage:'👤 بيانات العميل والسيارة',custName:'👤 اسم العميل',optional:'(اختياري)',custNamePh:'مثال: محمد',carModel:'🚙 موديل السيارة',pressBelow:'- اضغط على الزر بالأسفل 👇',chooseCar:'اضغط هنا - اختر السيارة من القائمة',searchCar:'🔍 ابحث باسم السيارة...',carType:'نوع السيارة',sedan:'🚗 سيدان',suv:'🚙 جيب',pickup:'🛻 بيك أب',van:'🚐 فان',other:'❓ أخرى',plateTitle:'🔢 لوحة السيارة',plateNum:'1️⃣ رقم اللوحة',plateCity:'2️⃣ مدينة اللوحة',sharjah:'الشارقة',dubai:'دبي',abudhabi:'أبوظبي',ajman:'عجمان',rak:'رأس الخيمة',fujairah:'الفجيرة',uaq:'أم القيوين',alain:'العين',plateCat:'3️⃣ فئة اللوحة',letters:'🔤 حروف',numbers:'🔢 أرقام',selected:'المختار:',skip:'تخطي ⏭️ - غير مهم',washType:'🧽 نوع الغسيل',wash1:'🚿 غسيل عادي',wash2:'🧽 غسيل كامل',wash3:'✨ تلميع',wash4:'🪑 + 🚿 داخلي وخارجي',wash5:'⚙️ غسيل محرك',amountPay:'💰 المبلغ والدفع',amount:'💰 المبلغ',photoCar:'📸 تصوير السيارة',pressPhoto:'اضغط هنا للتصوير',cameraOpen:'ستفتح الكاميرا',skipPhoto:'تخطي الصورة ⏭️',confirm:'✅ تأكيد قبل الحفظ',save:'✅ حفظ',back:'⬅️ رجوع',next:'التالي ➡️',searchByPhone:'🔍 البحث برقم العميل',monthlyTable:'📅 الجدول الشهري - جميع الأيام',chooseMonth:'اختر الشهر',yearlyTable:'📊 الجدول السنوي - جميع الأشهر',chooseYear:'اختر السنة',mostWanted:'🏆 الفئات الأكثر طلباً',custTableTitle:'📋 جدول بيانات العملاء',sorted:'مرتب من الأعلى دفعاً - والغير مدفوع باللون الأحمر',backup:'💾 حفظ نسخة',import:'📤 استيراد',paid:'مدفوع',unpaid:'غير مدفوع',all:'الكل',only:'فقط',
 steps:['1️⃣ رقم العميل','2️⃣ بيانات العميل والسيارة','3️⃣ لوحة السيارة','4️⃣ نوع الغسيل','5️⃣ المبلغ والدفع','6️⃣ تصوير السيارة','7️⃣ تأكيد وحفظ'],dir:'درهم',noName:'بدون اسم',lastVisit:'آخر زيارة',noWashToday:'لا يوجد غسيل اليوم',noCust:'لا يوجد عملاء',noData:'لا توجد بيانات',delConfirm:'حذف؟',saved:'✅ تم الحفظ - ظهر في التليفونين',enterPhoneFirst:'أدخل رقم العميل أولاً',enterAmount:'أدخل المبلغ',invalidFile:'ملف غير صحيح',replaceAll:'استبدال جميع البيانات؟',imported:'تم الاستيراد',corrupt:'ملف تالف',photoBig:'الصورة كبيرة',day:'يوم',month:'شهر',count:'🚗 العدد',total:'💰 الإجمالي',phone:'📞 الهاتف',name:'👤 الاسم',plate:'🔢 اللوحة',plateCatCol:'🏷️ فئة اللوحة',city:'🏙️ مدينة اللوحة',last:'📅 آخر زيارة',newWashFor:'➕ غسيل جديد لهذا الرقم',totalMonth:'إجمالي شهر',totalYear:'إجمالي سنة',carsCount:'سيارة',numCust:'عدد العملاء',totalWashes:'إجمالي الغسيلات',copied:'✅ اتنسخ - الصقه في واتساب'},
-en:{new:'➕ New',title:'🚗 Car Wash',subtitle:'One phone - working on two phones',today:'🧾 Today',customers:'👥 Customers',monthly:'📅 Monthly',yearly:'📊 Yearly',custData:'📋 Customer Data',todayCars:'🚗 Today',allMoney:'💰 Total',enterPhone:'📞 Enter Customer Phone',oldCust:'✅ Returning Customer',newCust:'🆕 New Customer',custCarPage:'👤 Customer & Car Details',custName:'👤 Customer Name',optional:'(Optional)',custNamePh:'e.g. Mohammed',carModel:'🚙 Car Model',pressBelow:'- Press the button below 👇',chooseCar:'Press here - Choose car from list',searchCar:'🔍 Search car name...',carType:'Car Type',sedan:'🚗 Sedan',suv:'🚙 SUV',pickup:'🛻 Pickup',van:'🚐 Van',other:'❓ Other',plateTitle:'🔢 Car Plate',plateNum:'1️⃣ Plate Number',plateCity:'2️⃣ Plate City',sharjah:'Sharjah',dubai:'Dubai',abudhabi:'Abu Dhabi',ajman:'Ajman',rak:'Ras Al Khaimah',fujairah:'Fujairah',uaq:'Umm Al Quwain',alain:'Al Ain',plateCat:'3️⃣ Plate Category',letters:'🔤 Letters',numbers:'🔢 Numbers',selected:'Selected:',skip:'Skip ⏭️ - Not important',washType:'🧽 Wash Type',wash1:'🚿 Regular Wash',wash2:'🧽 Full Wash',wash3:'✨ Polishing',wash4:'🪑 + 🚿 Interior & Exterior',wash5:'⚙️ Engine Wash',amountPay:'💰 Amount & Payment',amount:'💰 Amount',photoCar:'📸 Car Photo',pressPhoto:'Press here to take photo',cameraOpen:'Camera will open',skipPhoto:'Skip Photo ⏭️',confirm:'✅ Confirm Before Saving',save:'✅ Save',back:'⬅️ Back',next:'Next ➡️',searchByPhone:'🔍 Search by Customer Phone',monthlyTable:'📅 Monthly Table - All Days',chooseMonth:'Choose Month',yearlyTable:'📊 Yearly Table - All Months',chooseYear:'Choose Year',mostWanted:'🏆 Most Requested Categories',custTableTitle:'📋 Customer Data Table',sorted:'Sorted by highest payment - Unpaid in red',backup:'💾 Backup',import:'📤 Import',paid:'PAID',unpaid:'UNPAID',all:'All',only:'Only',
+en:{new:'➕ New',title:'🚗 Car Wash',subtitle:'One phone - live from cloud',today:'🧾 Today',customers:'👥 Customers',monthly:'📅 Monthly',yearly:'📊 Yearly',custData:'📋 Customer Data',todayCars:'🚗 Today',allMoney:'💰 Total',enterPhone:'📞 Enter Customer Phone',oldCust:'✅ Returning Customer',newCust:'🆕 New Customer',custCarPage:'👤 Customer & Car Details',custName:'👤 Customer Name',optional:'(Optional)',custNamePh:'e.g. Mohammed',carModel:'🚙 Car Model',pressBelow:'- Press the button below 👇',chooseCar:'Press here - Choose car from list',searchCar:'🔍 Search car name...',carType:'Car Type',sedan:'🚗 Sedan',suv:'🚙 SUV',pickup:'🛻 Pickup',van:'🚐 Van',other:'❓ Other',plateTitle:'🔢 Car Plate',plateNum:'1️⃣ Plate Number',plateCity:'2️⃣ Plate City',sharjah:'Sharjah',dubai:'Dubai',abudhabi:'Abu Dhabi',ajman:'Ajman',rak:'Ras Al Khaimah',fujairah:'Fujairah',uaq:'Umm Al Quwain',alain:'Al Ain',plateCat:'3️⃣ Plate Category',letters:'🔤 Letters',numbers:'🔢 Numbers',selected:'Selected:',skip:'Skip ⏭️ - Not important',washType:'🧽 Wash Type',wash1:'🚿 Regular Wash',wash2:'🧽 Full Wash',wash3:'✨ Polishing',wash4:'🪑 + 🚿 Interior & Exterior',wash5:'⚙️ Engine Wash',amountPay:'💰 Amount & Payment',amount:'💰 Amount',photoCar:'📸 Car Photo',pressPhoto:'Press here to take photo',cameraOpen:'Camera will open',skipPhoto:'Skip Photo ⏭️',confirm:'✅ Confirm Before Saving',save:'✅ Save',back:'⬅️ Back',next:'Next ➡️',searchByPhone:'🔍 Search by Customer Phone',monthlyTable:'📅 Monthly Table - All Days',chooseMonth:'Choose Month',yearlyTable:'📊 Yearly Table - All Months',chooseYear:'Choose Year',mostWanted:'🏆 Most Requested Categories',custTableTitle:'📋 Customer Data Table',sorted:'Sorted by highest payment - Unpaid in red',backup:'💾 Backup',import:'📤 Import',paid:'PAID',unpaid:'UNPAID',all:'All',only:'Only',
 steps:['1️⃣ Customer Phone','2️⃣ Customer & Car','3️⃣ Car Plate','4️⃣ Wash Type','5️⃣ Amount & Payment','6️⃣ Car Photo','7️⃣ Confirm & Save'],dir:'AED',noName:'No Name',lastVisit:'Last visit',noWashToday:'No washes today',noCust:'No customers',noData:'No data',delConfirm:'Delete?',saved:'✅ Saved - Appears on both phones',enterPhoneFirst:'Enter customer phone first',enterAmount:'Enter amount',invalidFile:'Invalid file',replaceAll:'Replace all data?',imported:'Imported',corrupt:'Corrupt file',photoBig:'Photo too large',day:'Day',month:'Month',count:'🚗 Count',total:'💰 Total',phone:'📞 Phone',name:'👤 Name',plate:'🔢 Plate',plateCatCol:'🏷️ Plate Category',city:'🏙️ Plate City',last:'📅 Last Visit',newWashFor:'➕ New wash for this number',totalMonth:'Total for month',totalYear:'Total for year',carsCount:'cars',numCust:'Customers',totalWashes:'Total washes',copied:'✅ Copied'}
 };
 function t(k){ return (T[curLang] && T[curLang][k]) || T['ar'][k] || k; }
@@ -376,17 +375,27 @@ function setTableFilter(f){ tableFilter=f; ['fTableAll','fTablePaid','fTableUnpa
 let washes=[]; let curCat='غسيل عادي'; let curPhoto=''; let curPay='كاش'; let curStep=1; let curCatType='letter'; let curPlateCat='A';
 let carList=["Toyota Camry","Toyota Corolla","Toyota Land Cruiser","Toyota Prado","Toyota Hilux","Toyota Yaris","Toyota Avalon","Toyota RAV4","Toyota C-HR","Toyota Fortuner","Nissan Patrol","Nissan Altima","Nissan Sunny","Nissan X-Trail","Nissan Kicks","Nissan Maxima","Nissan Navara","Hyundai Elantra","Hyundai Tucson","Hyundai Sonata","Hyundai Accent","Hyundai Creta","Hyundai Palisade","Kia Sportage","Kia Cerato","Kia Seltos","Kia K5","Kia Sorento","Kia Picanto","Honda Accord","Honda Civic","Honda CR-V","Honda HR-V","Mitsubishi Pajero","Mitsubishi Outlander","Mitsubishi Attrage","Mazda 6","Mazda 3","Mazda CX-5","Chevrolet Tahoe","Chevrolet Captiva","Chevrolet Malibu","GMC Yukon","GMC Sierra","Ford Explorer","Ford F-150","Ford Edge","Ford Mustang","Jeep Wrangler","Jeep Grand Cherokee","Range Rover","Range Rover Sport","Land Rover Defender","Mercedes C-Class","Mercedes E-Class","Mercedes S-Class","Mercedes GLE","Mercedes GLC","BMW X5","BMW X3","BMW 3 Series","BMW 5 Series","Audi A4","Audi A6","Audi Q5","Audi Q7","Lexus LX","Lexus RX","Lexus ES","Lexus GX","Infiniti QX80","Infiniti QX60","Volkswagen Tiguan","Volkswagen Golf","Suzuki Swift","Suzuki Baleno","Suzuki Vitara","Chery Tiggo","Geely Coolray","MG ZS","MG 5","MG HS","Changan CS75","Haval H6","BYD","Tesla Model 3","Tesla Model Y","Other"];
 let filteredCars = carList.slice();
+let unsub=null;
 function startCloud(){
-  db.collection('washes').orderBy('createdAt','asc').onSnapshot(function(snap){
+  if(unsub) unsub();
+  unsub = db.collection('washes').orderBy('createdAt','asc').onSnapshot(function(snap){
     washes = snap.docs.map(d=>d.data());
     let dot=document.getElementById('syncDot');
-    if(dot){ dot.textContent='🟢 تليفون واحد - مربوط'; dot.className='sync-dot on'; }
+    if(dot){ dot.textContent='🟢 تليفون واحد - مربوط - '+washes.length+' غسيل'; dot.className='sync-dot on'; }
     cloudReady=true;
     render();
   }, function(err){
     let dot=document.getElementById('syncDot');
-    if(dot){ dot.textContent='🔴 مش مربوط - افتح Firestore + ارفع على https'; dot.className='sync-dot off'; }
+    if(dot){ dot.textContent='🔴 مش مربوط'; dot.className='sync-dot off'; }
   });
+}
+function forceSync(){
+  // يجيب من السيرفر مباشرة ويتجاهل الكاش
+  db.collection('washes').orderBy('createdAt','asc').get({source:'server'}).then(snap=>{
+    washes = snap.docs.map(d=>d.data());
+    render();
+    alert('تمت المزامنة - العدد: '+washes.length);
+  }).catch(()=>{ startCloud(); });
 }
 function cloudAdd(w){
   db.collection('washes').doc(w.id).set(w).catch(e=>{ alert('مشكلة في النت، حاول تاني'); });
@@ -704,7 +713,6 @@ function importBackup(ev){
 function importFromPaste(){
   let txt=document.getElementById('pasteBackup').value.trim();
   if(!txt){ alert('الصق النسخة الأول'); return; }
-  // لو فيها كلام زيادة من واتساب، خد بس من [ لحد ]
   let start=txt.indexOf('['); let end=txt.lastIndexOf(']');
   if(start>-1 && end>-1) txt=txt.substring(start,end+1);
   try{
