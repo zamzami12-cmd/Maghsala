@@ -312,8 +312,14 @@ th.unpaid-th{background:#C62828 !important;color:#fff}
 </div>
 <div style="display:flex;gap:8px">
 <button onclick="exportBackup()" style="flex:1;padding:12px;border:0;border-radius:12px;background:#6A1B9A;color:#fff;font-weight:900">💾 حفظ نسخة / مشاركة</button>
-<button onclick="document.getElementById('imp').click()" style="flex:1;padding:12px;border:0;border-radius:12px;background:#00897B;color:#fff;font-weight:900" data-t="import">📤 استيراد</button>
+<button onclick="document.getElementById('imp').click()" style="flex:1;padding:12px;border:0;border-radius:12px;background:#00897B;color:#fff;font-weight:900" data-t="import">📤 استيراد ملف</button>
 <input type="file" id="imp" accept=".json,application/json,text/*" hidden onchange="importBackup(event)">
+</div>
+<div class="card">
+<b>📋 استيراد من اللصق - لو النسخة اتبعتت حروف في واتساب:</b>
+<textarea id="pasteBackup" rows="4" placeholder="الصق هنا الحروف اللي اتبعتت في واتساب اللي بتبدأ بـ [{ ..." style="font-size:11px;margin-top:8px"></textarea>
+<button onclick="importFromPaste()" style="width:100%;padding:14px;border:0;border-radius:12px;background:#EF6C00;color:#fff;font-size:18px;font-weight:900;margin-top:6px">📥 استيراد من اللصق</button>
+<div style="font-size:12px;color:#666;margin-top:4px">انسخ رسالة الواتساب كلها والصقها هنا</div>
 </div>
 <div class="card" id="backupBox" hidden>
 <b>📋 نسخة للنسخ - اضغط وانسخ الكل:</b>
@@ -684,9 +690,28 @@ function copyBackup(){
   try{ navigator.clipboard.writeText(txt.value); }catch(e){ document.execCommand('copy'); }
   alert(t('copied'));
 }
+function doImportArray(b){
+  if(!Array.isArray(b)){ alert(t('invalidFile')); return; }
+  if(!confirm(t('replaceAll'))) return;
+  let batch = db.batch();
+  b.forEach(w=>{ if(!w.id) w.id=String(Date.now())+Math.random(); if(!w.createdAt) w.createdAt=Date.now(); batch.set(db.collection('washes').doc(String(w.id)), w); });
+  batch.commit().then(()=>{ alert(t('imported')+' - '+b.length); }).catch(()=>{ b.forEach(w=>{ db.collection('washes').doc(String(w.id)).set(w); }); alert(t('imported')); });
+}
 function importBackup(ev){
   let f=ev.target.files[0]; if(!f) return;
-  let r=new FileReader(); r.onload=function(){ try{let b=JSON.parse(r.result); if(!Array.isArray(b)){alert(t('invalidFile'));return} if(!confirm(t('replaceAll')))return; b.forEach(w=>{ if(!w.id) w.id=String(Date.now())+Math.random(); if(!w.createdAt) w.createdAt=Date.now(); db.collection('washes').doc(w.id).set(w); }); alert(t('imported'))}catch(e){alert(t('corrupt'))} }; r.readAsText(f); ev.target.value='';
+  let r=new FileReader(); r.onload=function(){ try{let b=JSON.parse(r.result); doImportArray(b);}catch(e){alert(t('corrupt'))} }; r.readAsText(f); ev.target.value='';
+}
+function importFromPaste(){
+  let txt=document.getElementById('pasteBackup').value.trim();
+  if(!txt){ alert('الصق النسخة الأول'); return; }
+  // لو فيها كلام زيادة من واتساب، خد بس من [ لحد ]
+  let start=txt.indexOf('['); let end=txt.lastIndexOf(']');
+  if(start>-1 && end>-1) txt=txt.substring(start,end+1);
+  try{
+    let b=JSON.parse(txt);
+    doImportArray(b);
+    document.getElementById('pasteBackup').value='';
+  }catch(e){ alert('النسخة مش كاملة - دوس قراءة المزيد في واتساب وانسخ الكل'); }
 }
 renderPlateCatColumn(); applyLang(); goMain(1); nextStep(1); startCloud();
 </script>
