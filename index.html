@@ -9,16 +9,16 @@
 <style>
 *{box-sizing:border-box}
 body{font-family:Arial;background:#111;color:#fff;margin:0;padding:0}
-.wrap{max-width:460px;margin:auto;padding:96px 10px 90px 10px}
+.wrap{max-width:460px;margin:auto;padding:110px 10px 90px 10px}
 .fab-new{position:fixed;top:10px;right:10px;z-index:999;background:#FFD54F;color:#111;border:2px solid #fff;border-radius:999px;padding:13px 20px;font-size:19px;font-weight:900;box-shadow:0 6px 16px rgba(0,0,0,0.5);cursor:pointer}
 .lang-btn{position:fixed;top:10px;left:10px;z-index:999;background:#fff;color:#111;border:2px solid #1565C0;border-radius:999px;padding:12px 16px;font-size:15px;font-weight:900;box-shadow:0 6px 16px rgba(0,0,0,0.4);cursor:pointer}
-.device-bar{position:fixed;top:52px;left:0;right:0;z-index:999;background:#222;padding:6px 10px;display:flex;gap:6px;justify-content:center;align-items:center;font-size:13px;font-weight:900}
-.device-bar .me{padding:4px 10px;border-radius:99px}
-.device-bar .me.main{background:#FFD54F;color:#111}
-.device-bar .me.second{background:#1565C0;color:#fff}
-.device-bar .other{padding:4px 10px;border-radius:99px;background:#333;color:#ccc}
-.device-bar .other.on{background:#2E7D32;color:#fff}
-.sync-dot{position:fixed;top:82px;left:10px;z-index:999;background:#222;color:#fff;border-radius:99px;padding:5px 10px;font-size:12px;font-weight:900}
+.device-bar{position:fixed;top:52px;left:0;right:0;z-index:999;background:#222;padding:6px 8px;text-align:center;font-size:12px;font-weight:900;line-height:1.6}
+.device-bar .me{display:inline-block;background:#FFD54F;color:#111;padding:3px 10px;border-radius:99px;margin:2px}
+.device-bar .other{display:inline-block;background:#2E7D32;color:#fff;padding:3px 8px;border-radius:99px;margin:2px;font-size:11px}
+.role-bar{position:fixed;top:82px;left:0;right:0;z-index:999;background:#000;padding:4px;text-align:center;font-size:12px;font-weight:900}
+.role-bar.admin{background:#6A1B9A}
+.role-bar.worker{background:#1565C0}
+.sync-dot{position:fixed;top:106px;left:10px;z-index:999;background:#222;color:#fff;border-radius:99px;padding:5px 10px;font-size:12px;font-weight:900}
 .sync-dot.on{background:#2E7D32}
 .sync-dot.off{background:#C62828}
 h1{text-align:center;font-size:22px;margin:6px 0 2px}
@@ -32,9 +32,7 @@ h1{text-align:center;font-size:22px;margin:6px 0 2px}
 .stat span{font-size:13px;color:#eee;font-weight:800}
 .badge-paid{display:inline-block;background:#2E7D32;color:#fff;border-radius:99px;padding:4px 12px;font-size:14px;font-weight:900}
 .badge-unpaid{display:inline-block;background:#C62828;color:#fff;border-radius:99px;padding:4px 12px;font-size:14px;font-weight:900}
-.dev-badge{display:inline-block;border-radius:99px;padding:2px 8px;font-size:11px;font-weight:900}
-.dev-badge.main{background:#FFD54F;color:#111}
-.dev-badge.second{background:#1565C0;color:#fff}
+.dev-badge{display:inline-block;background:#1565C0;color:#fff;border-radius:99px;padding:2px 8px;font-size:11px;font-weight:900}
 .progress{display:flex;gap:4px;margin:8px 0}
 .progress div{flex:1;height:8px;border-radius:99px;background:#333}
 .progress div.on{background:#FFD54F}
@@ -96,50 +94,89 @@ th.unpaid-th{background:#C62828 !important;color:#fff}
 .filter-row{display:flex;gap:6px;margin-bottom:8px}
 .filter-row button{flex:1;padding:11px;border:2px solid #E0E0E0;border-radius:12px;background:#fff;font-size:15px;font-weight:900}
 .filter-row button.on{border-color:#1565C0;background:#E3F2FD}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:3000;display:flex;align-items:center;justify-content:center;padding:20px}
 .modal-box{background:#fff;color:#111;border-radius:18px;padding:20px;width:100%;max-width:380px;text-align:center}
 .modal-box button{width:100%;padding:16px;border:0;border-radius:12px;font-size:19px;font-weight:900;margin-top:10px}
+.pin-input{font-size:32px!important;text-align:center;letter-spacing:10px!important}
 </style>
 </head>
 <body>
 <button class="fab-new" onclick="goMain(1);nextStep(1)"><span data-t="new">➕ جديد</span></button>
 <button class="lang-btn" id="langBtn" onclick="toggleLang()">🌐 English</button>
 <div class="device-bar" id="deviceBar"><span>...</span></div>
+<div class="role-bar" id="roleBar">...</div>
 <div class="sync-dot" id="syncDot">● جاري الربط...</div>
+
+<div id="pinModal" class="modal">
+<div class="modal-box">
+<div style="font-size:40px">🔒</div>
+<div style="font-size:22px;font-weight:900" id="pinTitle">دخل الكود</div>
+<div style="font-size:14px;color:#666;margin-top:6px" id="pinSub">الكود بيتحط من التليفون الرئيسي</div>
+<input id="pinInput" class="pin-input" type="tel" placeholder="••••" maxlength="6" inputmode="numeric">
+<button onclick="checkPin()" style="background:#2E7D32;color:#fff">✅ دخول</button>
+<div id="pinError" style="color:#C62828;font-weight:900;margin-top:8px;display:none">❌ كود غلط</div>
+</div>
+</div>
+
+<div id="setupModal" class="modal" style="display:none">
+<div class="modal-box">
+<div style="font-size:40px">👑</div>
+<div style="font-size:22px;font-weight:900">إعداد المدير - أول مرة</div>
+<div style="font-size:14px;color:#666">انت أول تليفون، حط الأكواد</div>
+<label style="text-align:right">🔑 كود المدير - ليك انت بس</label>
+<input id="adminPinInput" class="pin-input" type="tel" placeholder="مثال: 1234" maxlength="6" inputmode="numeric">
+<label style="text-align:right">👷 كود العمال - اديه للعمال</label>
+<input id="workerPinInput" class="pin-input" type="tel" placeholder="مثال: 0000" maxlength="6" inputmode="numeric">
+<label style="text-align:right">📱 اسم التليفون ده</label>
+<input id="deviceInputSetup" placeholder="مثال: تليفون 1 - الرئيسي" value="تليفون 1 - الرئيسي">
+<button onclick="saveSetup()" style="background:#6A1B9A;color:#fff">✅ حفظ الأكواد</button>
+</div>
+</div>
 
 <div id="deviceModal" class="modal" style="display:none">
 <div class="modal-box">
 <div style="font-size:30px">📱</div>
-<div style="font-size:22px;font-weight:900">انت انهي تليفون؟</div>
-<div style="font-size:14px;color:#666;margin-top:6px">اختار مرة واحدة، وهتتحفظ</div>
-<button onclick="chooseDevice('main')" style="background:#FFD54F">👑 التليفون الرئيسي - الأول</button>
-<button onclick="chooseDevice('second')" style="background:#1565C0;color:#fff">📱 التليفون الثاني</button>
+<div style="font-size:22px;font-weight:900">اسم التليفون ده إيه؟</div>
+<input id="deviceInput" placeholder="مثال: تليفون 2">
+<button onclick="saveDevice()" style="background:#111;color:#fff">✅ حفظ الاسم</button>
+</div>
+</div>
+
+<div id="changePinModal" class="modal" style="display:none">
+<div class="modal-box">
+<div style="font-size:30px">🔑</div>
+<div style="font-size:20px;font-weight:900">تغيير الأكواد - المدير بس</div>
+<label style="text-align:right">كود المدير الجديد</label>
+<input id="newAdminPin" class="pin-input" type="tel" maxlength="6" inputmode="numeric">
+<label style="text-align:right">كود العمال الجديد</label>
+<input id="newWorkerPin" class="pin-input" type="tel" maxlength="6" inputmode="numeric">
+<button onclick="saveNewPins()" style="background:#6A1B9A;color:#fff">✅ حفظ</button>
+<button onclick="document.getElementById('changePinModal').style.display='none'" style="background:#eee">إلغاء</button>
 </div>
 </div>
 
 <div class="wrap">
 <h1 data-t="title">🚗 مغسلة السيارات</h1>
 <div class="sub" id="myDeviceSub">تليفون واحد - مباشر من السحابة</div>
-
 <div class="topnav">
+<button id="mt1" onclick="goMain(1)" style="display:none">➕</button>
 <button id="mt2" onclick="goMain(2)"><span data-t="today">🧾 اليوم</span></button>
 <button id="mt3" onclick="goMain(3)"><span data-t="customers">👥 العملاء</span></button>
 <button id="mt4" onclick="goMain(4)"><span data-t="monthly">📅 شهري</span></button>
 <button id="mt5" onclick="goMain(5)"><span data-t="yearly">📊 سنوي</span></button>
 <button id="mt6" onclick="goMain(6)"><span data-t="custData">📋 بيانات العملاء</span></button>
 </div>
-
-<div class="stat">
+<div class="stat" id="statsRow">
 <div class="paid-box"><b id="todayPaid">0</b><span>✅ PAID - <span data-t="paid">مدفوع</span></span><br><span style="font-size:11px" data-t="today">اليوم</span></div>
 <div class="unpaid-box"><b id="todayUnpaid">0</b><span>🔴 UNPAID - <span data-t="unpaid">غير مدفوع</span></span><br><span style="font-size:11px" data-t="today">اليوم</span></div>
 </div>
-<div class="stat">
+<div class="stat" id="statsRow2">
 <div class="count-box"><b id="todayCount">0</b><span data-t="todayCars">🚗 اليوم</span></div>
 <div class="count-box"><b id="allTotal">0</b><span data-t="allMoney">💰 الإجمالي</span></div>
 </div>
 <div style="text-align:center;display:flex;gap:6px;justify-content:center">
 <button onclick="forceSync()" style="padding:8px 16px;border:0;border-radius:99px;background:#FFD54F;font-weight:900">🔄 مزامنة الآن</button>
-<button onclick="changeDevice()" style="padding:8px 12px;border:0;border-radius:99px;background:#fff;font-weight:900">🔄 تغيير التليفون</button>
+<button onclick="logoutPin()" style="padding:8px 12px;border:0;border-radius:99px;background:#fff;font-weight:900">🔒 تسجيل خروج</button>
 </div>
 
 <div id="main1">
@@ -307,6 +344,7 @@ th.unpaid-th{background:#C62828 !important;color:#fff}
 </div>
 </div>
 <div class="card"><b data-t="mostWanted">🏆 الفئات الأكثر طلباً</b><div id="catReport" style="margin-top:8px;line-height:1.8"></div></div>
+<div class="card"><b>📱 الغسيلات حسب التليفون - اليوم</b><div id="deviceReport" style="margin-top:8px;line-height:1.8"></div></div>
 </div>
 <div id="main6" hidden>
 <div id="p4c" class="card">
@@ -323,6 +361,12 @@ th.unpaid-th{background:#C62828 !important;color:#fff}
 <button onclick="exportCustExcel()" style="background:#2E7D32;color:#fff">📊 Excel</button>
 <button onclick="exportCustPDF()" style="background:#C62828;color:#fff">📄 PDF</button>
 </div>
+</div>
+<div id="adminOnlyBox">
+<div class="card" style="background:#F3E5F5;border:2px solid #6A1B9A">
+<b>🔑 أكواد الدخول - المدير بس</b>
+<div style="font-size:13px;color:#666">غير الكود من هنا، هيتغير في كل التليفونات</div>
+<button onclick="openChangePin()" style="width:100%;padding:14px;border:0;border-radius:12px;background:#6A1B9A;color:#fff;font-weight:900;margin-top:8px">🔑 تغيير الأكواد</button>
 </div>
 <div style="display:flex;gap:8px">
 <button onclick="exportBackup()" style="flex:1;padding:12px;border:0;border-radius:12px;background:#6A1B9A;color:#fff;font-weight:900">💾 حفظ نسخة / مشاركة</button>
@@ -341,6 +385,7 @@ th.unpaid-th{background:#C62828 !important;color:#fff}
 </div>
 </div>
 </div>
+</div>
 
 <script>
 const firebaseConfig = {
@@ -355,35 +400,109 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 
-// --- التليفونات ---
+// --- التصاريح ---
+let myRole = localStorage.getItem('washRole') || ''; // admin | worker
 let myDevice = localStorage.getItem('washDevice') || '';
+let configPins = {adminPin:'', workerPin:''};
 let devicesState = {};
-function deviceLabel(d){ return d=='main' ? '👑 الرئيسي' : '📱 الثاني'; }
-function deviceBadge(d){ return d=='main' ? '<span class="dev-badge main">👑 الرئيسي</span>' : '<span class="dev-badge second">📱 الثاني</span>'; }
-function chooseDevice(d){
-  myDevice=d; localStorage.setItem('washDevice', d);
+function isAdmin(){ return myRole==='admin'; }
+function deviceIdFromName(n){ return String(n||'').trim().replace(/\s+/g,'_').slice(0,50) || 'phone1'; }
+function applyRoleUI(){
+  let rb=document.getElementById('roleBar');
+  if(myRole==='admin'){ rb.textContent='👑 المدير - كل الصلاحيات'; rb.className='role-bar admin'; }
+  else if(myRole==='worker'){ rb.textContent='👷 عامل - إدخال بس'; rb.className='role-bar worker'; }
+  else { rb.textContent='🔒 مش مسجل دخول'; rb.className='role-bar'; }
+  // العامل: اخفي الفلوس والجداول والمسح
+  let isW = myRole==='worker';
+  ['mt3','mt4','mt5','mt6'].forEach(id=>{ let el=document.getElementById(id); if(el) el.style.display = isW ? 'none' : ''; });
+  ['statsRow','statsRow2'].forEach(id=>{ let el=document.getElementById(id); if(el) el.style.display = isW ? 'none' : ''; });
+  let ao=document.getElementById('adminOnlyBox'); if(ao) ao.style.display = isW ? 'none' : '';
+  updateDeviceBar();
+}
+function logoutPin(){
+  localStorage.removeItem('washRole');
+  myRole=''; document.getElementById('pinModal').style.display='flex';
+  document.getElementById('pinInput').value=''; applyRoleUI();
+}
+function checkPin(){
+  let v=(document.getElementById('pinInput').value||'').trim();
+  if(!v){ alert('اكتب الكود'); return; }
+  if(v===configPins.adminPin){ myRole='admin'; localStorage.setItem('washRole','admin'); }
+  else if(v===configPins.workerPin){ myRole='worker'; localStorage.setItem('washRole','worker'); }
+  else { document.getElementById('pinError').style.display='block'; return; }
+  document.getElementById('pinError').style.display='none';
+  document.getElementById('pinModal').style.display='none';
+  applyRoleUI();
+  if(!myDevice){ document.getElementById('deviceModal').style.display='flex'; }
+  heartbeat();
+}
+function loadConfig(){
+  db.collection('settings').doc('config').onSnapshot(doc=>{
+    if(doc.exists){
+      configPins = doc.data();
+      // فيه اكواد خلاص - اطلب دخول
+      document.getElementById('setupModal').style.display='none';
+      if(!myRole){ document.getElementById('pinModal').style.display='flex'; document.getElementById('pinTitle').textContent='دخل الكود'; }
+      else { document.getElementById('pinModal').style.display='none'; applyRoleUI(); }
+    } else {
+      // مفيش اكواد - اول تليفون هو المدير
+      document.getElementById('pinModal').style.display='none';
+      document.getElementById('setupModal').style.display='flex';
+    }
+  });
+}
+function saveSetup(){
+  let a=(document.getElementById('adminPinInput').value||'').trim();
+  let w=(document.getElementById('workerPinInput').value||'').trim();
+  let d=(document.getElementById('deviceInputSetup').value||'').trim();
+  if(a.length<4 || w.length<4){ alert('الكود لازم 4 أرقام على الأقل'); return; }
+  if(a===w){ alert('كود المدير لازم يختلف عن كود العمال'); return; }
+  if(!d) d='تليفون 1 - الرئيسي';
+  db.collection('settings').doc('config').set({adminPin:a, workerPin:w}).then(()=>{
+    myDevice=d; localStorage.setItem('washDevice',d);
+    myRole='admin'; localStorage.setItem('washRole','admin');
+    document.getElementById('setupModal').style.display='none';
+    applyRoleUI(); heartbeat();
+    alert('تم حفظ الأكواد ✅\nكود المدير: '+a+'\nكود العمال: '+w+'\nادي كود العمال للعمال');
+  });
+}
+function openChangePin(){
+  if(!isAdmin()){ alert('المدير بس'); return; }
+  document.getElementById('newAdminPin').value=configPins.adminPin||'';
+  document.getElementById('newWorkerPin').value=configPins.workerPin||'';
+  document.getElementById('changePinModal').style.display='flex';
+}
+function saveNewPins(){
+  let a=(document.getElementById('newAdminPin').value||'').trim();
+  let w=(document.getElementById('newWorkerPin').value||'').trim();
+  if(a.length<4 || w.length<4){ alert('الكود لازم 4 أرقام'); return; }
+  if(a===w){ alert('لازم يختلفوا'); return; }
+  db.collection('settings').doc('config').set({adminPin:a, workerPin:w}).then(()=>{ document.getElementById('changePinModal').style.display='none'; alert('تم تغيير الأكواد ✅'); });
+}
+function saveDevice(){
+  let v=(document.getElementById('deviceInput').value||'').trim();
+  if(!v){ alert('اكتب اسم التليفون'); return; }
+  myDevice=v; localStorage.setItem('washDevice',v);
   document.getElementById('deviceModal').style.display='none';
   updateDeviceBar(); heartbeat();
 }
-function changeDevice(){ document.getElementById('deviceModal').style.display='flex'; }
 function updateDeviceBar(){
   let bar=document.getElementById('deviceBar');
-  let sub=document.getElementById('myDeviceSub');
-  if(!myDevice){ bar.innerHTML='<span>📱 اختار التليفون</span>'; return; }
-  let other = myDevice=='main' ? 'second' : 'main';
-  let otherOn = devicesState[other] && (Date.now()-devicesState[other] < 90000);
-  let meHtml = '<span class="me '+myDevice+'">أنت: '+deviceLabel(myDevice)+'</span>';
-  let otherHtml = '<span class="other '+(otherOn?'on':'')+'">'+deviceLabel(other)+' : '+(otherOn?'🟢 مربوط':'⚪ غير موجود')+'</span>';
-  bar.innerHTML = meHtml + otherHtml;
-  if(sub) sub.textContent = myDevice=='main' ? '👑 انت التليفون الرئيسي' : '📱 انت التليفون الثاني';
+  if(!myDevice){ bar.innerHTML='<span>📱 اختار اسم التليفون</span>'; return; }
+  let others = Object.keys(devicesState).filter(k=>k!==deviceIdFromName(myDevice) && (Date.now()-devicesState[k].lastSeen < 90000));
+  let html = '<span class="me">أنت: 📱 '+myDevice+' - '+(isAdmin()?'👑 مدير':'👷 عامل')+'</span><br>';
+  if(others.length) html += '🟢 مربوط: ' + others.map(k=>'<span class="other">'+devicesState[k].name+'</span>').join(' ');
+  else html += '<span style="color:#aaa">⚪ مفيش تليفونات تانية فاتحة دلوقتي</span>';
+  bar.innerHTML = html;
+  let sub=document.getElementById('myDeviceSub'); if(sub) sub.textContent='أنت: 📱 '+myDevice;
 }
 function heartbeat(){
   if(!myDevice) return;
-  db.collection('devices').doc(myDevice).set({name: deviceLabel(myDevice), lastSeen: Date.now()}, {merge:true});
+  db.collection('devices').doc(deviceIdFromName(myDevice)).set({name: myDevice, lastSeen: Date.now(), role: myRole||''}, {merge:true});
 }
 function startDevices(){
   db.collection('devices').onSnapshot(snap=>{
-    snap.docs.forEach(d=>{ devicesState[d.id]=d.data().lastSeen||0; });
+    snap.docs.forEach(d=>{ devicesState[d.id]={name:d.data().name||d.id, lastSeen:d.data().lastSeen||0}; });
     updateDeviceBar();
   });
   setInterval(()=>{ heartbeat(); updateDeviceBar(); }, 30000);
@@ -393,9 +512,9 @@ let curLang = localStorage.getItem('washLang') || 'ar';
 let todayFilter='all'; let custFilter='all'; let tableFilter='all';
 let T = {
 ar:{new:'➕ جديد',title:'🚗 مغسلة السيارات',subtitle:'تليفون واحد - مباشر من السحابة',today:'🧾 اليوم',customers:'👥 العملاء',monthly:'📅 شهري',yearly:'📊 سنوي',custData:'📋 بيانات العملاء',todayCars:'🚗 اليوم',allMoney:'💰 الإجمالي',enterPhone:'📞 أدخل رقم العميل',oldCust:'✅ عميل سابق',newCust:'🆕 عميل جديد',custCarPage:'👤 بيانات العميل والسيارة',custName:'👤 اسم العميل',optional:'(اختياري)',custNamePh:'مثال: محمد',carModel:'🚙 موديل السيارة',pressBelow:'- اضغط على الزر بالأسفل 👇',chooseCar:'اضغط هنا - اختر السيارة من القائمة',searchCar:'🔍 ابحث باسم السيارة...',carType:'نوع السيارة',sedan:'🚗 سيدان',suv:'🚙 جيب',pickup:'🛻 بيك أب',van:'🚐 فان',other:'❓ أخرى',plateTitle:'🔢 لوحة السيارة',plateNum:'1️⃣ رقم اللوحة',plateCity:'2️⃣ مدينة اللوحة',sharjah:'الشارقة',dubai:'دبي',abudhabi:'أبوظبي',ajman:'عجمان',rak:'رأس الخيمة',fujairah:'الفجيرة',uaq:'أم القيوين',alain:'العين',plateCat:'3️⃣ فئة اللوحة',letters:'🔤 حروف',numbers:'🔢 أرقام',selected:'المختار:',skip:'تخطي ⏭️ - غير مهم',washType:'🧽 نوع الغسيل',wash1:'🚿 غسيل عادي',wash2:'🧽 غسيل كامل',wash3:'✨ تلميع',wash4:'🪑 + 🚿 داخلي وخارجي',wash5:'⚙️ غسيل محرك',amountPay:'💰 المبلغ والدفع',amount:'💰 المبلغ',photoCar:'📸 تصوير السيارة',pressPhoto:'اضغط هنا للتصوير',cameraOpen:'ستفتح الكاميرا',skipPhoto:'تخطي الصورة ⏭️',confirm:'✅ تأكيد قبل الحفظ',save:'✅ حفظ',back:'⬅️ رجوع',next:'التالي ➡️',searchByPhone:'🔍 البحث برقم العميل',monthlyTable:'📅 الجدول الشهري - جميع الأيام',chooseMonth:'اختر الشهر',yearlyTable:'📊 الجدول السنوي - جميع الأشهر',chooseYear:'اختر السنة',mostWanted:'🏆 الفئات الأكثر طلباً',custTableTitle:'📋 جدول بيانات العملاء',sorted:'مرتب من الأعلى دفعاً - والغير مدفوع باللون الأحمر',backup:'💾 حفظ نسخة',import:'📤 استيراد',paid:'مدفوع',unpaid:'غير مدفوع',all:'الكل',only:'فقط',
-steps:['1️⃣ رقم العميل','2️⃣ بيانات العميل والسيارة','3️⃣ لوحة السيارة','4️⃣ نوع الغسيل','5️⃣ المبلغ والدفع','6️⃣ تصوير السيارة','7️⃣ تأكيد وحفظ'],dir:'درهم',noName:'بدون اسم',lastVisit:'آخر زيارة',noWashToday:'لا يوجد غسيل اليوم',noCust:'لا يوجد عملاء',noData:'لا توجد بيانات',delConfirm:'حذف؟',saved:'✅ تم الحفظ',enterPhoneFirst:'أدخل رقم العميل أولاً',enterAmount:'أدخل المبلغ',invalidFile:'ملف غير صحيح',replaceAll:'استبدال جميع البيانات؟',imported:'تم الاستيراد',corrupt:'ملف تالف',photoBig:'الصورة كبيرة',day:'يوم',month:'شهر',count:'🚗 العدد',total:'💰 الإجمالي',phone:'📞 الهاتف',name:'👤 الاسم',plate:'🔢 اللوحة',plateCatCol:'🏷️ فئة اللوحة',city:'🏙️ مدينة اللوحة',last:'📅 آخر زيارة',newWashFor:'➕ غسيل جديد لهذا الرقم',totalMonth:'إجمالي شهر',totalYear:'إجمالي سنة',carsCount:'سيارة',numCust:'عدد العملاء',totalWashes:'إجمالي الغسيلات',copied:'✅ اتنسخ'},
+steps:['1️⃣ رقم العميل','2️⃣ بيانات العميل والسيارة','3️⃣ لوحة السيارة','4️⃣ نوع الغسيل','5️⃣ المبلغ والدفع','6️⃣ تصوير السيارة','7️⃣ تأكيد وحفظ'],dir:'درهم',noName:'بدون اسم',lastVisit:'آخر زيارة',noWashToday:'لا يوجد غسيل اليوم',noCust:'لا يوجد عملاء',noData:'لا توجد بيانات',delConfirm:'حذف؟ - المدير بس',saved:'✅ تم الحفظ',enterPhoneFirst:'أدخل رقم العميل أولاً',enterAmount:'أدخل المبلغ',invalidFile:'ملف غير صحيح',replaceAll:'استبدال جميع البيانات؟',imported:'تم الاستيراد',corrupt:'ملف تالف',photoBig:'الصورة كبيرة',day:'يوم',month:'شهر',count:'🚗 العدد',total:'💰 الإجمالي',phone:'📞 الهاتف',name:'👤 الاسم',plate:'🔢 اللوحة',plateCatCol:'🏷️ فئة اللوحة',city:'🏙️ مدينة اللوحة',last:'📅 آخر زيارة',newWashFor:'➕ غسيل جديد لهذا الرقم',totalMonth:'إجمالي شهر',totalYear:'إجمالي سنة',carsCount:'سيارة',numCust:'عدد العملاء',totalWashes:'إجمالي الغسيلات',copied:'✅ اتنسخ'},
 en:{new:'➕ New',title:'🚗 Car Wash',subtitle:'One phone - live from cloud',today:'🧾 Today',customers:'👥 Customers',monthly:'📅 Monthly',yearly:'📊 Yearly',custData:'📋 Customer Data',todayCars:'🚗 Today',allMoney:'💰 Total',enterPhone:'📞 Enter Customer Phone',oldCust:'✅ Returning Customer',newCust:'🆕 New Customer',custCarPage:'👤 Customer & Car Details',custName:'👤 Customer Name',optional:'(Optional)',custNamePh:'e.g. Mohammed',carModel:'🚙 Car Model',pressBelow:'- Press the button below 👇',chooseCar:'Press here - Choose car from list',searchCar:'🔍 Search car name...',carType:'Car Type',sedan:'🚗 Sedan',suv:'🚙 SUV',pickup:'🛻 Pickup',van:'🚐 Van',other:'❓ Other',plateTitle:'🔢 Car Plate',plateNum:'1️⃣ Plate Number',plateCity:'2️⃣ Plate City',sharjah:'Sharjah',dubai:'Dubai',abudhabi:'Abu Dhabi',ajman:'Ajman',rak:'Ras Al Khaimah',fujairah:'Fujairah',uaq:'Umm Al Quwain',alain:'Al Ain',plateCat:'3️⃣ Plate Category',letters:'🔤 Letters',numbers:'🔢 Numbers',selected:'Selected:',skip:'Skip ⏭️ - Not important',washType:'🧽 Wash Type',wash1:'🚿 Regular Wash',wash2:'🧽 Full Wash',wash3:'✨ Polishing',wash4:'🪑 + 🚿 Interior & Exterior',wash5:'⚙️ Engine Wash',amountPay:'💰 Amount & Payment',amount:'💰 Amount',photoCar:'📸 Car Photo',pressPhoto:'Press here to take photo',cameraOpen:'Camera will open',skipPhoto:'Skip Photo ⏭️',confirm:'✅ Confirm Before Saving',save:'✅ Save',back:'⬅️ Back',next:'Next ➡️',searchByPhone:'🔍 Search by Customer Phone',monthlyTable:'📅 Monthly Table - All Days',chooseMonth:'Choose Month',yearlyTable:'📊 Yearly Table - All Months',chooseYear:'Choose Year',mostWanted:'🏆 Most Requested Categories',custTableTitle:'📋 Customer Data Table',sorted:'Sorted by highest payment - Unpaid in red',backup:'💾 Backup',import:'📤 Import',paid:'PAID',unpaid:'UNPAID',all:'All',only:'Only',
-steps:['1️⃣ Customer Phone','2️⃣ Customer & Car','3️⃣ Car Plate','4️⃣ Wash Type','5️⃣ Amount & Payment','6️⃣ Car Photo','7️⃣ Confirm & Save'],dir:'AED',noName:'No Name',lastVisit:'Last visit',noWashToday:'No washes today',noCust:'No customers',noData:'No data',delConfirm:'Delete?',saved:'✅ Saved',enterPhoneFirst:'Enter customer phone first',enterAmount:'Enter amount',invalidFile:'Invalid file',replaceAll:'Replace all data?',imported:'Imported',corrupt:'Corrupt file',photoBig:'Photo too large',day:'Day',month:'Month',count:'🚗 Count',total:'💰 Total',phone:'📞 Phone',name:'👤 Name',plate:'🔢 Plate',plateCatCol:'🏷️ Plate Category',city:'🏙️ Plate City',last:'📅 Last Visit',newWashFor:'➕ New wash for this number',totalMonth:'Total for month',totalYear:'Total for year',carsCount:'cars',numCust:'Customers',totalWashes:'Total washes',copied:'✅ Copied'}
+steps:['1️⃣ Customer Phone','2️⃣ Customer & Car','3️⃣ Car Plate','4️⃣ Wash Type','5️⃣ Amount & Payment','6️⃣ Car Photo','7️⃣ Confirm & Save'],dir:'AED',noName:'No Name',lastVisit:'Last visit',noWashToday:'No washes today',noCust:'No customers',noData:'No data',delConfirm:'Delete? - Admin only',saved:'✅ Saved',enterPhoneFirst:'Enter customer phone first',enterAmount:'Enter amount',invalidFile:'Invalid file',replaceAll:'Replace all data?',imported:'Imported',corrupt:'Corrupt file',photoBig:'Photo too large',day:'Day',month:'Month',count:'🚗 Count',total:'💰 Total',phone:'📞 Phone',name:'👤 Name',plate:'🔢 Plate',plateCatCol:'🏷️ Plate Category',city:'🏙️ Plate City',last:'📅 Last Visit',newWashFor:'➕ New wash for this number',totalMonth:'Total for month',totalYear:'Total for year',carsCount:'cars',numCust:'Customers',totalWashes:'Total washes',copied:'✅ Copied'}
 };
 function t(k){ return (T[curLang] && T[curLang][k]) || T['ar'][k] || k; }
 function applyLang(){
@@ -405,7 +524,7 @@ function applyLang(){
   document.querySelectorAll('[data-t]').forEach(el=>{ let k=el.getAttribute('data-t'); if(T[curLang][k]) el.textContent=T[curLang][k]; });
   document.querySelectorAll('[data-ph]').forEach(el=>{ let k=el.getAttribute('data-ph'); if(T[curLang][k]) el.placeholder=T[curLang][k]; });
   let lbl=document.getElementById('stepLabel'); if(lbl) lbl.textContent=T[curLang].steps[curStep-1];
-  updateFixedNav(); render(); updateDeviceBar();
+  updateFixedNav(); render(); updateDeviceBar(); applyRoleUI();
 }
 function toggleLang(){ curLang = curLang=='ar' ? 'en' : 'ar'; localStorage.setItem('washLang',curLang); applyLang(); }
 function washName(cat){ if(curLang=='en'){ let m={'غسيل عادي':'Regular Wash','غسيل كامل':'Full Wash','تلميع':'Polishing','داخلي وخارجي':'Interior & Exterior','غسيل محرك':'Engine Wash','أخرى':'Other'}; return m[cat]||cat; } return cat; }
@@ -425,7 +544,7 @@ function startCloud(){
   unsub = db.collection('washes').orderBy('createdAt','asc').onSnapshot(function(snap){
     washes = snap.docs.map(d=>d.data());
     let dot=document.getElementById('syncDot');
-    if(dot){ dot.textContent='🟢 مربوط - '+washes.length+' غسيل - '+deviceLabel(myDevice||'main'); dot.className='sync-dot on'; }
+    if(dot){ dot.textContent='🟢 مربوط - '+washes.length+' غسيل - '+myDevice; dot.className='sync-dot on'; }
     render();
   }, function(err){
     let dot=document.getElementById('syncDot');
@@ -440,7 +559,7 @@ function forceSync(){
   }).catch(()=>{ startCloud(); });
 }
 function cloudAdd(w){ db.collection('washes').doc(w.id).set(w).catch(e=>{ alert('مشكلة في النت، حاول تاني'); }); }
-function cloudDelete(id){ db.collection('washes').doc(id).delete(); }
+function cloudDelete(id){ if(!isAdmin()){ alert('المدير بس يقدر يمسح'); return; } db.collection('washes').doc(id).delete(); }
 function todayStr(){return new Date().toISOString().slice(0,10)}
 function fmtD(d){if(!d)return '';let p=d.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
 function fmtMonth(ym){let p=ym.split('-');return p[1]+'/'+p[0]}
@@ -474,7 +593,10 @@ function renderPlateCatColumn(){
 }
 function setCatType(tt){ curCatType=tt; curPlateCat = tt=='letter' ? 'A' : '1'; document.getElementById('btnCatLetter').className=tt=='letter'?'on':''; document.getElementById('btnCatNumber').className=tt=='number'?'on':''; renderPlateCatColumn(); }
 function setPlateCat(v){curPlateCat=v; renderPlateCatColumn();}
-function goMain(n){ for(let i=1;i<=6;i++){let m=document.getElementById('main'+i); if(m) m.hidden=(i!=n); let b=document.getElementById('mt'+i); if(b) b.className=(i==n?'on':'')} document.getElementById('fixedNav').style.display = n==1 ? 'flex' : 'none'; render() }
+function goMain(n){
+  if(myRole==='worker' && n!==1 && n!==2){ alert('العامل: إدخال بس - المدير بس يشوف دي'); return; }
+  for(let i=1;i<=6;i++){let m=document.getElementById('main'+i); if(m) m.hidden=(i!=n); let b=document.getElementById('mt'+i); if(b) b.className=(i==n?'on':'')} document.getElementById('fixedNav').style.display = n==1 ? 'flex' : 'none'; render()
+}
 function goNextStep(){ if(curStep<7) nextStep(curStep+1); }
 function goBackStep(){ if(curStep>1) nextStep(curStep-1); }
 function updateFixedNav(){
@@ -549,10 +671,10 @@ function addWash(){
   let old=findCust(phone);
   let finalName = name || (old ? old.name : phone);
   let id=String(Date.now())+Math.floor(Math.random()*1000);
-  let w={id:id,phone:phone,plate:plate,plateCat:curPlateCat,plateCatType:curCatType,plateCity:plateCity,name:finalName,model:model,carType:document.getElementById('carType').value,cat:curCat,amount:amount,pay:curPay,date:todayStr(),photo:curPhoto,createdAt:Date.now(),device: myDevice||'main'};
+  let w={id:id,phone:phone,plate:plate,plateCat:curPlateCat,plateCatType:curCatType,plateCity:plateCity,name:finalName,model:model,carType:document.getElementById('carType').value,cat:curCat,amount:amount,pay:curPay,date:todayStr(),photo:curPhoto,createdAt:Date.now(),device: myDevice||'تليفون 1'};
   cloudAdd(w);
   pressClear(); goMain(2); nextStep(1);
-  alert(t('saved')+' - من '+deviceLabel(myDevice||'main'));
+  alert(t('saved')+' - من '+myDevice);
 }
 function delWash(id){if(!confirm(t('delConfirm')))return; cloudDelete(id)}
 function getCustStats(){
@@ -651,24 +773,25 @@ function renderCustTable(){
   document.getElementById('custBest').innerHTML=sumTxt;
 }
 function downloadFile(name,content){
+  if(!isAdmin()){ alert('المدير بس'); return; }
   try{
     let blob=new Blob([content],{type:'text/csv;charset=utf-8;'});
     let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
   }catch(e){ alert('افتح الرابط من https مش من الملفات'); }
 }
-function exportMonthExcel(){
+function exportMonthExcel(){ if(!isAdmin()){alert('المدير بس');return;}
   let mv=document.getElementById('monthSel').value; let parts=mv.split('-'); let y=Number(parts[0]),m=Number(parts[1]); let days=new Date(y,m,0).getDate();
   let csv="Day,Count,Total,PAID,UNPAID\n";
   for(let d=1;d<=days;d++){let ds=y+'-'+pad(m)+'-'+pad(d);let list=washes.filter(w=>w.date==ds);let tot=list.reduce((s,w)=>s+Number(w.amount||0),0);let paid=list.filter(w=>!(w.pay||'').includes('آجل')).reduce((s,w)=>s+Number(w.amount||0),0);csv+=d+","+list.length+","+tot+","+paid+","+(tot-paid)+"\n"}
   downloadFile('wash-monthly-'+mv+'.csv',"\uFEFF"+csv)
 }
-function exportYearExcel(){
+function exportYearExcel(){ if(!isAdmin()){alert('المدير بس');return;}
   let yv=document.getElementById('yearSel').value;
   let csv="Month,Count,Total,PAID,UNPAID\n";
   for(let m=1;m<=12;m++){let k=yv+'-'+pad(m);let list=washes.filter(w=>w.date.slice(0,7)==k);let tot=list.reduce((s,w)=>s+Number(w.amount||0),0);let paid=list.filter(w=>!(w.pay||'').includes('آجل')).reduce((s,w)=>s+Number(w.amount||0),0);csv+=fmtMonth(k)+","+list.length+","+tot+","+paid+","+(tot-paid)+"\n"}
   downloadFile('wash-yearly-'+yv+'.csv',"\uFEFF"+csv)
 }
-function exportCustExcel(){
+function exportCustExcel(){ if(!isAdmin()){alert('المدير بس');return;}
   let list=getCustStats();
   if(tableFilter=='paid') list=list.filter(a=>a.paid>0);
   if(tableFilter=='unpaid') list=list.filter(a=>a.unpaid>0);
@@ -676,9 +799,9 @@ function exportCustExcel(){
   list.forEach(a=>{csv+=a.phone+","+(a.name==a.phone?t('noName'):a.name)+","+(a.plate||'')+","+(a.plateCat||'')+","+(a.plateCity||'')+","+(a.model||'')+","+a.count+","+a.total+","+a.paid+","+a.unpaid+","+a.lastDate+"\n"});
   downloadFile('wash-customers-'+todayStr()+'.csv',"\uFEFF"+csv)
 }
-function exportMonthPDF(){let w=window.open('','_blank');w.document.write('<html dir="rtl"><head><meta charset="UTF-8"><style>table{width:100%;border-collapse:collapse}th,td{border:1px solid #000;padding:8px;text-align:center}</style></head><body><h2 style="text-align:center">'+t('monthlyTable')+'</h2>'+document.getElementById('monthTable').innerHTML+'</body></html>');w.document.close();setTimeout(()=>w.print(),500)}
-function exportYearPDF(){let w=window.open('','_blank');w.document.write('<html dir="rtl"><head><meta charset="UTF-8"><style>table{width:100%;border-collapse:collapse}th,td{border:1px solid #000;padding:8px;text-align:center}</style></head><body><h2 style="text-align:center">'+t('yearlyTable')+'</h2>'+document.getElementById('yearTable').innerHTML+'</body></html>');w.document.close();setTimeout(()=>w.print(),500)}
-function exportCustPDF(){let w=window.open('','_blank');w.document.write('<html dir="rtl"><head><meta charset="UTF-8"><style>table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #000;padding:6px;text-align:center}</style></head><body><h2 style="text-align:center">'+t('custTableTitle')+'</h2>'+document.getElementById('custTable').innerHTML+'</body></html>');w.document.close();setTimeout(()=>w.print(),500)}
+function exportMonthPDF(){ if(!isAdmin()){alert('المدير بس');return;} let w=window.open('','_blank');w.document.write('<html dir="rtl"><head><meta charset="UTF-8"><style>table{width:100%;border-collapse:collapse}th,td{border:1px solid #000;padding:8px;text-align:center}</style></head><body><h2 style="text-align:center">'+t('monthlyTable')+'</h2>'+document.getElementById('monthTable').innerHTML+'</body></html>');w.document.close();setTimeout(()=>w.print(),500)}
+function exportYearPDF(){ if(!isAdmin()){alert('المدير بس');return;} let w=window.open('','_blank');w.document.write('<html dir="rtl"><head><meta charset="UTF-8"><style>table{width:100%;border-collapse:collapse}th,td{border:1px solid #000;padding:8px;text-align:center}</style></head><body><h2 style="text-align:center">'+t('yearlyTable')+'</h2>'+document.getElementById('yearTable').innerHTML+'</body></html>');w.document.close();setTimeout(()=>w.print(),500)}
+function exportCustPDF(){ if(!isAdmin()){alert('المدير بس');return;} let w=window.open('','_blank');w.document.write('<html dir="rtl"><head><meta charset="UTF-8"><style>table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #000;padding:6px;text-align:center}</style></head><body><h2 style="text-align:center">'+t('custTableTitle')+'</h2>'+document.getElementById('custTable').innerHTML+'</body></html>');w.document.close();setTimeout(()=>w.print(),500)}
 function render(){
   let today=todayStr();
   let td=washes.filter(w=>w.date==today);
@@ -691,7 +814,8 @@ function render(){
   document.getElementById('allTotal').textContent=washes.reduce((s,w)=>s+Number(w.amount||0),0);
   let h='';
   td.slice().reverse().forEach(w=>{
-    h+='<div class="item"><button class="del" onclick="delWash(\''+w.id+'\')">×</button><b style="font-size:20px">📞 '+w.phone+'</b> • 👤 '+(w.name==w.phone?t('noName'):w.name)+' '+deviceBadge(w.device||'main')+'<br>'+plateShort(w)+'<br>🧽 '+washName(w.cat)+' • 💰 <b style="font-size:20px">'+w.amount+'</b><br>'+paidBadge(w)+(w.photo?'<img src="'+w.photo+'">':'')+'</div>';
+    let delBtn = isAdmin() ? '<button class="del" onclick="delWash(\''+w.id+'\')">×</button>' : '';
+    h+='<div class="item">'+delBtn+'<b style="font-size:20px">📞 '+w.phone+'</b> • 👤 '+(w.name==w.phone?t('noName'):w.name)+' <span class="dev-badge">📱 '+(w.device||'تليفون 1')+'</span><br>'+plateShort(w)+'<br>🧽 '+washName(w.cat)+' • 💰 <b style="font-size:20px">'+w.amount+'</b><br>'+paidBadge(w)+(w.photo?'<img src="'+w.photo+'">':'')+'</div>';
   });
   document.getElementById('todayList').innerHTML=h||'<div class="card" style="text-align:center;font-size:19px">'+t('noWashToday')+'</div>';
   let q=normPhone(document.getElementById('searchPhone')?.value||'');
@@ -708,10 +832,12 @@ function render(){
   document.getElementById('custList').innerHTML=ch||'<div class="card" style="text-align:center">'+t('noCust')+'</div>';
   let cats={}; washes.forEach(w=>{cats[w.cat]=(cats[w.cat]||0)+1});
   let catEl=document.getElementById('catReport'); if(catEl) catEl.innerHTML=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>washName(k)+' : '+v).join('<br>')||t('noData');
+  let devs={}; tdAll.forEach(w=>{ let d=w.device||'تليفون 1'; if(!devs[d]) devs[d]={c:0,tot:0}; devs[d].c++; devs[d].tot+=Number(w.amount||0); });
+  let devEl=document.getElementById('deviceReport'); if(devEl) devEl.innerHTML=Object.entries(devs).map(([k,v])=>'📱 '+k+' : '+v.c+' غسيل - '+v.tot+' درهم').join('<br>')||t('noData');
   fillMonthYearSel(); renderDaily(); renderYearly(); renderCustTable();
 }
 function quickAdd(phone){goMain(1); nextStep(1); document.getElementById('phone').value=phone; onPhoneInput(); window.scrollTo(0,0)}
-async function exportBackup(){
+async function exportBackup(){ if(!isAdmin()){alert('المدير بس');return;}
   let json = JSON.stringify(washes);
   let fileName = 'wash-backup-'+todayStr()+'.json';
   try{
@@ -731,13 +857,13 @@ async function exportBackup(){
   let txt=document.getElementById('backupText');
   if(box && txt){ box.hidden=false; txt.value=json; txt.select(); }
 }
-function copyBackup(){
+function copyBackup(){ if(!isAdmin()){alert('المدير بس');return;}
   let txt=document.getElementById('backupText');
   txt.select();
   try{ navigator.clipboard.writeText(txt.value); }catch(e){ document.execCommand('copy'); }
   alert(t('copied'));
 }
-function doImportArray(b){
+function doImportArray(b){ if(!isAdmin()){alert('المدير بس');return;}
   if(!Array.isArray(b)){ alert(t('invalidFile')); return; }
   if(!confirm(t('replaceAll'))) return;
   let batch = db.batch();
@@ -759,8 +885,7 @@ function importFromPaste(){
     document.getElementById('pasteBackup').value='';
   }catch(e){ alert('النسخة مش كاملة'); }
 }
-renderPlateCatColumn(); applyLang(); goMain(1); nextStep(1); startCloud(); startDevices();
-if(!myDevice){ document.getElementById('deviceModal').style.display='flex'; } else { updateDeviceBar(); heartbeat(); }
+renderPlateCatColumn(); applyLang(); goMain(1); nextStep(1); startCloud(); startDevices(); loadConfig(); applyRoleUI();
 </script>
 </body>
 </html>
