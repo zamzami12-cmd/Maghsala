@@ -9,10 +9,16 @@
 <style>
 *{box-sizing:border-box}
 body{font-family:Arial;background:#111;color:#fff;margin:0;padding:0}
-.wrap{max-width:460px;margin:auto;padding:64px 10px 90px 10px}
+.wrap{max-width:460px;margin:auto;padding:96px 10px 90px 10px}
 .fab-new{position:fixed;top:10px;right:10px;z-index:999;background:#FFD54F;color:#111;border:2px solid #fff;border-radius:999px;padding:13px 20px;font-size:19px;font-weight:900;box-shadow:0 6px 16px rgba(0,0,0,0.5);cursor:pointer}
 .lang-btn{position:fixed;top:10px;left:10px;z-index:999;background:#fff;color:#111;border:2px solid #1565C0;border-radius:999px;padding:12px 16px;font-size:15px;font-weight:900;box-shadow:0 6px 16px rgba(0,0,0,0.4);cursor:pointer}
-.sync-dot{position:fixed;top:52px;left:10px;z-index:999;background:#222;color:#fff;border-radius:99px;padding:5px 10px;font-size:12px;font-weight:900}
+.device-bar{position:fixed;top:52px;left:0;right:0;z-index:999;background:#222;padding:6px 10px;display:flex;gap:6px;justify-content:center;align-items:center;font-size:13px;font-weight:900}
+.device-bar .me{padding:4px 10px;border-radius:99px}
+.device-bar .me.main{background:#FFD54F;color:#111}
+.device-bar .me.second{background:#1565C0;color:#fff}
+.device-bar .other{padding:4px 10px;border-radius:99px;background:#333;color:#ccc}
+.device-bar .other.on{background:#2E7D32;color:#fff}
+.sync-dot{position:fixed;top:82px;left:10px;z-index:999;background:#222;color:#fff;border-radius:99px;padding:5px 10px;font-size:12px;font-weight:900}
 .sync-dot.on{background:#2E7D32}
 .sync-dot.off{background:#C62828}
 h1{text-align:center;font-size:22px;margin:6px 0 2px}
@@ -26,6 +32,9 @@ h1{text-align:center;font-size:22px;margin:6px 0 2px}
 .stat span{font-size:13px;color:#eee;font-weight:800}
 .badge-paid{display:inline-block;background:#2E7D32;color:#fff;border-radius:99px;padding:4px 12px;font-size:14px;font-weight:900}
 .badge-unpaid{display:inline-block;background:#C62828;color:#fff;border-radius:99px;padding:4px 12px;font-size:14px;font-weight:900}
+.dev-badge{display:inline-block;border-radius:99px;padding:2px 8px;font-size:11px;font-weight:900}
+.dev-badge.main{background:#FFD54F;color:#111}
+.dev-badge.second{background:#1565C0;color:#fff}
 .progress{display:flex;gap:4px;margin:8px 0}
 .progress div{flex:1;height:8px;border-radius:99px;background:#333}
 .progress div.on{background:#FFD54F}
@@ -87,16 +96,30 @@ th.unpaid-th{background:#C62828 !important;color:#fff}
 .filter-row{display:flex;gap:6px;margin-bottom:8px}
 .filter-row button{flex:1;padding:11px;border:2px solid #E0E0E0;border-radius:12px;background:#fff;font-size:15px;font-weight:900}
 .filter-row button.on{border-color:#1565C0;background:#E3F2FD}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-box{background:#fff;color:#111;border-radius:18px;padding:20px;width:100%;max-width:380px;text-align:center}
+.modal-box button{width:100%;padding:16px;border:0;border-radius:12px;font-size:19px;font-weight:900;margin-top:10px}
 </style>
 </head>
 <body>
 <button class="fab-new" onclick="goMain(1);nextStep(1)"><span data-t="new">➕ جديد</span></button>
 <button class="lang-btn" id="langBtn" onclick="toggleLang()">🌐 English</button>
+<div class="device-bar" id="deviceBar"><span>...</span></div>
 <div class="sync-dot" id="syncDot">● جاري الربط...</div>
+
+<div id="deviceModal" class="modal" style="display:none">
+<div class="modal-box">
+<div style="font-size:30px">📱</div>
+<div style="font-size:22px;font-weight:900">انت انهي تليفون؟</div>
+<div style="font-size:14px;color:#666;margin-top:6px">اختار مرة واحدة، وهتتحفظ</div>
+<button onclick="chooseDevice('main')" style="background:#FFD54F">👑 التليفون الرئيسي - الأول</button>
+<button onclick="chooseDevice('second')" style="background:#1565C0;color:#fff">📱 التليفون الثاني</button>
+</div>
+</div>
 
 <div class="wrap">
 <h1 data-t="title">🚗 مغسلة السيارات</h1>
-<div class="sub" data-t="subtitle">تليفون واحد - مباشر من السحابة</div>
+<div class="sub" id="myDeviceSub">تليفون واحد - مباشر من السحابة</div>
 
 <div class="topnav">
 <button id="mt2" onclick="goMain(2)"><span data-t="today">🧾 اليوم</span></button>
@@ -114,12 +137,14 @@ th.unpaid-th{background:#C62828 !important;color:#fff}
 <div class="count-box"><b id="todayCount">0</b><span data-t="todayCars">🚗 اليوم</span></div>
 <div class="count-box"><b id="allTotal">0</b><span data-t="allMoney">💰 الإجمالي</span></div>
 </div>
-<div style="text-align:center"><button onclick="forceSync()" style="padding:8px 16px;border:0;border-radius:99px;background:#FFD54F;font-weight:900">🔄 مزامنة الآن - لو الأرقام مختلفة</button></div>
+<div style="text-align:center;display:flex;gap:6px;justify-content:center">
+<button onclick="forceSync()" style="padding:8px 16px;border:0;border-radius:99px;background:#FFD54F;font-weight:900">🔄 مزامنة الآن</button>
+<button onclick="changeDevice()" style="padding:8px 12px;border:0;border-radius:99px;background:#fff;font-weight:900">🔄 تغيير التليفون</button>
+</div>
 
 <div id="main1">
 <div class="progress" id="prog"><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
 <div class="step-label" id="stepLabel">1️⃣ رقم العميل</div>
-
 <div id="s1" class="card">
 <div style="text-align:center;font-size:19px;font-weight:900" data-t="enterPhone">📞 أدخل رقم العميل</div>
 <input id="phone" class="big-num" type="tel" placeholder="05..." readonly>
@@ -134,13 +159,12 @@ th.unpaid-th{background:#C62828 !important;color:#fff}
 </div>
 <div style="height:60px"></div>
 </div>
-
 <div id="s2" class="card" hidden>
 <div style="text-align:center;font-size:19px;font-weight:900" data-t="custCarPage">👤 بيانات العميل والسيارة</div>
 <div class="car-box">
 <label><span data-t="custName">👤 اسم العميل</span> <span class="opt" data-t="optional">(اختياري)</span></label>
 <input id="custName" data-ph="custNamePh" placeholder="مثال: محمد">
-<label><span data-t="carModel">🚙 موديل السيارة</span> <span class="opt" data-t="pressBelow">- اضغط على الزر بالأسفل 👇</span></label>
+<label><span data-t="carModel">🚙 موديل السيارة</span></label>
 <button type="button" onclick="openCarLib()" style="width:100%;padding:14px;border:2px solid #1565C0;border-radius:12px;background:#fff;font-size:17px;font-weight:900;text-align:right">🚗 <span id="carModelBtnText" data-t="chooseCar">اضغط هنا - اختر السيارة من القائمة</span> ▼</button>
 <input type="hidden" id="carModel" value="">
 <div id="carLibWrap" style="display:none">
@@ -163,7 +187,6 @@ th.unpaid-th{background:#C62828 !important;color:#fff}
 <button class="skip" onclick="nextStep(3)"><span data-t="skip">تخطي ⏭️ - غير مهم</span></button>
 <div style="height:60px"></div>
 </div>
-
 <div id="s3" class="card" hidden>
 <div style="text-align:center;font-size:19px;font-weight:900" data-t="plateTitle">🔢 لوحة السيارة</div>
 <div class="plate-box">
@@ -194,7 +217,6 @@ th.unpaid-th{background:#C62828 !important;color:#fff}
 <button class="skip" onclick="nextStep(4)"><span data-t="skip">تخطي ⏭️ - غير مهم</span></button>
 <div style="height:60px"></div>
 </div>
-
 <div id="s4" class="card" hidden>
 <div style="text-align:center;font-size:19px;font-weight:900" data-t="washType">🧽 نوع الغسيل</div>
 <div class="cats" id="catSeg">
@@ -207,7 +229,6 @@ th.unpaid-th{background:#C62828 !important;color:#fff}
 </div>
 <div style="height:60px"></div>
 </div>
-
 <div id="s5" class="card" hidden>
 <div style="text-align:center;font-size:19px;font-weight:900" data-t="amountPay">💰 المبلغ والدفع</div>
 <label data-t="amount">💰 المبلغ</label>
@@ -223,7 +244,6 @@ th.unpaid-th{background:#C62828 !important;color:#fff}
 <div id="payHint" style="text-align:center;margin-top:8px;font-weight:900;color:#2E7D32">✅ PAID</div>
 <div style="height:60px"></div>
 </div>
-
 <div id="s6" class="card" hidden>
 <div style="text-align:center;font-size:19px;font-weight:900" data-t="photoCar">📸 تصوير السيارة</div>
 <button class="photo-btn" onclick="document.getElementById('photoInput').click()">
@@ -233,20 +253,17 @@ th.unpaid-th{background:#C62828 !important;color:#fff}
 <button class="skip" onclick="nextStep(7)"><span data-t="skipPhoto">تخطي الصورة ⏭️</span></button>
 <div style="height:60px"></div>
 </div>
-
 <div id="s7" class="card" hidden>
 <div style="text-align:center;font-size:19px;font-weight:900" data-t="confirm">✅ تأكيد قبل الحفظ</div>
 <div class="summary" id="summaryBox"></div>
 <button class="btn-save" style="width:100%;margin-top:12px" onclick="addWash()"><span data-t="save">✅ حفظ</span></button>
 <div style="height:60px"></div>
 </div>
-
 <div id="fixedNav" class="navbtns">
 <button id="fixedBack" class="btn-back" onclick="goBackStep()"><span data-t="back">⬅️ رجوع</span></button>
 <button id="fixedNext" class="btn-next" onclick="goNextStep()"><span data-t="next">التالي ➡️</span></button>
 </div>
 </div>
-
 <div id="main2" hidden>
 <div class="filter-row">
 <button id="fAll" class="on" onclick="setTodayFilter('all')">📋 <span data-t="all">الكل</span></button>
@@ -255,7 +272,6 @@ th.unpaid-th{background:#C62828 !important;color:#fff}
 </div>
 <div id="todayList"></div>
 </div>
-
 <div id="main3" hidden>
 <div class="card" style="text-align:center"><div style="font-size:19px;font-weight:900" data-t="searchByPhone">🔍 البحث برقم العميل</div><input id="searchPhone" type="tel" placeholder="05..." oninput="render()" style="text-align:center;font-size:22px;margin-top:8px"></div>
 <div class="filter-row">
@@ -265,7 +281,6 @@ th.unpaid-th{background:#C62828 !important;color:#fff}
 </div>
 <div id="custList"></div>
 </div>
-
 <div id="main4" hidden>
 <div id="p4m" class="card">
 <b style="color:#EF6C00;font-size:19px" data-t="monthlyTable">📅 الجدول الشهري - جميع الأيام</b>
@@ -279,7 +294,6 @@ th.unpaid-th{background:#C62828 !important;color:#fff}
 </div>
 </div>
 </div>
-
 <div id="main5" hidden>
 <div id="p4y" class="card">
 <b style="color:#6A1B9A;font-size:19px" data-t="yearlyTable">📊 الجدول السنوي - جميع الأشهر</b>
@@ -294,7 +308,6 @@ th.unpaid-th{background:#C62828 !important;color:#fff}
 </div>
 <div class="card"><b data-t="mostWanted">🏆 الفئات الأكثر طلباً</b><div id="catReport" style="margin-top:8px;line-height:1.8"></div></div>
 </div>
-
 <div id="main6" hidden>
 <div id="p4c" class="card">
 <b style="color:#1565C0;font-size:19px" data-t="custTableTitle">📋 جدول بيانات العملاء</b>
@@ -317,17 +330,16 @@ th.unpaid-th{background:#C62828 !important;color:#fff}
 <input type="file" id="imp" accept=".json,application/json,text/*" hidden onchange="importBackup(event)">
 </div>
 <div class="card">
-<b>📋 استيراد من اللصق - لو النسخة اتبعتت حروف في واتساب:</b>
-<textarea id="pasteBackup" rows="4" placeholder="الصق هنا الحروف اللي اتبعتت في واتساب اللي بتبدأ بـ [{ ..." style="font-size:11px;margin-top:8px"></textarea>
+<b>📋 استيراد من اللصق:</b>
+<textarea id="pasteBackup" rows="4" placeholder="الصق هنا الحروف..." style="font-size:11px;margin-top:8px"></textarea>
 <button onclick="importFromPaste()" style="width:100%;padding:14px;border:0;border-radius:12px;background:#EF6C00;color:#fff;font-size:18px;font-weight:900;margin-top:6px">📥 استيراد من اللصق</button>
 </div>
 <div class="card" id="backupBox" hidden>
-<b>📋 نسخة للنسخ - اضغط وانسخ الكل:</b>
+<b>📋 نسخة للنسخ:</b>
 <textarea id="backupText" rows="4" readonly onclick="this.select()" style="font-size:11px;margin-top:8px"></textarea>
 <button onclick="copyBackup()" style="width:100%;padding:12px;border:0;border-radius:12px;background:#1565C0;color:#fff;font-weight:900;margin-top:6px">📋 نسخ الكل</button>
 </div>
 </div>
-
 </div>
 
 <script>
@@ -342,16 +354,48 @@ const firebaseConfig = {
 };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
-// بدون Persistence - قراءة مباشرة من السحابة عشان التليفونين يبقوا واحد
-let cloudReady = false;
+
+// --- التليفونات ---
+let myDevice = localStorage.getItem('washDevice') || '';
+let devicesState = {};
+function deviceLabel(d){ return d=='main' ? '👑 الرئيسي' : '📱 الثاني'; }
+function deviceBadge(d){ return d=='main' ? '<span class="dev-badge main">👑 الرئيسي</span>' : '<span class="dev-badge second">📱 الثاني</span>'; }
+function chooseDevice(d){
+  myDevice=d; localStorage.setItem('washDevice', d);
+  document.getElementById('deviceModal').style.display='none';
+  updateDeviceBar(); heartbeat();
+}
+function changeDevice(){ document.getElementById('deviceModal').style.display='flex'; }
+function updateDeviceBar(){
+  let bar=document.getElementById('deviceBar');
+  let sub=document.getElementById('myDeviceSub');
+  if(!myDevice){ bar.innerHTML='<span>📱 اختار التليفون</span>'; return; }
+  let other = myDevice=='main' ? 'second' : 'main';
+  let otherOn = devicesState[other] && (Date.now()-devicesState[other] < 90000);
+  let meHtml = '<span class="me '+myDevice+'">أنت: '+deviceLabel(myDevice)+'</span>';
+  let otherHtml = '<span class="other '+(otherOn?'on':'')+'">'+deviceLabel(other)+' : '+(otherOn?'🟢 مربوط':'⚪ غير موجود')+'</span>';
+  bar.innerHTML = meHtml + otherHtml;
+  if(sub) sub.textContent = myDevice=='main' ? '👑 انت التليفون الرئيسي' : '📱 انت التليفون الثاني';
+}
+function heartbeat(){
+  if(!myDevice) return;
+  db.collection('devices').doc(myDevice).set({name: deviceLabel(myDevice), lastSeen: Date.now()}, {merge:true});
+}
+function startDevices(){
+  db.collection('devices').onSnapshot(snap=>{
+    snap.docs.forEach(d=>{ devicesState[d.id]=d.data().lastSeen||0; });
+    updateDeviceBar();
+  });
+  setInterval(()=>{ heartbeat(); updateDeviceBar(); }, 30000);
+}
 
 let curLang = localStorage.getItem('washLang') || 'ar';
 let todayFilter='all'; let custFilter='all'; let tableFilter='all';
 let T = {
 ar:{new:'➕ جديد',title:'🚗 مغسلة السيارات',subtitle:'تليفون واحد - مباشر من السحابة',today:'🧾 اليوم',customers:'👥 العملاء',monthly:'📅 شهري',yearly:'📊 سنوي',custData:'📋 بيانات العملاء',todayCars:'🚗 اليوم',allMoney:'💰 الإجمالي',enterPhone:'📞 أدخل رقم العميل',oldCust:'✅ عميل سابق',newCust:'🆕 عميل جديد',custCarPage:'👤 بيانات العميل والسيارة',custName:'👤 اسم العميل',optional:'(اختياري)',custNamePh:'مثال: محمد',carModel:'🚙 موديل السيارة',pressBelow:'- اضغط على الزر بالأسفل 👇',chooseCar:'اضغط هنا - اختر السيارة من القائمة',searchCar:'🔍 ابحث باسم السيارة...',carType:'نوع السيارة',sedan:'🚗 سيدان',suv:'🚙 جيب',pickup:'🛻 بيك أب',van:'🚐 فان',other:'❓ أخرى',plateTitle:'🔢 لوحة السيارة',plateNum:'1️⃣ رقم اللوحة',plateCity:'2️⃣ مدينة اللوحة',sharjah:'الشارقة',dubai:'دبي',abudhabi:'أبوظبي',ajman:'عجمان',rak:'رأس الخيمة',fujairah:'الفجيرة',uaq:'أم القيوين',alain:'العين',plateCat:'3️⃣ فئة اللوحة',letters:'🔤 حروف',numbers:'🔢 أرقام',selected:'المختار:',skip:'تخطي ⏭️ - غير مهم',washType:'🧽 نوع الغسيل',wash1:'🚿 غسيل عادي',wash2:'🧽 غسيل كامل',wash3:'✨ تلميع',wash4:'🪑 + 🚿 داخلي وخارجي',wash5:'⚙️ غسيل محرك',amountPay:'💰 المبلغ والدفع',amount:'💰 المبلغ',photoCar:'📸 تصوير السيارة',pressPhoto:'اضغط هنا للتصوير',cameraOpen:'ستفتح الكاميرا',skipPhoto:'تخطي الصورة ⏭️',confirm:'✅ تأكيد قبل الحفظ',save:'✅ حفظ',back:'⬅️ رجوع',next:'التالي ➡️',searchByPhone:'🔍 البحث برقم العميل',monthlyTable:'📅 الجدول الشهري - جميع الأيام',chooseMonth:'اختر الشهر',yearlyTable:'📊 الجدول السنوي - جميع الأشهر',chooseYear:'اختر السنة',mostWanted:'🏆 الفئات الأكثر طلباً',custTableTitle:'📋 جدول بيانات العملاء',sorted:'مرتب من الأعلى دفعاً - والغير مدفوع باللون الأحمر',backup:'💾 حفظ نسخة',import:'📤 استيراد',paid:'مدفوع',unpaid:'غير مدفوع',all:'الكل',only:'فقط',
-steps:['1️⃣ رقم العميل','2️⃣ بيانات العميل والسيارة','3️⃣ لوحة السيارة','4️⃣ نوع الغسيل','5️⃣ المبلغ والدفع','6️⃣ تصوير السيارة','7️⃣ تأكيد وحفظ'],dir:'درهم',noName:'بدون اسم',lastVisit:'آخر زيارة',noWashToday:'لا يوجد غسيل اليوم',noCust:'لا يوجد عملاء',noData:'لا توجد بيانات',delConfirm:'حذف؟',saved:'✅ تم الحفظ - ظهر في التليفونين',enterPhoneFirst:'أدخل رقم العميل أولاً',enterAmount:'أدخل المبلغ',invalidFile:'ملف غير صحيح',replaceAll:'استبدال جميع البيانات؟',imported:'تم الاستيراد',corrupt:'ملف تالف',photoBig:'الصورة كبيرة',day:'يوم',month:'شهر',count:'🚗 العدد',total:'💰 الإجمالي',phone:'📞 الهاتف',name:'👤 الاسم',plate:'🔢 اللوحة',plateCatCol:'🏷️ فئة اللوحة',city:'🏙️ مدينة اللوحة',last:'📅 آخر زيارة',newWashFor:'➕ غسيل جديد لهذا الرقم',totalMonth:'إجمالي شهر',totalYear:'إجمالي سنة',carsCount:'سيارة',numCust:'عدد العملاء',totalWashes:'إجمالي الغسيلات',copied:'✅ اتنسخ - الصقه في واتساب'},
+steps:['1️⃣ رقم العميل','2️⃣ بيانات العميل والسيارة','3️⃣ لوحة السيارة','4️⃣ نوع الغسيل','5️⃣ المبلغ والدفع','6️⃣ تصوير السيارة','7️⃣ تأكيد وحفظ'],dir:'درهم',noName:'بدون اسم',lastVisit:'آخر زيارة',noWashToday:'لا يوجد غسيل اليوم',noCust:'لا يوجد عملاء',noData:'لا توجد بيانات',delConfirm:'حذف؟',saved:'✅ تم الحفظ',enterPhoneFirst:'أدخل رقم العميل أولاً',enterAmount:'أدخل المبلغ',invalidFile:'ملف غير صحيح',replaceAll:'استبدال جميع البيانات؟',imported:'تم الاستيراد',corrupt:'ملف تالف',photoBig:'الصورة كبيرة',day:'يوم',month:'شهر',count:'🚗 العدد',total:'💰 الإجمالي',phone:'📞 الهاتف',name:'👤 الاسم',plate:'🔢 اللوحة',plateCatCol:'🏷️ فئة اللوحة',city:'🏙️ مدينة اللوحة',last:'📅 آخر زيارة',newWashFor:'➕ غسيل جديد لهذا الرقم',totalMonth:'إجمالي شهر',totalYear:'إجمالي سنة',carsCount:'سيارة',numCust:'عدد العملاء',totalWashes:'إجمالي الغسيلات',copied:'✅ اتنسخ'},
 en:{new:'➕ New',title:'🚗 Car Wash',subtitle:'One phone - live from cloud',today:'🧾 Today',customers:'👥 Customers',monthly:'📅 Monthly',yearly:'📊 Yearly',custData:'📋 Customer Data',todayCars:'🚗 Today',allMoney:'💰 Total',enterPhone:'📞 Enter Customer Phone',oldCust:'✅ Returning Customer',newCust:'🆕 New Customer',custCarPage:'👤 Customer & Car Details',custName:'👤 Customer Name',optional:'(Optional)',custNamePh:'e.g. Mohammed',carModel:'🚙 Car Model',pressBelow:'- Press the button below 👇',chooseCar:'Press here - Choose car from list',searchCar:'🔍 Search car name...',carType:'Car Type',sedan:'🚗 Sedan',suv:'🚙 SUV',pickup:'🛻 Pickup',van:'🚐 Van',other:'❓ Other',plateTitle:'🔢 Car Plate',plateNum:'1️⃣ Plate Number',plateCity:'2️⃣ Plate City',sharjah:'Sharjah',dubai:'Dubai',abudhabi:'Abu Dhabi',ajman:'Ajman',rak:'Ras Al Khaimah',fujairah:'Fujairah',uaq:'Umm Al Quwain',alain:'Al Ain',plateCat:'3️⃣ Plate Category',letters:'🔤 Letters',numbers:'🔢 Numbers',selected:'Selected:',skip:'Skip ⏭️ - Not important',washType:'🧽 Wash Type',wash1:'🚿 Regular Wash',wash2:'🧽 Full Wash',wash3:'✨ Polishing',wash4:'🪑 + 🚿 Interior & Exterior',wash5:'⚙️ Engine Wash',amountPay:'💰 Amount & Payment',amount:'💰 Amount',photoCar:'📸 Car Photo',pressPhoto:'Press here to take photo',cameraOpen:'Camera will open',skipPhoto:'Skip Photo ⏭️',confirm:'✅ Confirm Before Saving',save:'✅ Save',back:'⬅️ Back',next:'Next ➡️',searchByPhone:'🔍 Search by Customer Phone',monthlyTable:'📅 Monthly Table - All Days',chooseMonth:'Choose Month',yearlyTable:'📊 Yearly Table - All Months',chooseYear:'Choose Year',mostWanted:'🏆 Most Requested Categories',custTableTitle:'📋 Customer Data Table',sorted:'Sorted by highest payment - Unpaid in red',backup:'💾 Backup',import:'📤 Import',paid:'PAID',unpaid:'UNPAID',all:'All',only:'Only',
-steps:['1️⃣ Customer Phone','2️⃣ Customer & Car','3️⃣ Car Plate','4️⃣ Wash Type','5️⃣ Amount & Payment','6️⃣ Car Photo','7️⃣ Confirm & Save'],dir:'AED',noName:'No Name',lastVisit:'Last visit',noWashToday:'No washes today',noCust:'No customers',noData:'No data',delConfirm:'Delete?',saved:'✅ Saved - Appears on both phones',enterPhoneFirst:'Enter customer phone first',enterAmount:'Enter amount',invalidFile:'Invalid file',replaceAll:'Replace all data?',imported:'Imported',corrupt:'Corrupt file',photoBig:'Photo too large',day:'Day',month:'Month',count:'🚗 Count',total:'💰 Total',phone:'📞 Phone',name:'👤 Name',plate:'🔢 Plate',plateCatCol:'🏷️ Plate Category',city:'🏙️ Plate City',last:'📅 Last Visit',newWashFor:'➕ New wash for this number',totalMonth:'Total for month',totalYear:'Total for year',carsCount:'cars',numCust:'Customers',totalWashes:'Total washes',copied:'✅ Copied'}
+steps:['1️⃣ Customer Phone','2️⃣ Customer & Car','3️⃣ Car Plate','4️⃣ Wash Type','5️⃣ Amount & Payment','6️⃣ Car Photo','7️⃣ Confirm & Save'],dir:'AED',noName:'No Name',lastVisit:'Last visit',noWashToday:'No washes today',noCust:'No customers',noData:'No data',delConfirm:'Delete?',saved:'✅ Saved',enterPhoneFirst:'Enter customer phone first',enterAmount:'Enter amount',invalidFile:'Invalid file',replaceAll:'Replace all data?',imported:'Imported',corrupt:'Corrupt file',photoBig:'Photo too large',day:'Day',month:'Month',count:'🚗 Count',total:'💰 Total',phone:'📞 Phone',name:'👤 Name',plate:'🔢 Plate',plateCatCol:'🏷️ Plate Category',city:'🏙️ Plate City',last:'📅 Last Visit',newWashFor:'➕ New wash for this number',totalMonth:'Total for month',totalYear:'Total for year',carsCount:'cars',numCust:'Customers',totalWashes:'Total washes',copied:'✅ Copied'}
 };
 function t(k){ return (T[curLang] && T[curLang][k]) || T['ar'][k] || k; }
 function applyLang(){
@@ -361,7 +405,7 @@ function applyLang(){
   document.querySelectorAll('[data-t]').forEach(el=>{ let k=el.getAttribute('data-t'); if(T[curLang][k]) el.textContent=T[curLang][k]; });
   document.querySelectorAll('[data-ph]').forEach(el=>{ let k=el.getAttribute('data-ph'); if(T[curLang][k]) el.placeholder=T[curLang][k]; });
   let lbl=document.getElementById('stepLabel'); if(lbl) lbl.textContent=T[curLang].steps[curStep-1];
-  updateFixedNav(); render();
+  updateFixedNav(); render(); updateDeviceBar();
 }
 function toggleLang(){ curLang = curLang=='ar' ? 'en' : 'ar'; localStorage.setItem('washLang',curLang); applyLang(); }
 function washName(cat){ if(curLang=='en'){ let m={'غسيل عادي':'Regular Wash','غسيل كامل':'Full Wash','تلميع':'Polishing','داخلي وخارجي':'Interior & Exterior','غسيل محرك':'Engine Wash','أخرى':'Other'}; return m[cat]||cat; } return cat; }
@@ -381,8 +425,7 @@ function startCloud(){
   unsub = db.collection('washes').orderBy('createdAt','asc').onSnapshot(function(snap){
     washes = snap.docs.map(d=>d.data());
     let dot=document.getElementById('syncDot');
-    if(dot){ dot.textContent='🟢 تليفون واحد - مربوط - '+washes.length+' غسيل'; dot.className='sync-dot on'; }
-    cloudReady=true;
+    if(dot){ dot.textContent='🟢 مربوط - '+washes.length+' غسيل - '+deviceLabel(myDevice||'main'); dot.className='sync-dot on'; }
     render();
   }, function(err){
     let dot=document.getElementById('syncDot');
@@ -390,19 +433,14 @@ function startCloud(){
   });
 }
 function forceSync(){
-  // يجيب من السيرفر مباشرة ويتجاهل الكاش
   db.collection('washes').orderBy('createdAt','asc').get({source:'server'}).then(snap=>{
     washes = snap.docs.map(d=>d.data());
     render();
     alert('تمت المزامنة - العدد: '+washes.length);
   }).catch(()=>{ startCloud(); });
 }
-function cloudAdd(w){
-  db.collection('washes').doc(w.id).set(w).catch(e=>{ alert('مشكلة في النت، حاول تاني'); });
-}
-function cloudDelete(id){
-  db.collection('washes').doc(id).delete();
-}
+function cloudAdd(w){ db.collection('washes').doc(w.id).set(w).catch(e=>{ alert('مشكلة في النت، حاول تاني'); }); }
+function cloudDelete(id){ db.collection('washes').doc(id).delete(); }
 function todayStr(){return new Date().toISOString().slice(0,10)}
 function fmtD(d){if(!d)return '';let p=d.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
 function fmtMonth(ym){let p=ym.split('-');return p[1]+'/'+p[0]}
@@ -511,10 +549,10 @@ function addWash(){
   let old=findCust(phone);
   let finalName = name || (old ? old.name : phone);
   let id=String(Date.now())+Math.floor(Math.random()*1000);
-  let w={id:id,phone:phone,plate:plate,plateCat:curPlateCat,plateCatType:curCatType,plateCity:plateCity,name:finalName,model:model,carType:document.getElementById('carType').value,cat:curCat,amount:amount,pay:curPay,date:todayStr(),photo:curPhoto,createdAt:Date.now()};
+  let w={id:id,phone:phone,plate:plate,plateCat:curPlateCat,plateCatType:curCatType,plateCity:plateCity,name:finalName,model:model,carType:document.getElementById('carType').value,cat:curCat,amount:amount,pay:curPay,date:todayStr(),photo:curPhoto,createdAt:Date.now(),device: myDevice||'main'};
   cloudAdd(w);
   pressClear(); goMain(2); nextStep(1);
-  alert(t('saved'));
+  alert(t('saved')+' - من '+deviceLabel(myDevice||'main'));
 }
 function delWash(id){if(!confirm(t('delConfirm')))return; cloudDelete(id)}
 function getCustStats(){
@@ -653,7 +691,7 @@ function render(){
   document.getElementById('allTotal').textContent=washes.reduce((s,w)=>s+Number(w.amount||0),0);
   let h='';
   td.slice().reverse().forEach(w=>{
-    h+='<div class="item"><button class="del" onclick="delWash(\''+w.id+'\')">×</button><b style="font-size:20px">📞 '+w.phone+'</b> • 👤 '+(w.name==w.phone?t('noName'):w.name)+'<br>'+plateShort(w)+'<br>🧽 '+washName(w.cat)+' • 💰 <b style="font-size:20px">'+w.amount+'</b><br>'+paidBadge(w)+(w.photo?'<img src="'+w.photo+'">':'')+'</div>';
+    h+='<div class="item"><button class="del" onclick="delWash(\''+w.id+'\')">×</button><b style="font-size:20px">📞 '+w.phone+'</b> • 👤 '+(w.name==w.phone?t('noName'):w.name)+' '+deviceBadge(w.device||'main')+'<br>'+plateShort(w)+'<br>🧽 '+washName(w.cat)+' • 💰 <b style="font-size:20px">'+w.amount+'</b><br>'+paidBadge(w)+(w.photo?'<img src="'+w.photo+'">':'')+'</div>';
   });
   document.getElementById('todayList').innerHTML=h||'<div class="card" style="text-align:center;font-size:19px">'+t('noWashToday')+'</div>';
   let q=normPhone(document.getElementById('searchPhone')?.value||'');
@@ -719,9 +757,10 @@ function importFromPaste(){
     let b=JSON.parse(txt);
     doImportArray(b);
     document.getElementById('pasteBackup').value='';
-  }catch(e){ alert('النسخة مش كاملة - دوس قراءة المزيد في واتساب وانسخ الكل'); }
+  }catch(e){ alert('النسخة مش كاملة'); }
 }
-renderPlateCatColumn(); applyLang(); goMain(1); nextStep(1); startCloud();
+renderPlateCatColumn(); applyLang(); goMain(1); nextStep(1); startCloud(); startDevices();
+if(!myDevice){ document.getElementById('deviceModal').style.display='flex'; } else { updateDeviceBar(); heartbeat(); }
 </script>
 </body>
 </html>
