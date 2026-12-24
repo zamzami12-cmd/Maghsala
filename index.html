@@ -28,9 +28,11 @@ label{display:block;font-weight:900;margin:12px 0 5px}
 .perm-label{display:flex;align-items:center;gap:10px;background:#122A4A;border:1px solid #1E3A5F;border-radius:12px;padding:12px;margin-top:8px;cursor:pointer}
 .perm-label input{width:24px!important;height:24px;accent-color:#22C55E}
 .cats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cats button{padding:18px;border:3px solid transparent;border-radius:18px;color:#fff;font-weight:900;font-size:17px;cursor:pointer;min-height:92px}
-.cats button small{display:block;font-size:24px;margin-top:6px}
-.cats button.on{border-color:#fff;box-shadow:0 0 0 3px #0A1628,0 0 18px rgba(255,255,255,.65);transform:scale(1.02)}
+.cat-wrap{position:relative}
+.cats .cat-main{width:100%;height:100%;padding:18px;border:3px solid transparent;border-radius:18px;color:#fff;font-weight:900;font-size:17px;cursor:pointer;min-height:92px}
+.cats .cat-main small{display:block;font-size:24px;margin-top:6px}
+.cats .cat-main.on{border-color:#fff;box-shadow:0 0 0 3px #0A1628,0 0 18px rgba(255,255,255,.65);transform:scale(1.02)}
+.cat-edit{position:absolute;top:6px;left:6px;z-index:2;width:38px;height:38px;border:2px solid #fff;border-radius:12px;background:#FFC107;color:#111;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .pay{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .pay button{padding:18px;border:2px solid #1E3A5F;border-radius:18px;background:#0A1628;color:#fff;font-weight:900}
 .pay .on-cash{background:#14532D;border-color:#22C55E}.pay .on-bank{background:#1E40AF;border-color:#60A5FA}.pay .on-credit{background:#7C2D12;border-color:#FB923C}.pay .on-package{background:#4C1D95;border-color:#C084FC}
@@ -95,6 +97,18 @@ table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid 
 <div id="pinBox" class="modal"><div class="mbox"><div style="font-size:44px">🔒</div><h2>أدخل الرقم السري</h2><input id="pinIn" class="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••"><button class="btn btn-g" onclick="checkPin()">✅ دخول</button><div id="pinErr" style="color:#FCA5A5;display:none;font-weight:900">❌ رقم سري خاطئ أو الحساب موقوف</div></div></div>
 
 <div id="setupBox" class="modal" style="display:none"><div class="mbox"><h2>👑 إعداد المدير</h2><label style="text-align:right">الاسم</label><input id="admName" value="المدير"><label style="text-align:right">الرقم السري 4 إلى 6 أرقام</label><input id="admPin" class="pin" type="password" inputmode="numeric" maxlength="6"><button class="btn btn-g" onclick="saveSetup()">✅ حفظ</button></div></div>
+
+<div id="serviceBox" class="modal" style="display:none"><div class="mbox" style="text-align:right">
+<h2 style="text-align:center">✏️ تعديل الخدمة</h2>
+<div style="color:#94A3B8;text-align:center">التعديل للمدير فقط ويظهر عند كل الموظفين</div>
+<label>🧽 اسم الخدمة</label><input id="serviceName">
+<label>💰 سعر الخدمة</label><input id="servicePrice" type="number" min="0" placeholder="مثال: 60">
+<div style="color:#94A3B8;font-size:13px;margin-top:8px">لو السعر صفر، هيظهر سعر يدوي عند اختيار الخدمة</div>
+<div style="display:flex;gap:8px;margin-top:12px">
+<button class="btn btn-grey" onclick="closeEditService()" style="margin:0">إلغاء</button>
+<button class="btn btn-green" onclick="saveService()" style="margin:0">✅ حفظ الخدمة</button>
+</div>
+</div></div>
 
 <div id="exportBox" class="modal" style="display:none"><div class="mbox">
 <h2>📊 Export</h2>
@@ -165,7 +179,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid 
 <div id="s1"><div class="cust-banner-wrap"><div id="custBanner" class="cust-banner"></div></div><input id="phone" class="big" placeholder="05..." readonly><div class="key" id="keypad"></div><button class="btn btn-g" onclick="goStep(2)">التالي ➡️</button></div>
 <div id="s2" style="display:none"><label>اسم العميل</label><input id="cName"><label>موديل السيارة</label><button onclick="openLib()" style="width:100%;padding:14px;border-radius:14px;background:#0A1628;color:#fff;font-weight:900">🚗 <span id="carBtn">اختر السيارة</span></button><input type="hidden" id="cModel"><div id="libWrap" style="display:none"><input id="carSearch" placeholder="ابحث" oninput="renderLib()" style="margin-top:8px"><div id="carLib" class="carlib"></div></div><label>نوع السيارة</label><select id="cType"><option>سيدان</option><option>جيب / SUV</option><option>بيك أب</option><option>فان</option><option>أخرى</option></select><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-grey" onclick="goBack()" style="margin:0">⬅️ رجوع</button><button class="btn btn-g" onclick="goStep(3)" style="margin:0">التالي</button></div></div>
 <div id="s3" style="display:none"><label>رقم اللوحة</label><input id="plate" type="tel"><label>المدينة</label><select id="pCity"><option>الشارقة</option><option>دبي</option><option>أبوظبي</option><option>عجمان</option><option>رأس الخيمة</option><option>الفجيرة</option><option>أم القيوين</option><option>العين</option><option>أخرى</option></select><label>الفئة</label><div style="display:flex;gap:8px"><button id="bL" onclick="setCT('letter')" style="flex:1;padding:13px;border:0;border-radius:14px;background:#2563EB;color:#fff;font-weight:900">حروف</button><button id="bN" onclick="setCT('number')" style="flex:1;padding:13px;border:0;border-radius:14px;background:#1E3A5F;color:#fff;font-weight:900">أرقام</button></div><div id="pCol" class="platecol" style="margin-top:8px"></div><div style="text-align:center">المختار: <b id="pShow">A</b></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-grey" onclick="goBack()" style="margin:0">⬅️ رجوع</button><button class="btn btn-g" onclick="goStep(4)" style="margin:0">التالي</button></div></div>
-<div id="s4" style="display:none"><b>🧽 نوع الغسيل</b><div class="cats" id="catSeg" style="margin-top:10px"></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-grey" onclick="goBack()" style="margin:0">⬅️ رجوع</button><button class="btn btn-g" onclick="goStep(5)" style="margin:0">التالي</button></div></div>
+<div id="s4" style="display:none"><b>🧽 نوع الغسيل</b><div id="serviceEditInfo" style="color:#94A3B8;font-size:13px;margin-top:5px"></div><div class="cats" id="catSeg" style="margin-top:10px"></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-grey" onclick="goBack()" style="margin:0">⬅️ رجوع</button><button class="btn btn-g" onclick="goStep(5)" style="margin:0">التالي</button></div></div>
 <div id="s5" style="display:none"><label>المبلغ</label><div style="display:flex;gap:8px"><button onclick="chg(-10)" style="padding:14px 20px;border:0;border-radius:14px;background:#7F1D1D;color:#fff">-</button><input id="amt" type="number" value="60" style="text-align:center"><button onclick="chg(10)" style="padding:14px 20px;border:0;border-radius:14px;background:#14532D;color:#fff">+</button></div><div id="packageInfo" style="margin-top:10px"></div><div class="pay"><button id="pay1" class="on-cash" onclick="setPay('كاش')">💵 كاش</button><button id="pay2" onclick="setPay('بنك')">🏦 بنك</button><button id="pay3" onclick="setPay('آجل / حساب')">🔴 آجل</button><button id="pay4" onclick="setPay('باقة')">🎁 باقة</button></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-grey" onclick="goBack()" style="margin:0">⬅️ رجوع</button><button class="btn btn-g" onclick="goStep(6)" style="margin:0">التالي</button></div></div>
 <div id="s6" style="display:none"><b>📸 صورة السيارة</b><button onclick="document.getElementById('photoIn').click()" style="width:100%;padding:20px;border:3px dashed #60A5FA;border-radius:18px;background:#0A1628;color:#fff;margin-top:10px"><div id="photoPrev">📸 اضغط للتصوير</div></button><input id="photoIn" type="file" accept="image/*" capture="environment" hidden onchange="onPhoto(event)"><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-grey" onclick="goBack()" style="margin:0">⬅️ رجوع</button><button class="btn btn-g" onclick="goStep(7)" style="margin:0">تأكيد</button></div></div>
 <div id="s7" style="display:none"><b>✅ تأكيد</b><div id="summary" style="background:#0A1628;border:2px solid #60A5FA;border-radius:16px;padding:12px;line-height:2;text-align:center;margin-top:10px"></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-grey" onclick="goBack()" style="margin:0">⬅️ رجوع</button><button class="btn btn-green" onclick="addWash()" style="margin:0">✅ حفظ</button></div></div>
@@ -220,7 +234,7 @@ firebase.initializeApp({apiKey:"AIzaSyCW7MaX7s1AYsuO8GDGTGar6mhp0xQ4JFs",authDom
 const db=firebase.firestore();
 
 let myEmp=null,emps=[],washes=[],packages=[],presence=[],lang=localStorage.getItem('washLang')||'ar';
-let curCat='غسيل عادي',curPhoto='',curPay='كاش',packageMethod='كاش',packageFilter='all',curStep=1,currentPage='p10',catType='letter',plateCat='A',settleMethod='كاش',todayFilter='all',custFilter='all',settleTarget=null,editId=null,editPackageId=null,editCustomerOldPhone=null,presenceStarted=false,lastActivity=Date.now();
+let curCat='غسيل عادي',curServiceIndex=0,editServiceIndex=null,curPhoto='',curPay='كاش',packageMethod='كاش',packageFilter='all',curStep=1,currentPage='p10',catType='letter',plateCat='A',settleMethod='كاش',todayFilter='all',custFilter='all',settleTarget=null,editId=null,editPackageId=null,editCustomerOldPhone=null,presenceStarted=false,lastActivity=Date.now();
 let hasPendingWrites=false;
 let lastExport={name:'export.csv',content:''};
 let deviceId=localStorage.getItem('washPhoneUUID');
@@ -229,8 +243,29 @@ if(!deviceId){deviceId='phone_'+Date.now()+'_'+Math.random().toString(36).slice(
 const PERMS=[['canAdd','➕ إدخال'],['canViewToday','🧾 اليوم'],['canViewMoney','💰 الأموال والسداد'],['canViewMonthly','📅 شهري'],['canViewYearly','📊 سنوي'],['canViewCustomers','👥 العملاء والباقات والبيانات'],['canDelete','🗑️ حذف'],['canExport','📊 تصدير']];
 const PAGE_PERMS={p1:'canAdd',p2:'canViewToday',p8:'canViewToday',p3:'canViewCustomers',p9:'canViewCustomers',p6:'canViewCustomers',p4:'canViewMonthly',p5:'canViewYearly'};
 
+const DEFAULT_SERVICES=[
+  {name:'غسيل عادي',price:60,icon:'🚿',bg:'#15803D'},
+  {name:'غسيل VIP',price:110,icon:'👑',bg:'linear-gradient(135deg,#92400E,#F59E0B)'},
+  {name:'تلميع',price:120,icon:'✨',bg:'#2563EB'},
+  {name:'تركيب مخفي',price:80,icon:'🛡️',bg:'#EA580C'},
+  {name:'شمال',price:50,icon:'🧽',bg:'#DC2626'},
+  {name:'أخرى',price:0,icon:'❓',bg:'#475569'}
+];
+let services=DEFAULT_SERVICES.map(s=>({...s}));
+
 /* الترجمة فقط، دون تغيير الاتجاه أو مواضع العناصر */
 const I18N={
+'التعديل للمدير فقط ويظهر عند كل الموظفين':'Editing is for the manager only and appears for all employees',
+'لو السعر صفر، هيظهر سعر يدوي عند اختيار الخدمة':'If the price is zero, it will show as a manual price when selected',
+'المدير يقدر يعدّل اسم وسعر كل خدمة من زر':'The manager can edit each service name and price using the',
+'تعديل الخدمة للمدير فقط':'Editing services is for the manager only',
+'أدخل اسم الخدمة':'Enter the service name',
+'أدخل سعر الخدمة':'Enter the service price',
+'تم حفظ الخدمة':'Service saved',
+'حفظ الخدمة':'Save service',
+'تعديل الخدمة':'Edit service',
+'اسم الخدمة':'Service name',
+'سعر الخدمة':'Service price',
 'الصلاحيات - الموظف لا يفتح إلا ما توافق عليه الإدارة':'Permissions - the employee can only open what management approves',
 'صلاحيات الموظف الجديد - فعّل فقط ما توافق عليه الإدارة':'New employee permissions - enable only what management approves',
 'التعديل للمدير فقط ويتطبق على كل غسلات وباقات العميل':'Editing is for the manager only and applies to all customer washes and packages',
@@ -546,6 +581,8 @@ function toggleLang(){
   localStorage.setItem('washLang',lang);
   document.documentElement.dir='rtl';
   document.documentElement.lang=lang==='en'?'en':'ar';
+  renderCats();
+  render();
   applyTranslations(document.body);
 }
 
@@ -750,20 +787,91 @@ function readPerms(prefix){
 }
 $('newPerms').innerHTML=permCheckboxes('q',{});
 $('keypad').innerHTML=['1','2','3','4','5','6','7','8','9','+','0','⌫'].map(k=>'<button onclick="keyPress(\''+k+'\')">'+k+'</button>').join('');
-const CATS=[
-  {name:'غسيل عادي',price:60,icon:'🚿',bg:'#15803D'},
-  {name:'غسيل VIP',price:110,icon:'👑',bg:'linear-gradient(135deg,#92400E,#F59E0B)'},
-  {name:'تلميع',price:120,icon:'✨',bg:'#2563EB'},
-  {name:'تركيب مخفي',price:80,icon:'🛡️',bg:'#EA580C'},
-  {name:'شمال',price:50,icon:'🧽',bg:'#DC2626'},
-  {name:'أخرى',price:0,icon:'❓',bg:'#475569'}
-];
-$('catSeg').innerHTML=CATS.map((c,i)=>'<button class="'+(i===0?'on':'')+'" style="background:'+c.bg+'" onclick="setCat(this,\''+c.name+'\','+c.price+')">'+c.icon+' '+c.name+'<small>'+(c.price?c.price+' درهم':'سعر يدوي')+'</small></button>').join('');
+
+function renderCats(){
+  const info=$('serviceEditInfo');
+  if(info)info.textContent=isAdmin()?'👑 المدير يقدر يعدّل اسم وسعر كل خدمة من زر ✏️':'';
+  $('catSeg').innerHTML=services.map((s,i)=>
+    '<div class="cat-wrap">'+
+      '<button class="cat-main '+(i===curServiceIndex?'on':'')+'" style="background:'+esc(s.bg)+'" onclick="setCat('+i+')">'+
+        esc(s.icon)+' '+esc(s.name)+
+        '<small>'+(Number(s.price)>0?Number(s.price)+' درهم':'سعر يدوي')+'</small>'+
+      '</button>'+
+      (isAdmin()?'<button class="cat-edit" onclick="event.stopPropagation();openEditService('+i+')" title="تعديل الخدمة">✏️</button>':'')+
+    '</div>'
+  ).join('');
+  scheduleTranslate();
+}
+function setCat(index){
+  const service=services[index];
+  if(!service)return;
+  curServiceIndex=index;
+  curCat=service.name;
+  $('amt').value=Number(service.price)>0?Number(service.price):'';
+  renderCats();
+}
+function openEditService(index){
+  if(!isAdmin())return alert('تعديل الخدمة للمدير فقط');
+  const service=services[index];
+  if(!service)return;
+  editServiceIndex=index;
+  $('serviceName').value=service.name||'';
+  $('servicePrice').value=Number(service.price||0);
+  showEl('serviceBox');
+  scheduleTranslate();
+}
+function closeEditService(){
+  hide('serviceBox');
+  editServiceIndex=null;
+}
+async function saveService(){
+  if(!isAdmin())return alert('تعديل الخدمة للمدير فقط');
+  if(editServiceIndex===null||!services[editServiceIndex])return;
+  const name=$('serviceName').value.trim();
+  const price=Number($('servicePrice').value);
+  if(!name)return alert('أدخل اسم الخدمة');
+  if(!Number.isFinite(price)||price<0)return alert('أدخل سعر الخدمة');
+  services[editServiceIndex]={...services[editServiceIndex],name,price};
+  if(curServiceIndex===editServiceIndex){
+    curCat=name;
+    $('amt').value=price>0?price:'';
+  }
+  renderCats();
+  await saveWrite(db.collection('settings').doc('washServices').set({
+    items:services.map(s=>({name:s.name,price:Number(s.price||0),icon:s.icon,bg:s.bg})),
+    updatedAt:Date.now(),
+    updatedBy:myEmp.name
+  }));
+  closeEditService();
+  alert(savedMessage('✅ تم حفظ الخدمة: '+name+' - '+price+' درهم'));
+}
+function loadServices(){
+  db.collection('settings').doc('washServices').onSnapshot(doc=>{
+    const data=doc.exists?doc.data():null;
+    if(data&&Array.isArray(data.items)&&data.items.length){
+      services=DEFAULT_SERVICES.map((def,i)=>{
+        const saved=data.items[i]||{};
+        return{
+          name:String(saved.name||def.name),
+          price:Number(saved.price??def.price),
+          icon:saved.icon||def.icon,
+          bg:saved.bg||def.bg
+        };
+      });
+      if(services[curServiceIndex]){
+        curCat=services[curServiceIndex].name;
+        if(curStep===4||curStep===5)$('amt').value=Number(services[curServiceIndex].price)>0?Number(services[curServiceIndex].price):'';
+      }
+    }
+    renderCats();
+  },()=>{renderCats()});
+}
+
 function lockApp(){
   myEmp=null;currentPage='p10';
   if(navigator.onLine)db.collection('presence').doc(deviceId).delete().catch(()=>{});
   $('who').textContent='🔒 مقفل';$('pinIn').value='';
-  applyNavPermissions();showEl('pinBox');scheduleTranslate();
+  applyNavPermissions();renderCats();showEl('pinBox');scheduleTranslate();
 }
 ['click','keydown','touchstart'].forEach(e=>addEventListener(e,()=>lastActivity=Date.now(),{passive:true}));
 setInterval(()=>{if(myEmp&&Date.now()-lastActivity>10*60*1000)lockApp()},30000);
@@ -780,6 +888,7 @@ function showPage(id){
     if(p)p.style.display=id==='p'+i?'block':'none';
     if(b)b.classList.toggle('on',id==='p'+i);
   });
+  renderCats();
   render();
   if(id==='p7')renderEmp();
   scheduleTranslate();
@@ -795,6 +904,7 @@ function goStep(n){
   if(!myEmp)return showEl('pinBox');
   if(!requirePerm('canAdd','🔒 الإدخال يحتاج موافقة الإدارة'))return;
   if(n===2&&norm($('phone').value).length<7)return alert('أدخل رقم العميل');
+  if(n===4)renderCats();
   if(n===5)updatePackageInfo();
   if(n===7)$('summary').innerHTML='📞 '+esc($('phone').value)+'<br>👤 '+esc($('cName').value||'بدون اسم')+'<br>🚙 '+esc($('cModel').value||'-')+'<br>🔢 '+esc($('plate').value||'-')+' • '+esc($('pCity').value)+' • '+esc(plateCat)+'<br>🧽 '+esc(curCat)+'<br>'+(curPay==='باقة'?'🎁 باقة - خصم غسلة واحدة<br>💰 <b>0 درهم</b>':'💰 <b>'+esc($('amt').value)+' درهم</b>')+'<br>'+esc(curPay)+(curPhoto?'<br><img src="'+curPhoto+'" style="width:100%;height:140px;object-fit:cover;border-radius:12px">':'');
   curStep=n;
@@ -807,11 +917,15 @@ function clearForm(){
   $('phone').value=$('cName').value=$('plate').value=$('cModel').value='';
   $('carBtn').textContent='اختر السيارة';$('custBanner').className='cust-banner';curPhoto='';
   $('photoPrev').textContent='📸 اضغط للتصوير';
-  curCat='غسيل عادي';curPay='كاش';$('amt').value=60;setPay('كاش');
-  document.querySelectorAll('#catSeg button').forEach((b,i)=>b.classList.toggle('on',i===0));
+  curServiceIndex=0;
+  curCat=services[0]?services[0].name:'غسيل عادي';
+  curPay='كاش';
+  $('amt').value=services[0]&&Number(services[0].price)>0?Number(services[0].price):'';
+  setPay('كاش');
+  renderCats();
   setCT('letter');scheduleTranslate();
 }
-const findCustomer=ph=>washes.filter(w=>norm(w.phone)===norm(ph)).at(-1);
+const findCustomer=ph=>washes.filter(w=>norm(w.phone)===norm(ph)).slice().sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)).at(-1);
 function onPhone(){
   const b=$('custBanner');
   if(norm($('phone').value).length<7){b.className='cust-banner';return}
@@ -843,7 +957,6 @@ function renderPlateCats(){
 }
 function setCT(t){catType=t;plateCat=t==='letter'?'A':'1';$('bL').style.background=t==='letter'?'#2563EB':'#1E3A5F';$('bN').style.background=t==='number'?'#2563EB':'#1E3A5F';renderPlateCats()}
 function setPlateCat(v){plateCat=v;renderPlateCats()}
-function setCat(btn,name,price){curCat=name;document.querySelectorAll('#catSeg button').forEach(x=>x.classList.remove('on'));btn.classList.add('on');$('amt').value=price||''}
 function setPay(p){
   curPay=p;
   $('pay1').className=p==='كاش'?'on-cash':'';
@@ -899,7 +1012,7 @@ function openSettleC(ph){
 async function doSettle(){
   if(!requirePerm('canViewMoney','🔒 السداد يحتاج موافقة الإدارة'))return;
   let left=Number($('settleAmt').value||0);if(!(left>0)||!settleTarget)return;
-  const list=settleTarget.type==='one'?washes.filter(w=>w.id===settleTarget.id):washes.filter(w=>norm(w.phone)===norm(settleTarget.phone)&&remOf(w)>0).sort((a,b)=>a.createdAt-b.createdAt);
+  const list=settleTarget.type==='one'?washes.filter(w=>w.id===settleTarget.id):washes.filter(w=>norm(w.phone)===norm(settleTarget.phone)&&remOf(w)>0).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
   const batch=db.batch();
   for(const w of list){if(left<=0)break;const pay=Math.min(left,remOf(w));batch.update(db.collection('washes').doc(w.id),{paidAmount:paidOf(w)+pay,remaining:remOf(w)-pay,settlements:(w.settlements||[]).concat({amount:pay,date:today(),by:myEmp.name,method:settleMethod}),cashAmount:(w.cashAmount||0)+(settleMethod==='كاش'?pay:0),bankAmount:(w.bankAmount||0)+(settleMethod==='بنك'?pay:0),pay:remOf(w)-pay<=0?settleMethod:'آجل / حساب'});left-=pay}
   await saveWrite(batch.commit());
@@ -944,7 +1057,7 @@ function getStats(){
   return Object.values(a).sort((x,y)=>y.total-x.total);
 }
 function fillSelectors(){
-  const dates=washes.map(w=>String(w.date)).concat(packages.map(p=>String(p.date)));
+  const dates=washes.map(w=>String(w.date||'')).concat(packages.map(p=>String(p.date||''))).filter(d=>d.length>=7);
   const months=[...new Set(dates.map(d=>d.slice(0,7)).concat(today().slice(0,7)))].sort();
   const years=[...new Set(dates.map(d=>d.slice(0,4)).concat(today().slice(0,4)))].sort();
   const pm=$('monthSel').value,py=$('yearSel').value;
@@ -983,12 +1096,12 @@ function render(){
   if(todayFilter==='bank')td=td.filter(w=>w.pay==='بنك');
   if(todayFilter==='unpaid')td=td.filter(w=>remOf(w)>0);
   const q=$('searchToday').value.toLowerCase();
-  if(q)td=td.filter(w=>(w.phone+' '+w.plate+' '+w.model+' '+w.name).toLowerCase().includes(q));
+  if(q)td=td.filter(w=>((w.phone||'')+' '+(w.plate||'')+' '+(w.model||'')+' '+(w.name||'')).toLowerCase().includes(q));
   const allToday=washes.filter(w=>w.date===t),c=calcDay(t);
   const money=v=>can('canViewMoney')?v:'🔒';
   $('tCash').textContent=money(c.cash);$('tBank').textContent=money(c.bank);$('tUn').textContent=money(allToday.reduce((s,w)=>s+remOf(w),0));$('tCnt').textContent=allToday.length;
   $('todaySub').textContent=t+' • '+allToday.length+' غسيل';
-  $('todayList').innerHTML=td.slice().reverse().map(w=>'<div class="item">'+(can('canDelete')?'<button onclick="delWash(\''+w.id+'\')" style="float:left;background:#7F1D1D;color:#fff;border:0;border-radius:8px">×</button>':'')+'<b>📞 '+esc(w.phone)+'</b> • '+esc(w.name)+'<br>📅 <b>'+esc(washDateTime(w))+'</b><br><span class="plate">'+esc(w.plate||'-')+' | '+esc(w.plateCity||'')+' | '+esc(w.plateCat||'A')+'</span><br>🧽 '+esc(w.cat)+(can('canViewMoney')?' • 💰 <b>'+Number(w.amount||0)+'</b>':'')+'<br>'+badge(w)+(remOf(w)>0&&can('canViewMoney')?'<button onclick="openSettle(\''+w.id+'\')" style="width:100%;padding:11px;border:0;border-radius:10px;background:#F97316;color:#fff;font-weight:900;margin-top:6px">💰 سداد '+remOf(w)+'</button>':'')+(w.photo?'<img src="'+w.photo+'" style="width:100%;height:140px;object-fit:cover;border-radius:10px;margin-top:6px">':'')+'</div>').join('')||'لا يوجد غسيل اليوم';
+  $('todayList').innerHTML=td.slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).map(w=>'<div class="item">'+(can('canDelete')?'<button onclick="delWash(\''+w.id+'\')" style="float:left;background:#7F1D1D;color:#fff;border:0;border-radius:8px">×</button>':'')+'<b>📞 '+esc(w.phone)+'</b> • '+esc(w.name)+'<br>📅 <b>'+esc(washDateTime(w))+'</b><br><span class="plate">'+esc(w.plate||'-')+' | '+esc(w.plateCity||'')+' | '+esc(w.plateCat||'A')+'</span><br>🧽 '+esc(w.cat)+(can('canViewMoney')?' • 💰 <b>'+Number(w.amount||0)+'</b>':'')+'<br>'+badge(w)+(remOf(w)>0&&can('canViewMoney')?'<button onclick="openSettle(\''+w.id+'\')" style="width:100%;padding:11px;border:0;border-radius:10px;background:#F97316;color:#fff;font-weight:900;margin-top:6px">💰 سداد '+remOf(w)+'</button>':'')+(w.photo?'<img src="'+w.photo+'" style="width:100%;height:140px;object-fit:cover;border-radius:10px;margin-top:6px">':'')+'</div>').join('')||'لا يوجد غسيل اليوم';
   const stats=getStats();
   $('cntAll').textContent=stats.length;$('cntCash').textContent=stats.filter(a=>a.cash>0).length;$('cntBank').textContent=stats.filter(a=>a.bank>0).length;$('cntUnpaid').textContent=stats.filter(a=>a.unpaid>0).length;
   let acc=stats.filter(a=>!norm($('searchPh').value)||norm(a.phone).includes(norm($('searchPh').value)));
@@ -1142,7 +1255,7 @@ function enterApp(emp){
   myEmp=normalizeEmp(emp);lastActivity=Date.now();
   hide('pinBox');hide('setupBox');
   $('who').textContent=(myEmp.role==='admin'?'👑 ':'👷 ')+myEmp.name;
-  applyNavPermissions();showPage(firstAllowedPage());startPresence();scheduleTranslate();
+  applyNavPermissions();renderCats();showPage(firstAllowedPage());startPresence();scheduleTranslate();
 }
 async function checkPin(){
   const pin=$('pinIn').value.trim();
@@ -1207,7 +1320,7 @@ async function saveEditEmp(){
   if(pin){update.pinHash=await hashPin(pin);update.pin=firebase.firestore.FieldValue.delete()}
   await saveWrite(db.collection('employees').doc(editId).update(update));
   if(myEmp&&myEmp.id===editId)myEmp=normalizeEmp({...myEmp,...update});
-  closeEdit();applyNavPermissions();renderEmp();scheduleTranslate();
+  closeEdit();applyNavPermissions();renderCats();renderEmp();scheduleTranslate();
   alert(savedMessage('✅ تم حفظ صلاحيات الموظف، وأنت في الإدارة'));
 }
 async function toggleEmp(id){
@@ -1259,7 +1372,7 @@ function deleteEmp(id){
 }
 async function backup(){
   if(!isAdmin())return alert('النسخة الاحتياطية للمدير فقط');
-  const json=JSON.stringify({washes,packages});
+  const json=JSON.stringify({washes,packages,services});
   try{
     const file=new File([json],'backup-'+today()+'.json',{type:'application/json'});
     if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}
@@ -1271,9 +1384,13 @@ async function importData(data){
   if(!isAdmin()||!confirm('استيراد واستبدال البيانات؟'))return;
   const washData=Array.isArray(data)?data:[STRIPPED]
   const packageData=Array.isArray(data)?[]:(data.packages||[]);
+  const serviceData=Array.isArray(data)?null:(data.services||null);
   const batch=db.batch();
   washData.forEach(w=>{const id=String(w.id||db.collection('washes').doc().id);batch.set(db.collection('washes').doc(id),{...w,id})});
   packageData.forEach(p=>{const id=String(p.id||db.collection('packages').doc().id);batch.set(db.collection('packages').doc(id),{...p,id})});
+  if(Array.isArray(serviceData)&&serviceData.length){
+    batch.set(db.collection('settings').doc('washServices'),{items:serviceData,updatedAt:Date.now(),updatedBy:myEmp.name});
+  }
   await saveWrite(batch.commit());
   alert(savedMessage('✅ تم الاستيراد'));
 }
@@ -1311,7 +1428,7 @@ function loadEmployees(){
           lockApp();return;
         }
         $('who').textContent=(myEmp.role==='admin'?'👑 ':'👷 ')+myEmp.name;
-        applyNavPermissions();
+        applyNavPermissions();renderCats();
         if(!canOpenPage(currentPage))showPage(firstAllowedPage());
         else render();
       }
@@ -1322,23 +1439,23 @@ function loadEmployees(){
   },()=>{updateSyncStatus()});
 }
 function loadWashes(){
-  db.collection('washes').orderBy('createdAt').onSnapshot({includeMetadataChanges:true},s=>{
+  db.collection('washes').onSnapshot({includeMetadataChanges:true},s=>{
     hasPendingWrites=s.metadata.hasPendingWrites;
     washes=s.docs.map(d=>{
-      const w=d.data();
+      const w={id:d.id,...d.data()};
       if(w.paidAmount==null){w.paidAmount=String(w.pay||'').includes('آجل')?0:Number(w.amount||0);w.remaining=Number(w.amount||0)-w.paidAmount}
       w.settlements=Array.isArray(w.settlements)?w.settlements:(w.paidAmount?[{amount:w.paidAmount,date:w.date,method:w.pay}]:[]);
       w.cashAmount=0;w.bankAmount=0;
       w.settlements.forEach(x=>{if(x.method==='بنك')w.bankAmount+=Number(x.amount||0);else w.cashAmount+=Number(x.amount||0)});
       return w;
-    });
+    }).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
     updateSyncStatus();render();
   },()=>{updateSyncStatus()});
 }
 function loadPackages(){
-  db.collection('packages').orderBy('createdAt').onSnapshot({includeMetadataChanges:true},s=>{
+  db.collection('packages').onSnapshot({includeMetadataChanges:true},s=>{
     if(s.metadata.hasPendingWrites)hasPendingWrites=true;
-    packages=s.docs.map(d=>({id:d.id,...d.data()}));
+    packages=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
     updateSyncStatus();render();
   },()=>{updateSyncStatus()});
 }
@@ -1347,6 +1464,7 @@ setInterval(()=>{if(today()!==currentDay){currentDay=today();render();alert('�
 document.documentElement.dir='rtl';
 document.documentElement.lang=lang==='en'?'en':'ar';
 renderPlateCats();
+renderCats();
 applyNavPermissions();
 updateSyncStatus();
 applyTranslations(document.body);
@@ -1362,6 +1480,7 @@ db.enablePersistence({synchronizeTabs:true})
     loadEmployees();
     loadWashes();
     loadPackages();
+    loadServices();
   });
 </script>
 </body>
