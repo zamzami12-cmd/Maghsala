@@ -1,53 +1,1005 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Car Wash - Dark Blue</title><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><style>body{font-family:Arial;background:#0A1628;color:#F1F5F9;margin:0}.wrap{max-width:500px;margin:auto;padding:14px 14px 100px}.top{position:sticky;top:0;background:#0A1628;padding:12px;z-index:99;border-bottom:1px solid #1E3A5F}.top button{padding:15px;border:0;border-radius:16px;font-weight:900;cursor:pointer}.new{background:#FFC107;color:#111;width:100%;font-size:19px;box-shadow:0 0 18px rgba(255,193,7,.4)}.nav{display:flex;gap:8px;overflow-x:auto;margin-top:10px}.nav button{flex:1;min-width:90px;padding:14px;background:#122A4A;color:#E2E8F0;border:1px solid #1E3A5F;border-radius:14px;font-weight:900;white-space:nowrap}.nav button.on{background:#2563EB;color:#fff;box-shadow:0 0 14px rgba(37,99,235,.55);border-color:#60A5FA}.card{background:#122A4A;border-radius:22px;padding:16px;margin-top:12px;box-shadow:0 0 18px rgba(148,163,184,.12);border:1px solid #1E3A5F}#p7{background:#fff;border-radius:22px;padding:10px;margin-top:12px}#p7 .card{background:#0A1628;color:#F1F5F9;border:1px solid #1E3A5F}.big{font-size:34px;text-align:center;background:#0A1628;color:#F1F5F9;border:2px solid #60A5FA;border-radius:18px;padding:16px;width:100%;letter-spacing:4px;text-shadow:0 0 12px rgba(96,165,250,.6);direction:ltr}.key{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px;direction:ltr!important}.key button{padding:20px;font-size:24px;font-weight:900;border:1px solid #1E3A5F;border-radius:18px;background:#1E3A5F;color:#F1F5F9;direction:ltr}.key button:active{background:#2563EB;color:#fff}input,select,textarea{width:100%;padding:14px;border:2px solid #1E3A5F;border-radius:14px;background:#0A1628;color:#F1F5F9;font-size:17px;font-weight:800}input:focus,select:focus{border-color:#60A5FA;outline:none;box-shadow:0 0 12px rgba(96,165,250,.35)}select option{background:#122A4A}label{display:block;font-weight:900;color:#E2E8F0;margin:12px 0 5px}.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cats button{padding:18px;border:2px solid #1E3A5F;border-radius:18px;background:#0A1628;color:#F1F5F9;font-weight:900}.cats button.on{border-color:#60A5FA;background:#1E40AF;box-shadow:0 0 16px rgba(96,165,250,.35)}.pay{display:flex;gap:10px;margin-top:12px}.pay button{flex:1;padding:18px;border:2px solid #1E3A5F;border-radius:18px;background:#0A1628;color:#F1F5F9;font-weight:900;min-height:88px}.pay button.on-cash{border-color:#22C55E;background:#14532D}.pay button.on-bank{border-color:#60A5FA;background:#1E40AF}.pay button.on-credit{border-color:#FB923C;background:#7C2D12}.btn{width:100%;padding:17px;border:0;border-radius:16px;font-weight:900;font-size:18px;margin-top:12px;cursor:pointer}.btn-g{background:#2563EB;color:#fff;box-shadow:0 0 16px rgba(37,99,235,.45)}.btn-green{background:#22C55E;color:#fff}.btn-grey{background:#1E3A5F;color:#F1F5F9}.item{background:#0A1628;border-radius:16px;padding:12px;margin-top:10px;border:1px solid #1E3A5F}.plate{display:inline-block;background:#F1F5F9;color:#0A1628;border-radius:10px;padding:3px 10px;font-weight:900}.b-paid{background:#22C55E;color:#fff;border-radius:99px;padding:4px 12px}.b-bank{background:#3B82F6;color:#fff;border-radius:99px;padding:4px 12px}.b-un{background:#F97316;color:#fff;border-radius:99px;padding:4px 12px}table{width:100%;border-collapse:collapse;font-size:12px;color:#F1F5F9}th,td{border:1px solid #1E3A5F;padding:7px 3px;text-align:center}th{background:#1E3A5F}.modal{position:fixed;inset:0;background:rgba(2,6,23,.85);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px}.mbox{background:#122A4A;border:1px solid #1E3A5F;border-radius:22px;padding:20px;width:100%;max-width:420px;text-align:center}.pin{font-size:32px!important;text-align:center;letter-spacing:10px!important}.filt{display:flex;gap:8px;margin:10px 0}.filt button{flex:1;padding:12px;border:2px solid #1E3A5F;border-radius:12px;background:#0A1628;color:#E2E8F0;font-weight:900}.filt button.on{border-color:#60A5FA;color:#fff;background:#2563EB}.carlib{max-height:200px;overflow:auto;border:2px solid #60A5FA;border-radius:14px}.carlib button{display:block;width:100%;padding:12px;border:0;border-bottom:1px solid #1E3A5F;background:#0A1628;color:#F1F5F9;text-align:left}.platecol{max-height:150px;overflow:auto;border:2px solid #1E3A5F;border-radius:12px}.platecol button{display:block;width:100%;padding:9px;border:0;border-bottom:1px solid #1E3A5F;background:#0A1628;color:#F1F5F9}.platecol button.on{background:#2563EB;color:#fff}.cust-banner-wrap{height:54px;min-height:54px;margin-bottom:10px}.cust-banner{height:54px;min-height:54px;border-radius:14px;padding:7px 10px;text-align:center;font-weight:900;line-height:1.4;font-size:14px;visibility:hidden;opacity:0}.cust-banner.old{background:#14532D;color:#BBF7D0;border:2px solid #22C55E;visibility:visible;opacity:1}.cust-banner.new{background:#7C2D12;color:#FED7AA;border:2px solid #FB923C;visibility:visible;opacity:1}.lang-small{padding:3px 8px!important;border-radius:99px!important;border:0!important;background:#F1F5F9!important;color:#0A1628!important;font-weight:900!important;font-size:11px!important;min-width:0!important}.online-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#22C55E;box-shadow:0 0 8px #22C55E}.offline-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#64748B}</style></head><body><div class="wrap"><div class="top"><button type="button" class="new" onclick="show('p1');step(1)">➕ + جديد</button><div style="text-align:center;margin-top:8px"><span id="sync" style="background:#122A4A;color:#BFDBFE;padding:5px 12px;border-radius:99px;font-size:12px;font-weight:900;border:1px solid #1E3A5F">● ...</span> <span id="onlineTop" style="background:#14532D;color:#BBF7D0;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:900">🟢 أونلاين: -</span> <span id="who" style="background:#2563EB;color:#fff;padding:5px 12px;border-radius:99px;font-size:12px;font-weight:900">🔒 مقفل</span> <button type="button" onclick="toggleLang()" class="lang-small" id="langBtn">EN</button></div><div class="nav"><button type="button" id="n2" onclick="show('p2')">🧾 1 - اليوم</button><button type="button" id="n8" onclick="show('p8')">🚗 غسيل اليوم</button><button type="button" id="n1" onclick="show('p1');step(1)">📱 + جديد - أرقام</button><button type="button" id="n3" onclick="show('p3')">👥 العملاء</button><button type="button" id="n4" onclick="show('p4')">📅 شهري</button><button type="button" id="n5" onclick="show('p5')">📊 سنوي</button><button type="button" id="n6" onclick="show('p6')">📋 بيانات العملاء</button><button type="button" id="n7" onclick="show('p7')" style="background:#4C1D95;color:#fff">👑 الإدارة</button></div></div>
-<div id="pinBox" class="modal"><div class="mbox"><div style="font-size:44px">🔒</div><h2 style="color:#F1F5F9">أدخل الرمز السري - إجباري</h2><div style="color:#94A3B8;font-size:13px">لا يمكن الدخول بدون الرمز</div><input id="pinIn" class="pin" type="tel" maxlength="6" placeholder="••••"><button type="button" class="btn btn-g" onclick="checkPin()">✅ دخول</button><div id="pinErr" style="color:#FCA5A5;display:none;font-weight:900">❌ رمز خاطئ - حاول تاني</div></div></div>
-<div id="setupBox" class="modal" style="display:none"><div class="mbox"><h2>👑 إعداد المدير - أول مرة</h2><label style="text-align:right">👤 اسمك</label><input id="admName" value="المدير"><label style="text-align:right">🔑 رمزك - 4 أرقام - إجباري</label><input id="admPin" class="pin" type="tel" maxlength="6"><button type="button" class="btn btn-g" onclick="saveSetup()">✅ حفظ</button></div></div>
-<div id="settleBox" class="modal" style="display:none"><div class="mbox"><h3 id="settleT">سداد</h3><div id="settleInfo"></div><label style="text-align:right">💰 المبلغ المدفوع الآن</label><input id="settleAmt" type="number" style="text-align:center;font-size:26px"><div class="pay"><button type="button" id="sCash" class="on-cash" onclick="setSM('كاش')">💵 كاش</button><button type="button" id="sBank" onclick="setSM('بنك')">🏦 بنك</button></div><button type="button" class="btn" style="background:#F97316;color:#fff" onclick="doSettle()">✅ تأكيد السداد</button><button type="button" class="btn btn-grey" onclick="document.getElementById('settleBox').style.display='none'">إلغاء</button></div></div>
-<div id="p2"><div class="card"><b style="color:#F1F5F9">🧾 1 - اليوم - ملخص - بتوقيت الإمارات 🇦🇪</b><div style="color:#94A3B8;font-size:12px" id="uaeDate">توقيت الإمارات: -</div><div style="display:flex;gap:8px;text-align:center;margin-top:10px"><div style="flex:1;background:#14532D;border-radius:14px;padding:14px;color:#BBF7D0">💵 كاش<br><b id="tCash" style="color:#fff;font-size:22px">0</b></div><div style="flex:1;background:#1E40AF;border-radius:14px;padding:14px;color:#BFDBFE">🏦 بنك<br><b id="tBank" style="color:#fff;font-size:22px">0</b></div><div style="flex:1;background:#7C2D12;border-radius:14px;padding:14px;color:#FED7AA">🔴 آجل<br><b id="tUn" style="color:#fff;font-size:22px">0</b></div><div style="flex:1;background:#1E3A5F;border-radius:14px;padding:14px;color:#E2E8F0">🚗 اليوم<br><b id="tCnt" style="color:#fff;font-size:22px">0</b></div></div><div style="background:#14532D;border-radius:14px;padding:12px;margin-top:10px;text-align:center;color:#BBF7D0;font-weight:900">🟢 أونلاين الآن: <b id="onlineCount" style="color:#fff;font-size:20px">-</b> <span style="font-size:12px">• يتصفر كل يوم 12:00 بالليل - الإمارات</span></div><div id="onlineList" style="margin-top:8px"></div><button type="button" class="btn btn-g" onclick="show('p8')">🚗 عرض غسيل اليوم في صفحة لوحدها ➡️</button><button type="button" class="btn" style="background:#FFC107;color:#111" onclick="show('p1');step(1)">➕ + غسيل جديد - صفحة الأرقام</button></div></div>
-<div id="p8" style="display:none"><div class="card"><b style="color:#F1F5F9">🚗 غسيل اليوم - صفحة لوحدها</b><div style="color:#CBD5E1;font-size:13px" id="todaySub"></div><input id="searchToday" placeholder="🔍 بحث باللوحة أو الهاتف أو السيارة..." oninput="render()" style="margin-top:8px;text-align:center"><div class="filt"><button type="button" id="fa" class="on" onclick="setTF('all')">📋 الكل</button><button type="button" id="fp" onclick="setTF('paid')">💵 كاش</button><button type="button" id="fb" onclick="setTF('bank')">🏦 بنك</button><button type="button" id="fu" onclick="setTF('unpaid')">🔴 آجل</button></div><div id="todayList"></div><button type="button" class="btn btn-grey" onclick="show('p2')">⬅️ رجوع لملخص اليوم</button></div></div>
-<div id="p1" style="display:none"><div class="card"><div id="s1"><div class="cust-banner-wrap"><div id="custBannerTop" class="cust-banner"></div></div><input id="phone" class="big" placeholder="05..." readonly><div class="key"><button type="button" onclick="pn('1')">1</button><button type="button" onclick="pn('2')">2</button><button type="button" onclick="pn('3')">3</button><button type="button" onclick="pn('4')">4</button><button type="button" onclick="pn('5')">5</button><button type="button" onclick="pn('6')">6</button><button type="button" onclick="pn('7')">7</button><button type="button" onclick="pn('8')">8</button><button type="button" onclick="pn('9')">9</button><button type="button" onclick="pn('+')">+</button><button type="button" onclick="pn('0')">0</button><button type="button" onclick="pd()">⌫</button></div><button type="button" class="btn btn-g" onclick="step(2)">التالي ➡️ - متابعة بالرقم</button></div>
-<div id="s2" style="display:none"><label>👤 اسم العميل</label><input id="cName" placeholder="مثال: محمد"><label>🚙 موديل السيارة</label><button type="button" onclick="openLib()" style="width:100%;padding:14px;border:2px solid #60A5FA;border-radius:14px;background:#0A1628;color:#F1F5F9;font-weight:900">🚗 <span id="carBtn">اختر السيارة</span> ▼</button><input type="hidden" id="cModel"><div id="libWrap" style="display:none"><input id="carSearch" placeholder="🔍 ابحث..." oninput="renderLib()" style="margin-top:8px"><div id="carLib" class="carlib"></div></div><label>نوع السيارة</label><select id="cType"><option>سيدان</option><option>جيب / SUV</option><option>بيك أب</option><option>فان</option><option>أخرى</option></select><div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="btn btn-grey" onclick="goBack()" style="margin:0">⬅️ رجوع</button><button type="button" class="btn btn-g" onclick="step(3)" style="margin:0">التالي ➡️</button></div></div>
-<div id="s3" style="display:none"><label>🔢 رقم اللوحة</label><input id="plate" type="tel" placeholder="12345"><label>مدينة اللوحة</label><select id="pCity"><option>الشارقة</option><option>دبي</option><option>أبوظبي</option><option>عجمان</option><option>رأس الخيمة</option><option>الفجيرة</option><option>أم القيوين</option><option>العين</option><option>أخرى</option></select><label>فئة اللوحة</label><div style="display:flex;gap:8px"><button type="button" id="bL" onclick="setCT('letter')" style="flex:1;padding:13px;border-radius:14px;background:#2563EB;color:#fff;font-weight:900;border:0">🔤 حروف</button><button type="button" id="bN" onclick="setCT('number')" style="flex:1;padding:13px;border-radius:14px;background:#1E3A5F;color:#F1F5F9;font-weight:900;border:0">🔢 أرقام</button></div><div id="pCol" class="platecol" style="margin-top:8px"></div><div style="text-align:center;margin-top:6px;color:#E2E8F0">المختار: <b id="pShow" style="color:#fff">A</b></div><div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="btn btn-grey" onclick="goBack()" style="margin:0">⬅️ رجوع</button><button type="button" class="btn btn-g" onclick="step(4)" style="margin:0">التالي ➡️</button></div></div>
-<div id="s4" style="display:none"><div style="text-align:center;font-weight:900">🧽 نوع الغسيل</div><div class="cats" id="catSeg" style="margin-top:10px"><button type="button" onclick="setCat(this,'غسيل عادي',30)" class="on">🚿 غسيل عادي<br><b style="font-size:22px;color:#93C5FD">30</b></button><button type="button" onclick="setCat(this,'غسيل كامل',60)">🧽 غسيل كامل<br><b style="font-size:22px;color:#93C5FD">60</b></button><button type="button" onclick="setCat(this,'تلميع',120)">✨ تلميع<br><b style="font-size:22px;color:#93C5FD">120</b></button><button type="button" onclick="setCat(this,'داخلي وخارجي',80)">🪑 + 🚿 داخلي وخارجي<br><b style="font-size:22px;color:#93C5FD">80</b></button><button type="button" onclick="setCat(this,'غسيل محرك',50)">⚙️ غسيل محرك<br><b style="font-size:22px;color:#93C5FD">50</b></button><button type="button" onclick="setCat(this,'أخرى',0)">❓ أخرى</button></div><div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="btn btn-grey" onclick="goBack()" style="margin:0">⬅️ رجوع</button><button type="button" class="btn btn-g" onclick="step(5)" style="margin:0">التالي ➡️</button></div></div>
-<div id="s5" style="display:none"><label>💰 المبلغ</label><div style="display:flex;gap:8px"><button type="button" onclick="chg(-10)" style="padding:14px 20px;font-size:22px;border:0;border-radius:14px;background:#7F1D1D;color:#fff">-</button><input id="amt" type="number" value="30" style="text-align:center;font-size:26px"><button type="button" onclick="chg(10)" style="padding:14px 20px;font-size:22px;border:0;border-radius:14px;background:#14532D;color:#fff">+</button></div><div class="pay"><button type="button" id="pay1" onclick="setPay('كاش')" class="on-cash">💵<br>كاش<br><small>نقداً</small></button><button type="button" id="pay2" onclick="setPay('بنك')">🏦<br>بنك<br><small>بطاقة / تحويل</small></button><button type="button" id="pay3" onclick="setPay('آجل / حساب')">🔴<br>آجل<br><small>غير مدفوع</small></button></div><div id="payHint" style="text-align:center;margin-top:8px;color:#4ADE80;font-weight:900">💵 كاش - مدفوع</div><div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="btn btn-grey" onclick="goBack()" style="margin:0">⬅️ رجوع</button><button type="button" class="btn btn-g" onclick="step(6)" style="margin:0">التالي ➡️</button></div></div>
-<div id="s6" style="display:none"><div style="text-align:center;font-weight:900">📸 تصوير السيارة</div><button type="button" onclick="document.getElementById('photoIn').click()" style="width:100%;padding:20px;border:3px dashed #60A5FA;border-radius:18px;background:#0A1628;color:#F1F5F9;font-weight:900;margin-top:10px"><div id="photoPrev">📸<br>اضغط هنا للتصوير</div><input type="file" id="photoIn" accept="image/*" capture="environment" hidden onchange="onPhoto(event)"></button><div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="btn btn-grey" onclick="goBack()" style="margin:0">⬅️ رجوع</button><button type="button" class="btn btn-g" onclick="step(7)" style="margin:0">التالي ➡️ - تأكيد</button></div></div>
-<div id="s7" style="display:none"><div style="text-align:center;font-weight:900">✅ تأكيد قبل الحفظ</div><div id="summary" style="background:#0A1628;border:2px solid #60A5FA;border-radius:16px;padding:12px;line-height:2;text-align:center;margin-top:10px;color:#F1F5F9"></div><div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="btn btn-grey" onclick="goBack()" style="margin:0">⬅️ رجوع</button><button type="button" class="btn btn-green" onclick="addWash()" style="margin:0">✅ حفظ</button></div></div>
-</div></div>
-<div id="p3" style="display:none"><div class="card"><b>👥 العملاء - تصفية</b><div style="color:#94A3B8;font-size:12px;margin-top:4px" id="custFilterInfo"></div><input id="searchPh" placeholder="🔍 البحث برقم العميل 05..." oninput="render()" style="margin-top:8px;text-align:center"><div class="filt"><button type="button" id="ca" class="on" onclick="setCF('all')">📋 الكل<br><small id="cntAll">0</small></button><button type="button" id="cc" onclick="setCF('cash')">💵 كاش<br><small id="cntCash">0</small></button><button type="button" id="cb" onclick="setCF('bank')">🏦 بنك<br><small id="cntBank">0</small></button><button type="button" id="cu" onclick="setCF('unpaid')">🔴 آجل<br><small id="cntUnpaid">0</small></button></div><div id="custList"></div></div></div>
-<div id="p4" style="display:none"><div class="card"><b>📅 الجدول الشهري</b><label>اختر الشهر</label><select id="monthSel" onchange="render()"></select><div id="monthTbl" style="overflow-x:auto;margin-top:8px"></div><div id="monthBest" style="margin-top:8px;font-weight:800;color:#E2E8F0"></div><button type="button" class="btn" style="background:#2563EB;color:#fff" onclick="expMonth()">📊 Excel - الشهري</button></div></div>
-<div id="p5" style="display:none"><div class="card"><b>📊 الجدول السنوي</b><label>اختر السنة</label><select id="yearSel" onchange="render()"></select><div id="yearTbl" style="overflow-x:auto;margin-top:8px"></div><div id="yearBest" style="margin-top:8px;font-weight:800;color:#E2E8F0"></div><button type="button" class="btn" style="background:#2563EB;color:#fff" onclick="expYear()">📊 Excel - السنوي</button></div><div class="card"><b>🏆 الفئات الأكثر طلباً</b><div id="catRep"></div></div></div>
-<div id="p6" style="display:none"><div class="card"><b>📋 جدول بيانات العملاء</b><div id="custTbl" style="overflow-x:auto;margin-top:8px"></div><div id="custBest" style="margin-top:8px;font-weight:800;color:#E2E8F0"></div><button type="button" class="btn" style="background:#2563EB;color:#fff" onclick="expCust()">📊 Excel - العملاء</button></div></div>
-<div id="p7" style="display:none"><div class="card" style="background:#0A1628"><b style="color:#fff">🟢 المتواجدون الآن - Online</b><div id="onlineAdmin" style="margin-top:8px;color:#E2E8F0">جارٍ التحميل...</div></div><div class="card" style="background:#0A1628;color:#fff"><b>👑 الإدارة - المدير فقط</b><label style="color:#DDD6FE">👤 اسم الموظف</label><input id="newName" placeholder="مثال: أحمد"><label style="color:#DDD6FE">🔑 رمز الموظف - إجباري</label><input id="newPin" class="pin" type="tel" maxlength="6"><div style="font-weight:900;margin-top:8px">صلاحيات:</div><div style="text-align:right;line-height:2;color:#fff"><label><input type="checkbox" id="q1" checked style="width:22px"> ➕ إدخال غسيل</label><label><input type="checkbox" id="q2" checked style="width:22px"> 🧾 اليوم</label><label><input type="checkbox" id="q3" checked style="width:22px"> 💰 الأموال</label><label><input type="checkbox" id="q4" checked style="width:22px"> 📅 شهري</label><label><input type="checkbox" id="q5" style="width:22px"> 📊 سنوي</label><label><input type="checkbox" id="q6" style="width:22px"> 👥 العملاء</label><label><input type="checkbox" id="q7" style="width:22px"> 🗑️ حذف</label><label><input type="checkbox" id="q8" style="width:22px"> 📊 تصدير</label></div><button type="button" class="btn" style="background:#2563EB;color:#fff" onclick="addEmp()">➕ إضافة موظف</button></div><div id="empList"></div><div class="card" style="background:#0A1628"><b style="color:#fff">💾 نسخة احتياطية</b><button type="button" class="btn" style="background:#4C1D95;color:#fff" onclick="backup()">💾 حفظ نسخة / مشاركة</button><button type="button" class="btn btn-grey" onclick="document.getElementById('imp').click()">📤 استيراد ملف</button><input type="file" id="imp" accept=".json" hidden onchange="impFile(event)"><textarea id="pasteBox" rows="3" placeholder="أو الصق النسخة هنا..." style="margin-top:8px;font-size:11px"></textarea><button type="button" class="btn" style="background:#F97316;color:#fff" onclick="impPaste()">📥 استيراد من اللصق</button></div><div class="card" id="backupBox" style="display:none"><textarea id="backupTxt" rows="3" readonly style="font-size:11px"></textarea><button type="button" class="btn" style="background:#2563EB;color:#fff" onclick="copyB()">📋 نسخ الكل</button></div></div>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Car Wash</title>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<style>
+*{box-sizing:border-box}body{font-family:Arial;background:#0A1628;color:#F1F5F9;margin:0}
+.wrap{max-width:500px;margin:auto;padding:14px 14px 100px}
+.top{position:sticky;top:0;background:#0A1628;padding:12px;z-index:99;border-bottom:1px solid #1E3A5F}
+.topActions{direction:ltr;display:flex;gap:8px;justify-content:flex-start;margin-bottom:8px}
+.topActions button{padding:10px 18px;border:0;border-radius:14px;font-weight:900;font-size:15px;cursor:pointer}
+#n1{background:#FFC107;color:#111}#n2{background:#122A4A;color:#E2E8F0;border:1px solid #1E3A5F}#n2.on{background:#2563EB;color:#fff}
+.nav{display:flex;gap:8px;overflow-x:auto;margin-top:10px}
+.nav button{flex:1;min-width:90px;padding:14px;background:#122A4A;color:#E2E8F0;border:1px solid #1E3A5F;border-radius:14px;font-weight:900;white-space:nowrap}
+.nav button.on{background:#2563EB;color:#fff}
+#n9{background:#4C1D95;color:#E9D5FF;border-color:#A855F7}
+#n9.on{background:#9333EA;color:#fff}
+.card{background:#122A4A;border-radius:22px;padding:16px;margin-top:12px;border:1px solid #1E3A5F}
+#p7{background:#fff;border-radius:22px;padding:10px;margin-top:12px}#p7 .card{background:#0A1628}
+.big{font-size:34px;text-align:center;background:#0A1628;color:#fff;border:2px solid #60A5FA;border-radius:18px;padding:16px;width:100%;direction:ltr}
+.key{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;direction:ltr}
+.key button{padding:20px;font-size:24px;font-weight:900;border:1px solid #1E3A5F;border-radius:18px;background:#1E3A5F;color:#fff}
+input,select,textarea{width:100%;padding:14px;border:2px solid #1E3A5F;border-radius:14px;background:#0A1628;color:#fff;font-size:17px;font-weight:800}
+label{display:block;font-weight:900;margin:12px 0 5px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cats button{padding:18px;border:3px solid transparent;border-radius:18px;color:#fff;font-weight:900;font-size:17px;cursor:pointer;min-height:92px}
+.cats button small{display:block;font-size:24px;margin-top:6px}
+.cats button.on{border-color:#fff;box-shadow:0 0 0 3px #0A1628,0 0 18px rgba(255,255,255,.65);transform:scale(1.02)}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.pay button{padding:18px;border:2px solid #1E3A5F;border-radius:18px;background:#0A1628;color:#fff;font-weight:900}
+.pay .on-cash{background:#14532D;border-color:#22C55E}.pay .on-bank{background:#1E40AF;border-color:#60A5FA}.pay .on-credit{background:#7C2D12;border-color:#FB923C}.pay .on-package{background:#4C1D95;border-color:#C084FC}
+.btn{width:100%;padding:17px;border:0;border-radius:16px;font-weight:900;font-size:18px;margin-top:12px;cursor:pointer}
+.btn-g{background:#2563EB;color:#fff}.btn-green{background:#22C55E;color:#fff}.btn-grey{background:#1E3A5F;color:#fff}.btn-package{background:linear-gradient(135deg,#7C3AED,#DB2777);color:#fff}
+.item{background:#0A1628;border-radius:16px;padding:12px;margin-top:10px;border:1px solid #1E3A5F}
+.package-card{background:#0A1628;border:2px solid #7C3AED;border-radius:18px;padding:14px;margin-top:12px;line-height:1.9}
+.package-card.finished{border-color:#475569;opacity:.75}
+.package-card.expired{border-color:#F97316;opacity:.85}
+.package-progress{height:14px;background:#1E3A5F;border-radius:99px;overflow:hidden;margin-top:8px}
+.package-progress div{height:100%;background:linear-gradient(90deg,#9333EA,#DB2777)}
+.wash-history{background:#122A4A;border:1px solid #1E3A5F;border-radius:12px;padding:10px;margin-top:8px;line-height:1.8}
+.money-stack{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.money-row{display:flex;justify-content:space-between;align-items:center;padding:13px 14px;border-radius:14px;font-weight:900;font-size:17px}
+.money-cash{background:#14532D;color:#BBF7D0;border:2px solid #22C55E}
+.money-bank{background:#1E40AF;color:#BFDBFE;border:2px solid #3B82F6}
+.money-credit{background:#7C2D12;color:#FED7AA;border:2px solid #F97316}
+.money-total{background:#1E3A5F;color:#fff;border:2px solid #60A5FA}
+.money-package{background:#4C1D95;color:#E9D5FF;border:2px solid #A855F7}
+.plate{background:#fff;color:#0A1628;border-radius:10px;padding:3px 10px;font-weight:900}
+.b-paid{background:#22C55E;color:#fff;border-radius:99px;padding:4px 12px}.b-bank{background:#3B82F6;color:#fff;border-radius:99px;padding:4px 12px}.b-un{background:#F97316;color:#fff;border-radius:99px;padding:4px 12px}.b-package{background:#9333EA;color:#fff;border-radius:99px;padding:4px 12px}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #1E3A5F;padding:7px 3px;text-align:center}th{background:#1E3A5F}
+.edit-table-btn{padding:8px 10px;border:0;border-radius:10px;background:#FFC107;color:#111;font-weight:900;white-space:nowrap;cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(2,6,23,.9);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px}
+.mbox{background:#122A4A;border-radius:22px;padding:20px;width:100%;max-width:420px;text-align:center;max-height:90vh;overflow:auto}
+.pin{font-size:32px!important;text-align:center;letter-spacing:10px}
+.filt{display:flex;gap:8px;margin:10px 0}.filt button{flex:1;padding:12px;border:2px solid #1E3A5F;border-radius:12px;background:#0A1628;color:#fff;font-weight:900}.filt button.on{background:#2563EB}
+.carlib,.platecol{max-height:200px;overflow:auto;border:2px solid #60A5FA;border-radius:14px}
+.carlib button,.platecol button{display:block;width:100%;padding:12px;border:0;border-bottom:1px solid #1E3A5F;background:#0A1628;color:#fff}
+.platecol button.on{background:#2563EB}
+.cust-banner-wrap{height:54px;margin-bottom:10px}.cust-banner{height:54px;border-radius:14px;padding:7px;text-align:center;font-weight:900;visibility:hidden}
+.cust-banner.old{background:#14532D;color:#BBF7D0;visibility:visible}.cust-banner.new{background:#7C2D12;color:#FED7AA;visibility:visible}
+.lang-small{padding:3px 8px;border-radius:99px;border:0;background:#fff;font-weight:900;font-size:11px}
+.badge{background:#122A4A;color:#BFDBFE;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:900}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+<div class="topActions">
+<button id="n1" onclick="showPage('p1');goStep(1)">➕ جديد</button>
+<button id="n2" onclick="showPage('p2')">🧾 اليوم</button>
 </div>
+<div style="text-align:center">
+<span id="sync" class="badge">● جاري الاتصال</span>
+<span id="onlineTop" class="badge" style="background:#14532D;color:#BBF7D0">🟢 أونلاين: -</span>
+<span id="who" class="badge" style="background:#2563EB;color:#fff">🔒 مقفل</span>
+<button onclick="toggleLang()" class="lang-small" id="langBtn">EN</button>
+<button onclick="lockApp()" class="lang-small" style="background:#F97316;color:#fff">🔒 قفل</button>
+</div>
+<div class="nav">
+<button id="n8" onclick="showPage('p8')">🚗 غسيل اليوم</button>
+<button id="n3" onclick="showPage('p3')">👥 العملاء</button>
+<button id="n9" onclick="showPage('p9')">🎁 الباقات</button>
+<button id="n4" onclick="showPage('p4')">📅 شهري</button>
+<button id="n5" onclick="showPage('p5')">📊 سنوي</button>
+<button id="n6" onclick="showPage('p6')">📋 البيانات</button>
+<button id="n7" onclick="showPage('p7')" style="background:#4C1D95;color:#fff">👑 الإدارة</button>
+</div>
+</div>
+
+<div id="pinBox" class="modal"><div class="mbox"><div style="font-size:44px">🔒</div><h2>أدخل الرقم السري</h2><input id="pinIn" class="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••"><button class="btn btn-g" onclick="checkPin()">✅ دخول</button><div id="pinErr" style="color:#FCA5A5;display:none;font-weight:900">❌ رقم سري خاطئ أو الحساب موقوف</div></div></div>
+
+<div id="setupBox" class="modal" style="display:none"><div class="mbox"><h2>👑 إعداد المدير</h2><label style="text-align:right">الاسم</label><input id="admName" value="المدير"><label style="text-align:right">الرقم السري 4 إلى 6 أرقام</label><input id="admPin" class="pin" type="password" inputmode="numeric" maxlength="6"><button class="btn btn-g" onclick="saveSetup()">✅ حفظ</button></div></div>
+
+<div id="exportBox" class="modal" style="display:none"><div class="mbox">
+<h2>📊 Export</h2>
+<div id="exportName" style="color:#BFDBFE;font-weight:900"></div>
+<div style="color:#94A3B8;font-size:13px;margin:8px 0">اختار مشاركة / حفظ ملف، أو تنزيل، أو نسخ</div>
+<textarea id="exportTxt" rows="8" readonly style="direction:ltr;text-align:left;font-size:12px"></textarea>
+<button class="btn btn-green" onclick="shareExport()">📤 مشاركة / حفظ ملف</button>
+<button class="btn btn-g" onclick="downloadExport()">⬇️ تنزيل الملف</button>
+<button class="btn" style="background:#F97316;color:#fff" onclick="copyExport()">📋 نسخ البيانات</button>
+<button class="btn btn-grey" onclick="hide('exportBox')">إغلاق</button>
+</div></div>
+
+<div id="packageBox" class="modal" style="display:none"><div class="mbox" style="text-align:right">
+<h2 style="text-align:center">🎁 باقة يدوية</h2>
+<div style="color:#CBD5E1;text-align:center">حدد عدد الغسلات والسعر يدوياً</div>
+<label>📞 رقم العميل</label><input id="pkgPhone" type="tel" placeholder="05...">
+<label>👤 اسم العميل</label><input id="pkgName">
+<label>🚗 عدد الغسلات - يدوي</label><input id="pkgCount" type="number" min="1" placeholder="مثال: 5">
+<label>💰 سعر الباقة - يدوي</label><input id="pkgPrice" type="number" min="0" placeholder="مثال: 250">
+<label>📅 تاريخ الانتهاء - اختياري</label><input id="pkgExpiry" type="date">
+<label>طريقة الدفع</label>
+<div class="pay">
+<button id="pkgCash" class="on-cash" onclick="setPackageMethod('كاش')">💵 كاش</button>
+<button id="pkgBank" onclick="setPackageMethod('بنك')">🏦 بنك</button>
+</div>
+<div style="display:flex;gap:8px;margin-top:12px">
+<button class="btn btn-grey" onclick="closePackage()" style="margin:0">إلغاء</button>
+<button class="btn btn-package" onclick="savePackage()" style="margin:0">🎁 حفظ الباقة</button>
+</div>
+</div></div>
+
+<div id="editPackageBox" class="modal" style="display:none"><div class="mbox" style="text-align:right">
+<h2 style="text-align:center">✏️ تعديل باقة</h2>
+<div style="color:#94A3B8;text-align:center">التعديل للمدير فقط</div>
+<label>👤 اسم العميل</label><input id="editPkgName">
+<label>📞 رقم العميل</label><input id="editPkgPhone" type="tel">
+<label>🚗 إجمالي الغسلات</label><input id="editPkgTotal" type="number" min="1">
+<label>✅ المتبقي</label><input id="editPkgRemaining" type="number" min="0">
+<label>💰 سعر الباقة</label><input id="editPkgPrice" type="number" min="0">
+<label>📅 تاريخ الانتهاء</label><input id="editPkgExpiry" type="date">
+<div style="display:flex;gap:8px;margin-top:12px">
+<button class="btn btn-grey" onclick="closeEditPackage()" style="margin:0">إلغاء</button>
+<button class="btn btn-green" onclick="saveEditPackage()" style="margin:0">✅ حفظ</button>
+</div>
+</div></div>
+
+<div id="editBox" class="modal" style="display:none"><div class="mbox" style="text-align:right"><h2 style="text-align:center">✏️ تعديل موظف</h2><label>الاسم</label><input id="editName"><label>رقم سري جديد - اتركه فارغاً لعدم التغيير</label><input id="editPin" class="pin" type="password" inputmode="numeric" maxlength="6"><label>الحالة</label><select id="editActive"><option value="true">✅ نشط</option><option value="false">⛔ موقوف</option></select><div id="editPerms" style="line-height:2"></div><div style="display:flex;gap:8px"><button class="btn btn-grey" onclick="closeEdit()" style="margin:0">إلغاء</button><button class="btn btn-green" onclick="saveEditEmp()" style="margin:0">✅ حفظ</button></div></div></div>
+
+<div id="editCustomerBox" class="modal" style="display:none"><div class="mbox" style="text-align:right"><h2 style="text-align:center">✏️ تعديل بيانات العميل</h2><div style="color:#94A3B8;text-align:center">التعديل للمدير فقط ويتطبق على كل غسلات وباقات العميل</div><label>👤 اسم العميل</label><input id="editCustName"><label>📞 رقم الهاتف</label><input id="editCustPhone" type="tel"><label>🔢 رقم اللوحة</label><input id="editCustPlate"><label>🏙️ مدينة اللوحة</label><select id="editCustCity"><option>الشارقة</option><option>دبي</option><option>أبوظبي</option><option>عجمان</option><option>رأس الخيمة</option><option>الفجيرة</option><option>أم القيوين</option><option>العين</option><option>أخرى</option></select><label>🚙 موديل السيارة</label><input id="editCustModel"><div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-grey" onclick="closeEditCustomer()" style="margin:0">إلغاء</button><button class="btn btn-green" onclick="saveEditCustomer()" style="margin:0">✅ حفظ التعديل</button></div></div></div>
+
+<div id="settleBox" class="modal" style="display:none"><div class="mbox"><h3 id="settleT"></h3><div id="settleInfo"></div><label style="text-align:right">المبلغ</label><input id="settleAmt" type="number"><div class="pay"><button id="sCash" class="on-cash" onclick="setSM('كاش')">💵 كاش</button><button id="sBank" onclick="setSM('بنك')">🏦 بنك</button></div><button class="btn" style="background:#F97316;color:#fff" onclick="doSettle()">✅ تأكيد</button><button class="btn btn-grey" onclick="hide('settleBox')">إلغاء</button></div></div>
+
+<section id="p2"><div class="card"><b>🧾 اليوم - الإمارات 🇦🇪</b><div id="uaeDate" style="color:#94A3B8;font-size:12px"></div><div style="display:flex;gap:8px;text-align:center;margin-top:10px"><div style="flex:1;background:#14532D;border-radius:14px;padding:14px">💵 كاش<br><b id="tCash" style="font-size:22px">0</b></div><div style="flex:1;background:#1E40AF;border-radius:14px;padding:14px">🏦 بنك<br><b id="tBank" style="font-size:22px">0</b></div><div style="flex:1;background:#7C2D12;border-radius:14px;padding:14px">🔴 آجل<br><b id="tUn" style="font-size:22px">0</b></div><div style="flex:1;background:#1E3A5F;border-radius:14px;padding:14px">🚗 اليوم<br><b id="tCnt" style="font-size:22px">0</b></div></div><div style="background:#14532D;border-radius:14px;padding:12px;margin-top:10px;text-align:center;font-weight:900">🟢 أونلاين: <b id="onlineCount">-</b></div><div id="presenceList"></div><button class="btn btn-g" onclick="showPage('p8')">🚗 غسيل اليوم</button><button class="btn btn-package" onclick="openPackage()">🎁 شراء باقة يدوية</button><div id="todayPackages"></div></div></section>
+
+<section id="p8" style="display:none"><div class="card"><b>🚗 غسيل اليوم</b><div id="todaySub"></div><input id="searchToday" placeholder="🔍 بحث" oninput="render()" style="margin-top:8px"><div class="filt"><button id="fa" class="on" onclick="setTF('all')">الكل</button><button id="fp" onclick="setTF('cash')">💵 كاش</button><button id="fb" onclick="setTF('bank')">🏦 بنك</button><button id="fu" onclick="setTF('unpaid')">🔴 آجل</button></div><div id="todayList"></div><button class="btn btn-grey" onclick="showPage('p2')">⬅️ اليوم</button></div></section>
+
+<section id="p1" style="display:none"><div class="card">
+<div id="s1"><div class="cust-banner-wrap"><div id="custBanner" class="cust-banner"></div></div><input id="phone" class="big" placeholder="05..." readonly><div class="key" id="keypad"></div><button class="btn btn-g" onclick="goStep(2)">التالي ➡️</button></div>
+<div id="s2" style="display:none"><label>اسم العميل</label><input id="cName"><label>موديل السيارة</label><button onclick="openLib()" style="width:100%;padding:14px;border-radius:14px;background:#0A1628;color:#fff;font-weight:900">🚗 <span id="carBtn">اختر السيارة</span></button><input type="hidden" id="cModel"><div id="libWrap" style="display:none"><input id="carSearch" placeholder="ابحث" oninput="renderLib()" style="margin-top:8px"><div id="carLib" class="carlib"></div></div><label>نوع السيارة</label><select id="cType"><option>سيدان</option><option>جيب / SUV</option><option>بيك أب</option><option>فان</option><option>أخرى</option></select><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-grey" onclick="goBack()" style="margin:0">⬅️ رجوع</button><button class="btn btn-g" onclick="goStep(3)" style="margin:0">التالي</button></div></div>
+<div id="s3" style="display:none"><label>رقم اللوحة</label><input id="plate" type="tel"><label>المدينة</label><select id="pCity"><option>الشارقة</option><option>دبي</option><option>أبوظبي</option><option>عجمان</option><option>رأس الخيمة</option><option>الفجيرة</option><option>أم القيوين</option><option>العين</option><option>أخرى</option></select><label>الفئة</label><div style="display:flex;gap:8px"><button id="bL" onclick="setCT('letter')" style="flex:1;padding:13px;border:0;border-radius:14px;background:#2563EB;color:#fff;font-weight:900">حروف</button><button id="bN" onclick="setCT('number')" style="flex:1;padding:13px;border:0;border-radius:14px;background:#1E3A5F;color:#fff;font-weight:900">أرقام</button></div><div id="pCol" class="platecol" style="margin-top:8px"></div><div style="text-align:center">المختار: <b id="pShow">A</b></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-grey" onclick="goBack()" style="margin:0">⬅️ رجوع</button><button class="btn btn-g" onclick="goStep(4)" style="margin:0">التالي</button></div></div>
+<div id="s4" style="display:none"><b>🧽 نوع الغسيل</b><div class="cats" id="catSeg" style="margin-top:10px"></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-grey" onclick="goBack()" style="margin:0">⬅️ رجوع</button><button class="btn btn-g" onclick="goStep(5)" style="margin:0">التالي</button></div></div>
+<div id="s5" style="display:none"><label>المبلغ</label><div style="display:flex;gap:8px"><button onclick="chg(-10)" style="padding:14px 20px;border:0;border-radius:14px;background:#7F1D1D;color:#fff">-</button><input id="amt" type="number" value="60" style="text-align:center"><button onclick="chg(10)" style="padding:14px 20px;border:0;border-radius:14px;background:#14532D;color:#fff">+</button></div><div id="packageInfo" style="margin-top:10px"></div><div class="pay"><button id="pay1" class="on-cash" onclick="setPay('كاش')">💵 كاش</button><button id="pay2" onclick="setPay('بنك')">🏦 بنك</button><button id="pay3" onclick="setPay('آجل / حساب')">🔴 آجل</button><button id="pay4" onclick="setPay('باقة')">🎁 باقة</button></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-grey" onclick="goBack()" style="margin:0">⬅️ رجوع</button><button class="btn btn-g" onclick="goStep(6)" style="margin:0">التالي</button></div></div>
+<div id="s6" style="display:none"><b>📸 صورة السيارة</b><button onclick="document.getElementById('photoIn').click()" style="width:100%;padding:20px;border:3px dashed #60A5FA;border-radius:18px;background:#0A1628;color:#fff;margin-top:10px"><div id="photoPrev">📸 اضغط للتصوير</div></button><input id="photoIn" type="file" accept="image/*" capture="environment" hidden onchange="onPhoto(event)"><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-grey" onclick="goBack()" style="margin:0">⬅️ رجوع</button><button class="btn btn-g" onclick="goStep(7)" style="margin:0">تأكيد</button></div></div>
+<div id="s7" style="display:none"><b>✅ تأكيد</b><div id="summary" style="background:#0A1628;border:2px solid #60A5FA;border-radius:16px;padding:12px;line-height:2;text-align:center;margin-top:10px"></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-grey" onclick="goBack()" style="margin:0">⬅️ رجوع</button><button class="btn btn-green" onclick="addWash()" style="margin:0">✅ حفظ</button></div></div>
+</div></section>
+
+<section id="p3" style="display:none"><div class="card"><b>👥 العملاء</b><div id="custFilterInfo"></div><input id="searchPh" placeholder="بحث برقم العميل" oninput="render()" style="margin-top:8px"><div class="filt"><button id="ca" class="on" onclick="setCF('all')">الكل<br><small id="cntAll">0</small></button><button id="cc" onclick="setCF('cash')">💵 كاش<br><small id="cntCash">0</small></button><button id="cb" onclick="setCF('bank')">🏦 بنك<br><small id="cntBank">0</small></button><button id="cu" onclick="setCF('unpaid')">🔴 آجل<br><small id="cntUnpaid">0</small></button></div><div id="custList"></div></div></section>
+
+<section id="p9" style="display:none">
+<div class="card">
+<b style="font-size:20px">🎁 صفحة الباقات</b>
+<div style="color:#94A3B8;font-size:13px;margin-top:5px">كل الباقات المحفوظة وبياناتها هنا</div>
+<div class="money-stack">
+<div class="money-row money-package"><span>🎁 كل الباقات</span><span id="pkgTotalCount">0</span></div>
+<div class="money-row money-cash"><span>✅ باقات شغالة</span><span id="pkgActiveCount">0</span></div>
+<div class="money-row money-total"><span>🚗 غسلات متبقية</span><span id="pkgRemainingTotal">0</span></div>
+<div class="money-row money-bank"><span>💰 إجمالي مبيعات الباقات</span><span id="pkgRevenueTotal">0 درهم</span></div>
+</div>
+<button class="btn btn-package" onclick="openPackage()">🎁 شراء باقة يدوية جديدة</button>
+<button class="btn btn-g" onclick="expPackages()">📊 Export الباقات Excel</button>
+<input id="pkgSearch" placeholder="🔍 بحث برقم العميل أو الاسم" oninput="render()" style="margin-top:12px;text-align:center">
+<div class="filt">
+<button id="pfa" class="on" onclick="setPackageFilter('all')">📋 الكل</button>
+<button id="pfactive" onclick="setPackageFilter('active')">✅ شغالة</button>
+<button id="pffinished" onclick="setPackageFilter('finished')">✔️ خلصت</button>
+<button id="pfexpired" onclick="setPackageFilter('expired')">⏰ منتهية</button>
+</div>
+<div id="packageFilterInfo" style="color:#94A3B8"></div>
+<div id="packagesList"></div>
+</div>
+</section>
+
+<section id="p4" style="display:none"><div class="card"><b>📅 شهري</b><select id="monthSel" onchange="render()"></select><div id="monthTbl" style="overflow:auto"></div><div id="monthBest"></div><button class="btn btn-g" onclick="expMonth()">📊 Export شهري Excel</button></div></section>
+<section id="p5" style="display:none"><div class="card"><b>📊 سنوي</b><select id="yearSel" onchange="render()"></select><div id="yearTbl" style="overflow:auto"></div><div id="yearBest"></div><button class="btn btn-g" onclick="expYear()">📊 Export سنوي Excel</button></div><div class="card"><b>الفئات</b><div id="catRep"></div></div></section>
+<section id="p6" style="display:none"><div class="card"><b>📋 البيانات</b><div id="dataEditInfo" style="color:#94A3B8;font-size:13px;margin:6px 0"></div><div id="custTbl" style="overflow:auto"></div><div id="custBest"></div><button class="btn btn-g" onclick="expCust()">📊 Export البيانات Excel</button></div></section>
+
+<section id="p7" style="display:none">
+<div class="card"><b>🟢 المتواجدون الآن</b><div id="onlineAdmin"></div></div>
+<div class="card"><b>👑 إضافة موظف</b><label>الاسم</label><input id="newName"><label>الرقم السري</label><input id="newPin" class="pin" type="password" inputmode="numeric" maxlength="6"><div id="newPerms" style="line-height:2"></div><button class="btn btn-g" onclick="addEmp()">➕ إضافة</button></div>
+<div id="empList"></div>
+<div class="card"><b>💾 نسخة احتياطية</b><button class="btn" style="background:#4C1D95;color:#fff" onclick="backup()">حفظ / مشاركة</button><button class="btn btn-grey" onclick="document.getElementById('imp').click()">استيراد ملف</button><input id="imp" type="file" accept=".json" hidden onchange="impFile(event)"><textarea id="pasteBox" rows="3" placeholder="الصق النسخة" style="margin-top:8px"></textarea><button class="btn" style="background:#F97316;color:#fff" onclick="impPaste()">استيراد من اللصق</button></div>
+<div class="card" id="backupBox" style="display:none"><textarea id="backupTxt" rows="3" readonly></textarea><button class="btn btn-g" onclick="copyB()">نسخ</button></div>
+</section>
+</div>
+
 <script>
-const cfg={apiKey:"AIzaSyCW7MaX7s1AYsuO8GDGTGar6mhp0xQ4JFs",authDomain:"maghsala-ecbae.firebaseapp.com",projectId:"maghsala-ecbae",storageBucket:"maghsala-ecbae.firebasestorage.app",messagingSenderId:"67941426631",appId:"1:67941426631:web:42622c9ac3edf5806965e2"};firebase.initializeApp(cfg);const db=firebase.firestore();
-let myEmp=null,emps=[],washes=[],onlineList=[],lang=localStorage.getItem('washLang')||'ar',curCat='غسيل عادي',curPhoto='',curPay='كاش',curStep=1,ct='letter',pcat='A',sm='كاش',tf='all',cf='all',settle=null,presenceStarted=false,currentDay=today();
-function getUUID(){let u=localStorage.getItem('washPhoneUUID');if(!u){u='phone_'+Date.now()+'_'+Math.floor(Math.random()*1e6);localStorage.setItem('washPhoneUUID',u)}return u}let UUID=getUUID();
-function today(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dubai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch(e){let d=new Date(Date.now()+4*3600*1000);return d.toISOString().slice(0,10)}}function uaeNow(){try{return new Intl.DateTimeFormat('ar-EG',{timeZone:'Asia/Dubai',weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true}).format(new Date())}catch(e){return 'توقيت الإمارات'}}function pad(n){return String(n).padStart(2,'0')}function norm(p){return String(p||'').replace(/[\s\-\(\)\+]/g,'')}function esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}function isAdmin(){return myEmp&&myEmp.role==='admin'}function can(p){if(isAdmin())return true;if(!myEmp)return false;return !!(myEmp.perms&&myEmp.perms[p])}function getPaid(w){return Number(w.paidAmount||0)}function getRem(w){return Number(w.remaining||0)}
-function toggleLang(){lang=lang==='ar'?'en':'ar';localStorage.setItem('washLang',lang);document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.getElementById('langBtn').textContent=lang==='ar'?'EN':'عربي'}
-function show(id){if(!myEmp){document.getElementById('pinBox').style.display='flex';return}if(id==='p7'&&!isAdmin()){alert('المدير فقط');return}for(let i=1;i<=8;i++){let e=document.getElementById('p'+i);if(e)e.style.display=(id==='p'+i?'block':'none');let b=document.getElementById('n'+i);if(b)b.className=(id==='p'+i?'on':'')}render()}
-function step(n){if(!myEmp){document.getElementById('pinBox').style.display='flex';return}if(!can('canAdd')){alert('ليس لديك صلاحية');return}if(n===2&&norm(document.getElementById('phone').value).length<7){alert('أدخل رقم العميل أولاً');return}if(n===7){let ph=document.getElementById('phone').value||'-',nm=document.getElementById('cName').value||'بدون اسم',pl=document.getElementById('plate').value||'-',md=document.getElementById('cModel').value||'-',amt=document.getElementById('amt').value||'0';document.getElementById('summary').innerHTML='📞 '+ph+'<br>👤 '+nm+'<br>🚙 '+md+'<br>🔢 '+pl+' • '+document.getElementById('pCity').value+' • '+pcat+'<br>🧽 '+curCat+'<br>💰 <b>'+amt+' درهم</b><br>'+(curPay.includes('آجل')?'🔴 آجل':curPay==='بنك'?'🏦 بنك':'💵 كاش')+'<br>'+(curPhoto?'<img src="'+curPhoto+'" style="width:100%;height:140px;object-fit:cover;border-radius:12px">':'')}curStep=n;for(let i=1;i<=7;i++){let e=document.getElementById('s'+i);if(e)e.style.display=(i===n?'block':'none')}window.scrollTo(0,0)}function goNext(){if(curStep<7)step(curStep+1)}function goBack(){if(curStep>1)step(curStep-1)}
-function pn(n){let e=document.getElementById('phone');if(e.value.length<12)e.value+=n;onPhone()}function pd(){let e=document.getElementById('phone');e.value=e.value.slice(0,-1);onPhone()}function pc(){document.getElementById('phone').value='';document.getElementById('cName').value='';document.getElementById('plate').value='';document.getElementById('cModel').value='';document.getElementById('carBtn').textContent='اختر السيارة';let b=document.getElementById('custBannerTop');b.className='cust-banner';b.innerHTML='';curPhoto='';document.getElementById('photoPrev').innerHTML='📸<br>اضغط هنا للتصوير';setCT('letter')}
-function findC(ph){let n=norm(ph);let l=washes.filter(w=>norm(w.phone)===n);return l.length?l[l.length-1]:null}
-function onPhone(){let ph=document.getElementById('phone').value;let banner=document.getElementById('custBannerTop');if(norm(ph).length<7){banner.className='cust-banner';banner.innerHTML='';return}let c=findC(ph);if(c){banner.className='cust-banner old';banner.innerHTML='✅ عميل سابق - '+(c.name||'')+' • '+(c.model||'')+' • '+(c.plate||'');document.getElementById('cName').value=c.name&&c.name!==c.phone?c.name:'';document.getElementById('plate').value=c.plate||'';document.getElementById('pCity').value=c.plateCity||'الشارقة';if(c.plateCat){pcat=c.plateCat;ct=c.plateCatType||'letter';renderPCol()}document.getElementById('cModel').value=c.model||'';document.getElementById('carBtn').textContent=c.model||'اختر السيارة'}else{banner.className='cust-banner new';banner.innerHTML='🆕 عميل جديد - لا توجد بيانات'}}
-let carList=["Toyota Camry","Toyota Corolla","Toyota Land Cruiser","Toyota Prado","Toyota Hilux","Nissan Patrol","Nissan Altima","Nissan Sunny","Hyundai Elantra","Hyundai Tucson","Kia Sportage","Kia Cerato","Honda Accord","Honda Civic","Mitsubishi Pajero","Mazda 6","Chevrolet Tahoe","GMC Yukon","Ford Explorer","Jeep Wrangler","Range Rover","Mercedes C-Class","BMW X5","Audi A4","Lexus LX","Suzuki Swift","MG ZS","Changan CS75","Haval H6","Tesla Model 3","Other"];let fCars=carList.slice();
-function openLib(){document.getElementById('libWrap').style.display='block';renderLib()}function renderLib(){let q=(document.getElementById('carSearch').value||'').toLowerCase();fCars=carList.filter(c=>!q||c.toLowerCase().includes(q));document.getElementById('carLib').innerHTML=fCars.map((c,i)=>'<button type="button" onclick="pickCar('+i+')">🚗 '+esc(c)+'</button>').join('')}function pickCar(i){let n=fCars[i];document.getElementById('cModel').value=n;document.getElementById('carBtn').textContent=n;document.getElementById('libWrap').style.display='none'}
-function renderPCol(){let col=document.getElementById('pCol');let items=ct==='letter'?(()=>{let a=[],ch='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');ch.forEach(c=>a.push(c));ch.forEach(c1=>ch.forEach(c2=>a.push(c1+c2)));return a})():Array.from({length:50},(_,i)=>String(i+1));col.innerHTML=items.map(v=>'<button type="button" class="'+(String(v)===String(pcat)?'on':'')+'" onclick="setP(\''+v+'\')">'+v+'</button>').join('');document.getElementById('pShow').textContent=pcat}function setCT(t){ct=t;pcat=t==='letter'?'A':'1';document.getElementById('bL').style.background=t==='letter'?'#2563EB':'#1E3A5F';document.getElementById('bN').style.background=t==='number'?'#2563EB':'#1E3A5F';renderPCol()}function setP(v){pcat=v;renderPCol()}
-function setCat(b,c,p){curCat=c;document.querySelectorAll('#catSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('amt').value=p||''}function setPay(p){curPay=p;document.getElementById('pay1').className=p==='كاش'?'on-cash':'';document.getElementById('pay2').className=p==='بنك'?'on-bank':'';document.getElementById('pay3').className=p.includes('آجل')?'on-credit':'';let h=document.getElementById('payHint');h.textContent=p==='كاش'?'💵 كاش - مدفوع':p==='بنك'?'🏦 بنك - مدفوع':'🔴 آجل - غير مدفوع';h.style.color=p==='كاش'?'#4ADE80':p==='بنك'?'#93C5FD':'#FDBA74'}function setSM(m){sm=m;document.getElementById('sCash').className=m==='كاش'?'on-cash':'';document.getElementById('sBank').className=m==='بنك'?'on-bank':''}function chg(d){let e=document.getElementById('amt');e.value=Math.max(0,Number(e.value||0)+d)}function onPhoto(ev){let f=ev.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(){let img=new Image();img.onload=function(){let cv=document.createElement('canvas');let s=Math.min(1,800/Math.max(img.width,img.height));cv.width=img.width*s;cv.height=img.height*s;cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);curPhoto=cv.toDataURL('image/jpeg',0.7);document.getElementById('photoPrev').innerHTML='<img src="'+curPhoto+'" style="width:100%;height:140px;object-fit:cover">'};img.src=r.result};r.readAsDataURL(f)}
-function addWash(){if(!myEmp){document.getElementById('pinBox').style.display='flex';return}let ph=document.getElementById('phone').value.trim(),nm=document.getElementById('cName').value.trim(),amt=Number(document.getElementById('amt').value||0);if(norm(ph).length<7){alert('أدخل رقم العميل');step(1);return}if(!amt){alert('أدخل المبلغ');step(5);return}let old=findC(ph),final=nm||(old?old.name:ph),id=String(Date.now())+Math.floor(Math.random()*1000),paid=!curPay.includes('آجل');let w={id:id,phone:ph,plate:document.getElementById('plate').value,plateCat:pcat,plateCatType:ct,plateCity:document.getElementById('pCity').value,name:final,model:document.getElementById('cModel').value,carType:document.getElementById('cType').value,cat:curCat,amount:amt,paidAmount:paid?amt:0,remaining:paid?0:amt,cashAmount:(paid&&curPay==='كاش')?amt:0,bankAmount:(paid&&curPay==='بنك')?amt:0,settlements:paid?[{amount:amt,date:today(),by:myEmp?myEmp.name:'',method:curPay}]:[],pay:curPay,date:today(),photo:curPhoto,createdAt:Date.now(),device:'Phone',emp:myEmp?myEmp.name:''};db.collection('washes').doc(w.id).set(w).then(()=>{pc();show('p2');step(1);alert('✅ تم الحفظ - رجعنا لليوم 1️⃣')})}
-function delWash(id){if(!confirm('حذف؟'))return;if(!can('canDelete')){alert('المدير فقط');return}db.collection('washes').doc(id).delete()}
-function openSettle(id){let w=washes.find(x=>x.id===id);if(!w||getRem(w)<=0)return;settle={type:'single',id:id};document.getElementById('settleT').textContent='سداد - '+w.phone;document.getElementById('settleInfo').innerHTML='الإجمالي: '+w.amount+' • المدفوع: '+getPaid(w)+' • <b>المتبقي: '+getRem(w)+'</b>';document.getElementById('settleAmt').value=getRem(w);setSM('كاش');document.getElementById('settleBox').style.display='flex'}function openSettleC(ph){let list=washes.filter(w=>norm(w.phone)===norm(ph)&&getRem(w)>0),tot=list.reduce((s,w)=>s+getRem(w),0);if(tot<=0)return;settle={type:'cust',phone:ph};document.getElementById('settleT').textContent='سداد عميل - '+ph;document.getElementById('settleInfo').innerHTML='<b>المتبقي: '+tot+'</b>';document.getElementById('settleAmt').value=tot;setSM('كاش');document.getElementById('settleBox').style.display='flex'}function doSettle(){let paidNow=Number(document.getElementById('settleAmt').value||0);if(paidNow<=0||!settle)return;let t=today(),by=myEmp?myEmp.name:'';if(settle.type==='single'){let w=washes.find(x=>x.id===settle.id),rem=getRem(w),toPay=Math.min(paidNow,rem),ns=(w.settlements||[]).slice();ns.push({amount:toPay,date:t,by:by,method:sm});db.collection('washes').doc(w.id).update({paidAmount:getPaid(w)+toPay,remaining:rem-toPay,settlements:ns,cashAmount:(w.cashAmount||0)+(sm==='كاش'?toPay:0),bankAmount:(w.bankAmount||0)+(sm==='بنك'?toPay:0),pay:(rem-toPay<=0)?sm:'آجل / حساب'})}else{let list=washes.filter(w=>norm(w.phone)===norm(settle.phone)&&getRem(w)>0).sort((a,b)=>a.createdAt-b.createdAt),left=paidNow;list.forEach(w=>{if(left<=0)return;let rem=getRem(w),toPay=Math.min(left,rem),ns=(w.settlements||[]).slice();ns.push({amount:toPay,date:t,by:by,method:sm});db.collection('washes').doc(w.id).update({paidAmount:getPaid(w)+toPay,remaining:rem-toPay,settlements:ns,cashAmount:(w.cashAmount||0)+(sm==='كاش'?toPay:0),bankAmount:(w.bankAmount||0)+(sm==='بنك'?toPay:0),pay:(rem-toPay<=0)?sm:'آجل / حساب'});left-=toPay})}document.getElementById('settleBox').style.display='none';settle=null;alert('✅ تم السداد')}
-function paidOn(d,m){let s=0;washes.forEach(w=>{(w.settlements||[]).forEach(x=>{if(x.date===d&&(!m||x.method===m))s+=Number(x.amount||0)})});return s}function calcDay(d){let list=washes.filter(w=>w.date===d),tot=list.reduce((s,w)=>s+Number(w.amount||0),0),cash=paidOn(d,'كاش'),bank=paidOn(d,'بنك');return{count:list.length,total:tot,paid:cash+bank,cash:cash,bank:bank,unpaid:tot-(cash+bank)}}function calcMonth(ym){let p=ym.split('-'),y=Number(p[0]),m=Number(p[1]),days=new Date(y,m,0).getDate(),c=0,tot=0,paid=0,cash=0,bank=0;for(let d=1;d<=days;d++){let r=calcDay(y+'-'+pad(m)+'-'+pad(d));c+=r.count;tot+=r.total;paid+=r.paid;cash+=r.cash;bank+=r.bank}return{count:c,total:tot,paid:paid,cash:cash,bank:bank,unpaid:tot-paid}}function calcYear(yv){let c=0,tot=0,paid=0,cash=0,bank=0;for(let m=1;m<=12;m++){let r=calcMonth(yv+'-'+pad(m));c+=r.count;tot+=r.total;paid+=r.paid;cash+=r.cash;bank+=r.bank}return{count:c,total:tot,paid:paid,cash:cash,bank:bank,unpaid:tot-paid}}function getStats(){let acc={};washes.forEach(w=>{let k=norm(w.phone);if(!acc[k])acc[k]={phone:w.phone,name:w.name,plate:w.plate,plateCat:w.plateCat,plateCity:w.plateCity,model:w.model,total:0,paid:0,cash:0,bank:0,unpaid:0,count:0,last:w.date};acc[k].total+=Number(w.amount||0);acc[k].count++;acc[k].name=w.name;acc[k].plate=w.plate;acc[k].plateCat=w.plateCat;acc[k].plateCity=w.plateCity;acc[k].model=w.model;acc[k].paid+=getPaid(w);acc[k].cash+=(w.cashAmount||0);acc[k].bank+=(w.bankAmount||0);acc[k].unpaid+=getRem(w);if(w.date>acc[k].last)acc[k].last=w.date});return Object.values(acc).sort((a,b)=>b.total-a.total)}
-function fillSel(){let months=[...new Set(washes.map(w=>w.date.slice(0,7)))],curM=today().slice(0,7);if(!months.includes(curM))months.push(curM);months.sort();let ms=document.getElementById('monthSel'),pm=ms.value;ms.innerHTML=months.map(m=>'<option value="'+m+'">'+m+'</option>').join('');ms.value=pm&&months.includes(pm)?pm:months[months.length-1];let years=[...new Set(washes.map(w=>w.date.slice(0,4)))],curY=today().slice(0,4);if(!years.includes(curY))years.push(curY);years.sort();let ys=document.getElementById('yearSel'),py=ys.value;ys.innerHTML=years.map(y=>'<option value="'+y+'">'+y+'</option>').join('');ys.value=py&&years.includes(py)?py:years[years.length-1]}
-function setTF(f){tf=f;['fa','fp','fb','fu'].forEach(id=>document.getElementById(id).className='');document.getElementById({all:'fa',paid:'fp',bank:'fb',unpaid:'fu'}[f]).className='on';render()}
-function setCF(f){cf=f;['ca','cc','cb','cu'].forEach(id=>document.getElementById(id).className='');document.getElementById({all:'ca',cash:'cc',bank:'cb',unpaid:'cu'}[f]).className='on';render()}
-function badge(w){if(getRem(w)<=0)return w.pay==='بنك'?'<span class="b-bank">🏦 بنك - مدفوع</span>':'<span class="b-paid">💵 كاش - مدفوع</span>';if(getPaid(w)>0)return '<span style="background:#F97316;color:#fff;border-radius:99px;padding:4px 12px">🟠 '+getPaid(w)+' - '+getRem(w)+'</span>';return '<span class="b-un">🔴 آجل</span>'}
-function renderOnline(){let now=Date.now(),on=onlineList.filter(o=>now-o.lastSeen<90000);let top=document.getElementById('onlineTop');if(top)top.textContent='🟢 أونلاين: '+(myEmp?on.length:'-');let c=document.getElementById('onlineCount');if(c)c.textContent=myEmp?on.length:'-';let l=document.getElementById('onlineList');if(l)l.innerHTML=myEmp?on.map(o=>'<div style="background:#0A1628;border:1px solid #1E3A5F;border-radius:12px;padding:8px;margin-top:6px;color:#E2E8F0"><span class="online-dot"></span> '+esc(o.name||o.id)+' • <span style="color:#94A3B8;font-size:12px">الآن</span></div>').join('')||'<div style="color:#94A3B8;text-align:center">لا يوجد أحد أونلاين</div>':'';let a=document.getElementById('onlineAdmin');if(a)a.innerHTML=myEmp?on.map(o=>'<div style="background:#122A4A;border-radius:12px;padding:10px;margin-top:6px"><span class="online-dot"></span> <b>'+esc(o.name||o.id)+'</b> • <span style="color:#94A3B8;font-size:12px">متصل الآن</span></div>').join('')||'لا يوجد أحد أونلاين':'';renderEmp()}
-function render(){let t=today();let uaeEl=document.getElementById('uaeDate');if(uaeEl)uaeEl.textContent='🇦🇪 توقيت الإمارات: '+uaeNow()+' • اليوم: '+t+' • يتصفر 12:00 بالليل';let qT=(document.getElementById('searchToday')?.value||'').toLowerCase(),td=washes.filter(w=>w.date===t);if(tf==='paid')td=td.filter(w=>w.pay==='كاش');if(tf==='bank')td=td.filter(w=>w.pay==='بنك');if(tf==='unpaid')td=td.filter(w=>getRem(w)>0);if(qT)td=td.filter(w=>(w.phone+w.plate+(w.model||'')+(w.name||'')).toLowerCase().includes(qT));let tdAll=washes.filter(w=>w.date===t),tc=calcDay(t);document.getElementById('tCash').textContent=tc.cash;document.getElementById('tBank').textContent=tc.bank;document.getElementById('tUn').textContent=tdAll.reduce((s,w)=>s+getRem(w),0);document.getElementById('tCnt').textContent=tdAll.length;document.getElementById('todaySub').textContent='اليوم (الإمارات): '+t+' • '+tdAll.length+' غسيل';document.getElementById('todayList').innerHTML=td.slice().reverse().map(w=>'<div class="item">'+(can('canDelete')?'<button type="button" onclick="delWash(\''+w.id+'\')" style="float:left;background:#7F1D1D;color:#fff;border:0;border-radius:8px;width:32px;height:32px">×</button>':'')+'<b style="color:#fff">📞 '+w.phone+'</b> • <span style="color:#E2E8F0">'+(w.name||'')+'</span><br><span class="plate">'+esc(w.plate||'-')+' | '+esc(w.plateCity||'')+' | '+esc(w.plateCat||'A')+'</span><br><span style="color:#E2E8F0">🧽 '+w.cat+' • 💰 <b style="color:#fff">'+w.amount+'</b> • '+w.pay+'</span><br>'+badge(w)+(getRem(w)>0?'<button type="button" onclick="openSettle(\''+w.id+'\')" style="width:100%;padding:11px;border:0;border-radius:10px;background:#F97316;color:#fff;font-weight:900;margin-top:6px">💰 سداد - '+getRem(w)+'</button>':'')+(w.photo?'<img src="'+w.photo+'" style="width:100%;height:140px;object-fit:cover;border-radius:10px;margin-top:6px">':'')+'</div>').join('')||'<div style="color:#E2E8F0;text-align:center;padding:12px">لا يوجد غسيل اليوم</div>';let q=norm(document.getElementById('searchPh')?.value||'');let allStats=getStats();document.getElementById('cntAll').textContent=allStats.length;document.getElementById('cntCash').textContent=allStats.filter(a=>a.cash>0).length;document.getElementById('cntBank').textContent=allStats.filter(a=>a.bank>0).length;document.getElementById('cntUnpaid').textContent=allStats.filter(a=>a.unpaid>0).length;let acc=allStats.filter(a=>!q||norm(a.phone).includes(q));if(cf==='cash')acc=acc.filter(a=>a.cash>0);if(cf==='bank')acc=acc.filter(a=>a.bank>0);if(cf==='unpaid')acc=acc.filter(a=>a.unpaid>0);let cfLabel=cf==='cash'?'💵 كاش':cf==='bank'?'🏦 بنك':cf==='unpaid'?'🔴 آجل':'📋 الكل';document.getElementById('custFilterInfo').textContent='التصفية: '+cfLabel+' • النتيجة: '+acc.length+' عميل';document.getElementById('custList').innerHTML=acc.map(a=>'<div class="item"><b style="color:#fff">📞 '+esc(a.phone)+'</b> • <span style="color:#E2E8F0">'+(a.name||'')+'</span><br><span style="color:#E2E8F0">🚗 '+a.count+' • 💰 '+a.total+'</span> • <span class="b-paid">💵 '+a.cash+'</span> <span class="b-bank">🏦 '+a.bank+'</span> <span class="b-un">🔴 '+a.unpaid+'</span><br>'+(a.unpaid>0?'<button type="button" onclick="openSettleC(\''+esc(a.phone)+'\')" style="width:100%;padding:11px;border:0;border-radius:10px;background:#F97316;color:#fff;font-weight:900;margin-top:6px">💰 سداد - '+a.unpaid+'</button>':'')+'<button type="button" onclick="quickAdd(\''+esc(a.phone)+'\')" style="width:100%;padding:12px;border:0;border-radius:10px;background:#2563EB;color:#fff;font-weight:900;margin-top:6px">➕ غسيل جديد لهذا الرقم</button></div>').join('')||'<div style="color:#E2E8F0;text-align:center">لا يوجد عملاء في هذه التصفية</div>';let cats={};washes.forEach(w=>{cats[w.cat]=(cats[w.cat]||0)+1});document.getElementById('catRep').innerHTML=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<span style="color:#E2E8F0">'+k+' : '+v+'</span>').join('<br>')||'لا توجد بيانات';fillSel();let mv=document.getElementById('monthSel').value;if(mv){let p=mv.split('-'),y=Number(p[0]),m=Number(p[1]),days=new Date(y,m,0).getDate(),h='<table><tr><th>يوم</th><th>عدد</th><th>إجمالي</th><th>💵 كاش</th><th>🏦 بنك</th><th>مدفوع</th><th>🔴 آجل</th></tr>';let tot=calcMonth(mv);for(let d=1;d<=days;d++){let ds=y+'-'+pad(m)+'-'+pad(d),r=calcDay(ds);h+='<tr><td>'+d+'</td><td>'+(r.count||'-')+'</td><td>'+(r.count?r.total:'-')+'</td><td>'+(r.cash||'-')+'</td><td>'+(r.bank||'-')+'</td><td>'+(r.paid||'-')+'</td><td>'+((r.count||r.paid)?r.unpaid:'-')+'</td></tr>'}h+='</table>';document.getElementById('monthTbl').innerHTML=h;document.getElementById('monthBest').textContent='إجمالي الشهر: '+tot.count+' سيارة • '+tot.total+' درهم • 💵 '+tot.cash+' • 🏦 '+tot.bank+' • ✅ '+tot.paid+' • 🔴 '+tot.unpaid}let yv=document.getElementById('yearSel').value;if(yv){let h='<table><tr><th>شهر</th><th>عدد</th><th>إجمالي</th><th>💵 كاش</th><th>🏦 بنك</th><th>مدفوع</th><th>🔴 آجل</th></tr>',tot=calcYear(yv);for(let m=1;m<=12;m++){let k=yv+'-'+pad(m),r=calcMonth(k);h+='<tr><td>'+k+'</td><td>'+(r.count||'-')+'</td><td>'+(r.count?r.total:'-')+'</td><td>'+(r.cash||'-')+'</td><td>'+(r.bank||'-')+'</td><td>'+(r.paid||'-')+'</td><td>'+((r.count||r.paid)?r.unpaid:'-')+'</td></tr>'}h+='</table>';document.getElementById('yearTbl').innerHTML=h;document.getElementById('yearBest').textContent='إجمالي السنة: '+tot.count+' • '+tot.total+' • 💵 '+tot.cash+' • 🏦 '+tot.bank+' • ✅ '+tot.paid+' • 🔴 '+tot.unpaid}let ct2=getStats(),tbl='<table><tr><th>هاتف</th><th>اسم</th><th>لوحة</th><th>عدد</th><th>إجمالي</th><th>💵 كاش</th><th>🏦 بنك</th><th>🔴 آجل</th><th>آخر</th></tr>';ct2.forEach(a=>{tbl+='<tr><td><b>'+esc(a.phone)+'</b></td><td>'+esc(a.name||'')+'</td><td>'+esc(a.plate||'-')+'</td><td>'+a.count+'</td><td><b>'+a.total+'</b></td><td>'+a.cash+'</td><td>'+a.bank+'</td><td>'+a.unpaid+'</td><td>'+a.last+'</td></tr>'});tbl+='</table>';document.getElementById('custTbl').innerHTML=tbl;document.getElementById('custBest').textContent='عدد العملاء: '+ct2.length+' • إجمالي: '+ct2.reduce((s,a)=>s+a.total,0);renderOnline()}
-function quickAdd(ph){show('p1');step(1);document.getElementById('phone').value=ph;onPhone()}
-function download(name,content){let blob=new Blob([content],{type:'text/csv;charset=utf-8;'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove()}function expMonth(){let mv=document.getElementById('monthSel').value,p=mv.split('-'),y=Number(p[0]),m=Number(p[1]),days=new Date(y,m,0).getDate(),csv="Day,Count,Total,Cash,Bank,Paid,Credit\n";for(let d=1;d<=days;d++){let r=calcDay(y+'-'+pad(m)+'-'+pad(d));csv+=d+","+r.count+","+r.total+","+r.cash+","+r.bank+","+r.paid+","+r.unpaid+"\n"}download('month-'+mv+'.csv',"\uFEFF"+csv)}function expYear(){let yv=document.getElementById('yearSel').value,csv="Month,Count,Total,Cash,Bank,Paid,Credit\n";for(let m=1;m<=12;m++){let r=calcMonth(yv+'-'+pad(m));csv+=yv+'-'+pad(m)+","+r.count+","+r.total+","+r.cash+","+r.bank+","+r.paid+","+r.unpaid+"\n"}download('year-'+yv+'.csv',"\uFEFF"+csv)}function expCust(){let csv="Phone,Name,Plate,Count,Total,Cash,Bank,Paid,Credit,Last\n";getStats().forEach(a=>{csv+=a.phone+","+a.name+","+(a.plate||'')+","+a.count+","+a.total+","+a.cash+","+a.bank+","+a.paid+","+a.unpaid+","+a.last+"\n"});download('customers-'+today()+'.csv',"\uFEFF"+csv)}
-function checkPin(){let v=document.getElementById('pinIn').value.trim();let e=emps.find(x=>String(x.pin)===String(v));if(!e||e.active===false){document.getElementById('pinErr').style.display='block';return}if(e.role!=='admin'&&e.boundPhoneUUID&&e.boundPhoneUUID!==UUID){alert('مرتبط بهاتف آخر - اطلب من المدير فك الربط');return}if(e.role!=='admin'&&!e.boundPhoneUUID){db.collection('employees').doc(e.id).update({boundPhoneUUID:UUID});e.boundPhoneUUID=UUID}myEmp=e;localStorage.setItem('washEmpId',e.id);document.getElementById('pinBox').style.display='none';document.getElementById('pinErr').style.display='none';document.getElementById('pinIn').value='';document.getElementById('who').textContent=(e.role==='admin'?'👑 ':'👷 ')+e.name;renderEmp();render();show('p2');startPresence()}function saveSetup(){let n=document.getElementById('admName').value.trim()||'المدير',p=document.getElementById('admPin').value.trim();if(p.length<4){alert('الرمز 4 أرقام - إجباري');return}let id='admin_'+Date.now();db.collection('employees').doc(id).set({name:n,pin:p,role:'admin',active:true,perms:{canAdd:true,canViewToday:true,canViewMoney:true,canViewMonthly:true,canViewYearly:true,canViewCustomers:true,canDelete:true,canExport:true},createdAt:Date.now()}).then(()=>{myEmp={id:id,name:n,pin:p,role:'admin',active:true,perms:{canAdd:true,canViewToday:true,canViewMoney:true,canViewMonthly:true,canViewYearly:true,canViewCustomers:true,canDelete:true,canExport:true}};localStorage.setItem('washEmpId',id);document.getElementById('setupBox').style.display='none';document.getElementById('who').textContent='👑 '+n;renderEmp();render();show('p2');startPresence()})}function loadEmps(){db.collection('employees').onSnapshot(s=>{emps=s.docs.map(d=>({id:d.id,...d.data()}));if(emps.length===0){document.getElementById('pinBox').style.display='none';document.getElementById('setupBox').style.display='flex'}else{document.getElementById('setupBox').style.display='none';let saved=localStorage.getItem('washEmpId');if(saved){let f=emps.find(e=>e.id===saved);if(f&&f.active!==false){if(f.role!=='admin'&&f.boundPhoneUUID&&f.boundPhoneUUID!==UUID){localStorage.removeItem('washEmpId');document.getElementById('pinBox').style.display='flex'}else{myEmp=f;document.getElementById('pinBox').style.display='none';document.getElementById('who').textContent=(f.role==='admin'?'👑 ':'👷 ')+f.name;renderEmp();render();show('p2');startPresence()}}else document.getElementById('pinBox').style.display='flex'}else document.getElementById('pinBox').style.display='flex';renderEmp();render()}})}function addEmp(){if(!isAdmin())return;let n=document.getElementById('newName').value.trim(),p=document.getElementById('newPin').value.trim();if(!n||p.length<4){alert('أدخل الاسم والرمز - الرمز إجباري 4 أرقام');return}if(emps.find(e=>String(e.pin)===String(p))){alert('الرمز موجود');return}let perms={canAdd:document.getElementById('q1').checked,canViewToday:document.getElementById('q2').checked,canViewMoney:document.getElementById('q3').checked,canViewMonthly:document.getElementById('q4').checked,canViewYearly:document.getElementById('q5').checked,canViewCustomers:document.getElementById('q6').checked,canDelete:document.getElementById('q7').checked,canExport:document.getElementById('q8').checked};let id='emp_'+Date.now();db.collection('employees').doc(id).set({name:n,pin:p,role:'worker',active:true,boundPhoneUUID:null,perms:perms,createdAt:Date.now()}).then(()=>{document.getElementById('newName').value='';document.getElementById('newPin').value='';alert('تمت إضافة '+n)})}function renderEmp(){let el=document.getElementById('empList');if(!el||!isAdmin()){if(el)el.innerHTML='';return}let now=Date.now();el.innerHTML=emps.map(e=>{let on=onlineList.find(o=>o.name===e.name);let isOn=on&&now-on.lastSeen<90000;return '<div class="card" style="background:#0A1628"> '+(isOn?'<span class="online-dot"></span>':'<span class="offline-dot"></span>')+' 👷 '+e.name+' • 🔑 '+e.pin+' • '+(e.role==='admin'?'👑 مدير':'موظف')+' • '+(isOn?'<b style="color:#4ADE80">أونلاين الآن</b>':'<span style="color:#94A3B8">أوفلاين</span>')+' • '+(e.active===false?'⛔ موقوف':'✅ نشط')+'<br>'+(e.role!=='admin'?'<button type="button" onclick="unbind(\''+e.id+'\')" style="padding:8px;border:0;border-radius:10px;background:#F97316;color:#fff;font-weight:900;margin-top:6px">🔓 فك ربط</button> <button type="button" onclick="delEmp(\''+e.id+'\')" style="padding:8px;border:0;border-radius:10px;background:#DC2626;color:#fff">🗑️ حذف</button>':'')+'</div>'}).join('')}function unbind(id){db.collection('employees').doc(id).update({boundPhoneUUID:null}).then(()=>alert('تم فك الربط'))}function delEmp(id){if(confirm('حذف؟'))db.collection('employees').doc(id).delete()}async function backup(){let json=JSON.stringify(washes),fn='backup-'+today()+'.json';try{if(navigator.share){let f=new File([json],fn,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Backup'});return}}}catch(e){}try{let blob=new Blob([json],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove()}catch(e){}document.getElementById('backupBox').style.display='block';document.getElementById('backupTxt').value=json}function copyB(){let t=document.getElementById('backupTxt');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}alert('✅ تم النسخ')}function doImp(b){if(!isAdmin())return;if(!Array.isArray(b)){alert('ملف غير صحيح');return}if(!confirm('استبدال الكل؟'))return;let batch=db.batch();b.forEach(w=>{if(!w.id)w.id=String(Date.now())+Math.random();batch.set(db.collection('washes').doc(String(w.id)),w)});batch.commit().then(()=>alert('تم الاستيراد - '+b.length))}function impFile(ev){let f=ev.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(){try{doImp(JSON.parse(r.result))}catch(e){alert('ملف تالف')}};r.readAsText(f);ev.target.value=''}function impPaste(){let txt=document.getElementById('pasteBox').value.trim();if(!txt)return;let s=txt.indexOf('['),e=txt.lastIndexOf(']');if(s>-1&&e>-1)txt=txt.substring(s,e+1);try{doImp(JSON.parse(txt));document.getElementById('pasteBox').value=''}catch(e){alert('النسخة غير مكتملة')}}
-function heartbeat(){if(!myEmp)return;db.collection('presence').doc(UUID).set({id:UUID,name:myEmp.name,lastSeen:Date.now()},{merge:true}).catch(()=>{})}function startPresence(){if(presenceStarted)return;presenceStarted=true;heartbeat();setInterval(heartbeat,20000);db.collection('presence').onSnapshot(s=>{onlineList=s.docs.map(d=>d.data());renderOnline()});setInterval(renderOnline,30000);window.addEventListener('beforeunload',()=>{db.collection('presence').doc(UUID).delete().catch(()=>{})})}
-function start(){db.collection('washes').orderBy('createdAt','asc').onSnapshot(s=>{washes=s.docs.map(d=>{let w=d.data();if(w.paidAmount==null){if(String(w.pay||'').includes('آجل')){w.paidAmount=0;w.remaining=Number(w.amount||0)}else{w.paidAmount=Number(w.amount||0);w.remaining=0}}if(!w.settlements)w.settlements=(w.pay&&!String(w.pay).includes('آجل'))?[{amount:Number(w.amount||0),date:w.date,method:w.pay}]:[];if(w.settlements){w.cashAmount=0;w.bankAmount=0;w.settlements.forEach(x=>{if(x.method==='بنك')w.bankAmount+=Number(x.amount||0);else w.cashAmount+=Number(x.amount||0)})}return w});document.getElementById('sync').textContent='🟢 متصل - '+washes.length+' غسيل';render()},e=>{document.getElementById('sync').textContent='🔴 غير متصل - افتح من https'})}
-function checkDayChange(){let nd=today();if(nd!==currentDay){currentDay=nd;render();alert('🌙 يوم جديد - بتوقيت الإمارات - العداد اتصفر')}}setInterval(checkDayChange,60000);setInterval(()=>{let el=document.getElementById('uaeDate');if(el)el.textContent='🇦🇪 توقيت الإمارات: '+uaeNow()+' • اليوم: '+today()+' • يتصفر 12:00 بالليل'},30000);
-document.getElementById('langBtn').textContent=lang==='ar'?'EN':'عربي';renderPCol();step(1);start();loadEmps();
-</script></body></html>
+'use strict';
+const $=id=>document.getElementById(id);
+const showEl=id=>$(id).style.display='flex';
+const hide=id=>$(id).style.display='none';
+firebase.initializeApp({apiKey:"AIzaSyCW7MaX7s1AYsuO8GDGTGar6mhp0xQ4JFs",authDomain:"maghsala-ecbae.firebaseapp.com",projectId:"maghsala-ecbae",storageBucket:"maghsala-ecbae.firebasestorage.app",messagingSenderId:"67941426631",appId:"1:67941426631:web:42622c9ac3edf5806965e2"});
+const db=firebase.firestore();
+
+let myEmp=null,emps=[],washes=[],packages=[],presence=[],lang=localStorage.getItem('washLang')||'ar';
+let curCat='غسيل عادي',curPhoto='',curPay='كاش',packageMethod='كاش',packageFilter='all',curStep=1,catType='letter',plateCat='A',settleMethod='كاش',todayFilter='all',custFilter='all',settleTarget=null,editId=null,editPackageId=null,editCustomerOldPhone=null,presenceStarted=false,lastActivity=Date.now();
+let hasPendingWrites=false;
+let lastExport={name:'export.csv',content:''};
+let deviceId=localStorage.getItem('washPhoneUUID');
+if(!deviceId){deviceId='phone_'+Date.now()+'_'+Math.random().toString(36).slice(2);localStorage.setItem('washPhoneUUID',deviceId)}
+
+function updateSyncStatus(){
+  if(!navigator.onLine){
+    $('sync').textContent='🟠 أوفلاين - محفوظ على الجهاز';
+    $('sync').style.background='#7C2D12';
+    $('sync').style.color='#FED7AA';
+  }else if(hasPendingWrites){
+    $('sync').textContent='🟡 بانتظار المزامنة - '+washes.length;
+    $('sync').style.background='#713F12';
+    $('sync').style.color='#FEF08A';
+  }else{
+    $('sync').textContent='🟢 متصل - '+washes.length;
+    $('sync').style.background='#122A4A';
+    $('sync').style.color='#BFDBFE';
+  }
+}
+addEventListener('online',()=>{updateSyncStatus();heartbeat()});
+addEventListener('offline',updateSyncStatus);
+
+async function saveWrite(promise){
+  if(navigator.onLine){
+    await promise;
+    return true;
+  }
+  promise.catch(()=>{});
+  hasPendingWrites=true;
+  updateSyncStatus();
+  return false;
+}
+function savedMessage(onlineMessage){
+  return navigator.onLine?onlineMessage:'🟠 اتحفظ على الجهاز، وهيتزامن لما النت يرجع';
+}
+
+const PERMS=[['canAdd','➕ إدخال'],['canViewToday','🧾 اليوم'],['canViewMoney','💰 الأموال'],['canViewMonthly','📅 شهري'],['canViewYearly','📊 سنوي'],['canViewCustomers','👥 العملاء'],['canDelete','🗑️ حذف'],['canExport','📊 تصدير']];
+const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dubai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+let currentDay=today();
+const pad=n=>String(n).padStart(2,'0');
+const norm=p=>String(p||'').replace(/[^0-9]/g,'');
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const isAdmin=()=>!!myEmp&&myEmp.role==='admin';
+const can=p=>isAdmin()||!!(myEmp&&myEmp.perms&&myEmp.perms[p]);
+const paidOf=w=>Number(w.paidAmount||0), remOf=w=>Number(w.remaining||0);
+
+function washDateTime(w){
+  if(w.createdAt)return new Intl.DateTimeFormat('ar-EG',{timeZone:'Asia/Dubai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:true}).format(new Date(w.createdAt));
+  return w.date||'-';
+}
+function customerWashes(phone){
+  return washes.filter(w=>norm(w.phone)===norm(phone)).slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+}
+function customerPackages(phone){
+  return packages.filter(p=>norm(p.phone)===norm(phone)).slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+}
+function packageExpired(p){return !!p.expiryDate&&p.expiryDate<today()}
+function packageUsable(p){return Number(p.remaining||0)>0&&!packageExpired(p)}
+function packageStatus(p){
+  if(packageExpired(p))return'expired';
+  if(Number(p.remaining||0)<=0)return'finished';
+  return'active';
+}
+function usablePackage(phone){
+  return customerPackages(phone).filter(packageUsable).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0))[0]||null;
+}
+function packageRemaining(phone){
+  return customerPackages(phone).filter(packageUsable).reduce((s,p)=>s+Number(p.remaining||0),0);
+}
+function setPackageFilter(f){
+  packageFilter=f;
+  ['pfa','pfactive','pffinished','pfexpired'].forEach(id=>$(id).classList.remove('on'));
+  $({all:'pfa',active:'pfactive',finished:'pffinished',expired:'pfexpired'}[f]).classList.add('on');
+  render();
+}
+function openPackage(phone='',name=''){
+  if(!myEmp)return showEl('pinBox');
+  $('pkgPhone').value=phone||'';
+  $('pkgName').value=name||'';
+  $('pkgCount').value='';
+  $('pkgPrice').value='';
+  $('pkgExpiry').value='';
+  setPackageMethod('كاش');
+  showEl('packageBox');
+}
+function closePackage(){hide('packageBox')}
+function setPackageMethod(m){
+  packageMethod=m;
+  $('pkgCash').className=m==='كاش'?'on-cash':'';
+  $('pkgBank').className=m==='بنك'?'on-bank':'';
+}
+async function savePackage(){
+  if(!myEmp)return showEl('pinBox');
+  const phone=$('pkgPhone').value.trim();
+  const name=$('pkgName').value.trim()||phone;
+  const count=Math.floor(Number($('pkgCount').value||0));
+  const price=Number($('pkgPrice').value||0);
+  const expiryDate=$('pkgExpiry').value||'';
+  if(norm(phone).length<7)return alert('أدخل رقم العميل');
+  if(!(count>0))return alert('أدخل عدد غسلات الباقة يدوياً');
+  if(!(price>=0))return alert('أدخل سعر الباقة يدوياً');
+  if(expiryDate&&expiryDate<today())return alert('تاريخ الانتهاء قبل اليوم');
+  const ref=db.collection('packages').doc();
+  const data={
+    id:ref.id,phone,name,totalWashes:count,remaining:count,price,
+    pay:packageMethod,expiryDate,date:today(),createdAt:Date.now(),
+    settlements:price>0?[{amount:price,date:today(),by:myEmp.name,method:packageMethod}]:[],
+    emp:myEmp.name
+  };
+  try{
+    await saveWrite(ref.set(data));
+    closePackage();
+    alert(savedMessage('✅ تم حفظ الباقة: '+count+' غسلة بـ '+price+' درهم'));
+    render();
+  }catch(e){alert('لم يتم حفظ الباقة')}
+}
+function openEditPackage(id){
+  if(!isAdmin())return alert('تعديل الباقة للمدير فقط');
+  const p=packages.find(x=>x.id===id);
+  if(!p)return;
+  editPackageId=id;
+  $('editPkgName').value=p.name||'';
+  $('editPkgPhone').value=p.phone||'';
+  $('editPkgTotal').value=Number(p.totalWashes||0);
+  $('editPkgRemaining').value=Number(p.remaining||0);
+  $('editPkgPrice').value=Number(p.price||0);
+  $('editPkgExpiry').value=p.expiryDate||'';
+  showEl('editPackageBox');
+}
+function closeEditPackage(){hide('editPackageBox');editPackageId=null}
+async function saveEditPackage(){
+  if(!isAdmin()||!editPackageId)return alert('تعديل الباقة للمدير فقط');
+  const p=packages.find(x=>x.id===editPackageId);
+  if(!p)return;
+  const phone=$('editPkgPhone').value.trim();
+  const total=Math.floor(Number($('editPkgTotal').value||0));
+  const remaining=Math.floor(Number($('editPkgRemaining').value||0));
+  const price=Number($('editPkgPrice').value||0);
+  if(norm(phone).length<7)return alert('أدخل رقم عميل صحيح');
+  if(!(total>0))return alert('إجمالي الغسلات لازم يكون أكبر من صفر');
+  if(remaining<0||remaining>total)return alert('المتبقي لازم يكون بين صفر وإجمالي الغسلات');
+  if(price<0)return alert('السعر غير صحيح');
+  const update={
+    name:$('editPkgName').value.trim()||phone,
+    phone,totalWashes:total,remaining,price,
+    expiryDate:$('editPkgExpiry').value||'',
+    editedBy:myEmp.name,editedAt:Date.now()
+  };
+  if(price!==Number(p.price||0)){
+    update.settlements=price>0?[{amount:price,date:p.date||today(),by:myEmp.name,method:p.pay||'كاش'}]:[];
+  }
+  await saveWrite(db.collection('packages').doc(editPackageId).update(update));
+  closeEditPackage();
+  alert(savedMessage('✅ تم تعديل الباقة، وأنت في صفحة الباقات'));
+}
+async function deletePackage(id){
+  if(!isAdmin())return alert('حذف الباقة للمدير فقط');
+  if(!confirm('حذف الباقة؟ سعرها هيتشال من الحسابات'))return;
+  await saveWrite(db.collection('packages').doc(id).delete());
+  alert(savedMessage('✅ تم حذف الباقة'));
+}
+function renderPackagesPage(){
+  const active=packages.filter(p=>packageStatus(p)==='active');
+  $('pkgTotalCount').textContent=packages.length+' باقة';
+  $('pkgActiveCount').textContent=active.length+' باقة';
+  $('pkgRemainingTotal').textContent=active.reduce((s,p)=>s+Number(p.remaining||0),0)+' غسلة';
+  $('pkgRevenueTotal').textContent=packages.reduce((s,p)=>s+Number(p.price||0),0)+' درهم';
+
+  const q=$('pkgSearch').value.trim().toLowerCase();
+  let list=packages.slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  if(packageFilter!=='all')list=list.filter(p=>packageStatus(p)===packageFilter);
+  if(q)list=list.filter(p=>(String(p.phone||'')+' '+String(p.name||'')).toLowerCase().includes(q));
+
+  $('packageFilterInfo').textContent='النتيجة: '+list.length+' باقة';
+  $('packagesList').innerHTML=list.map(p=>{
+    const total=Number(p.totalWashes||0);
+    const remaining=Number(p.remaining||0);
+    const used=Math.max(0,total-remaining);
+    const percent=total>0?Math.round((used/total)*100):0;
+    const status=packageStatus(p);
+    const statusText=status==='active'?'✅ شغالة':status==='finished'?'✔️ خلصت':'⏰ منتهية';
+    return '<div class="package-card '+status+'">'+
+      '<div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:18px">🎁 باقة '+total+' غسلة</b><span class="b-package">'+statusText+'</span></div>'+
+      '👤 <b>'+esc(p.name||'-')+'</b><br>'+
+      '📞 <b>'+esc(p.phone||'-')+'</b><br>'+
+      '🚗 إجمالي الغسلات: <b>'+total+'</b><br>'+
+      '🧽 المستخدم: <b>'+used+'</b><br>'+
+      '✅ المتبقي: <b style="font-size:20px;color:#E9D5FF">'+remaining+' غسلة</b>'+
+      '<div class="package-progress"><div style="width:'+percent+'%"></div></div>'+
+      '<div style="color:#94A3B8;font-size:12px">تم استخدام '+percent+'%</div>'+
+      '💰 سعر الباقة: <b>'+Number(p.price||0)+' درهم</b><br>'+
+      '💳 الدفع: <b>'+esc(p.pay||'-')+'</b><br>'+
+      '📅 تاريخ الشراء: <b>'+esc(washDateTime(p))+'</b><br>'+
+      '⏰ تاريخ الانتهاء: <b>'+esc(p.expiryDate||'بدون انتهاء')+'</b><br>'+
+      '👷 باعها: <b>'+esc(p.emp||'-')+'</b>'+
+      '<button class="btn btn-g" onclick="quickAdd(\''+esc(p.phone)+'\')">➕ غسيل جديد للعميل</button>'+
+      '<button class="btn btn-package" onclick="openPackage(\''+esc(p.phone)+'\',\''+esc(p.name)+'\')">🎁 باقة جديدة للعميل</button>'+
+      (isAdmin()?'<div style="display:flex;gap:8px"><button class="btn" style="background:#FFC107;color:#111;margin:8px 0 0" onclick="openEditPackage(\''+p.id+'\')">✏️ تعديل</button><button class="btn" style="background:#DC2626;color:#fff;margin:8px 0 0" onclick="deletePackage(\''+p.id+'\')">🗑️ حذف</button></div>':'')+
+    '</div>';
+  }).join('')||'<div style="text-align:center;color:#94A3B8;padding:18px">لا توجد باقات هنا</div>';
+}
+
+async function hashPin(pin){
+  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('carwash-v2:'+pin));
+  return [...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+const validPin=p=>/^\d{4,6}$/.test(p);
+function permCheckboxes(prefix,values={}){
+  return PERMS.map(([k,label],i)=>'<label><input type="checkbox" id="'+prefix+i+'" '+(values[k]?'checked':'')+' style="width:22px"> '+label+'</label>').join('');
+}
+function readPerms(prefix){const o={};PERMS.forEach(([k],i)=>o[k]=$(prefix+i).checked);return o}
+$('newPerms').innerHTML=permCheckboxes('q',{canAdd:1,canViewToday:1,canViewMoney:1,canViewMonthly:1,canExport:1});
+$('keypad').innerHTML=['1','2','3','4','5','6','7','8','9','+','0','⌫'].map(k=>'<button onclick="keyPress(\''+k+'\')">'+k+'</button>').join('');
+
+const CATS=[
+  {name:'غسيل عادي',price:60,icon:'🚿',bg:'#15803D'},
+  {name:'غسيل VIP',price:110,icon:'👑',bg:'linear-gradient(135deg,#92400E,#F59E0B)'},
+  {name:'تلميع',price:120,icon:'✨',bg:'#2563EB'},
+  {name:'تركيب مخفي',price:80,icon:'🛡️',bg:'#EA580C'},
+  {name:'شمال',price:50,icon:'🧽',bg:'#DC2626'},
+  {name:'أخرى',price:0,icon:'❓',bg:'#475569'}
+];
+$('catSeg').innerHTML=CATS.map((c,i)=>
+  '<button class="'+(i===0?'on':'')+'" style="background:'+c.bg+'" onclick="setCat(this,\''+c.name+'\','+c.price+')">'+c.icon+' '+c.name+'<small>'+(c.price?c.price+' درهم':'سعر يدوي')+'</small></button>'
+).join('');
+
+function toggleLang(){lang=lang==='ar'?'en':'ar';localStorage.setItem('washLang',lang);document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('langBtn').textContent=lang==='ar'?'EN':'عربي'}
+function lockApp(){myEmp=null;if(navigator.onLine)db.collection('presence').doc(deviceId).delete().catch(()=>{});$('who').textContent='🔒 مقفل';$('pinIn').value='';showEl('pinBox')}
+['click','keydown','touchstart'].forEach(e=>addEventListener(e,()=>lastActivity=Date.now(),{passive:true}));
+setInterval(()=>{if(myEmp&&Date.now()-lastActivity>10*60*1000)lockApp()},30000);
+
+function showPage(id){
+  if(!myEmp)return showEl('pinBox');
+  if(id==='p7'&&!isAdmin())return alert('المدير فقط');
+  [1,2,3,4,5,6,7,8,9].forEach(i=>{
+    const p=$('p'+i),b=$('n'+i);
+    if(p)p.style.display=id==='p'+i?'block':'none';
+    if(b)b.classList.toggle('on',id==='p'+i);
+  });
+  render();
+}
+function updatePackageInfo(){
+  const remaining=packageRemaining($('phone').value);
+  $('packageInfo').innerHTML=remaining>0
+    ? '<div class="money-row money-package"><span>🎁 متبقي الباقة</span><span>'+remaining+' غسلة</span></div>'
+    : '<div style="color:#94A3B8;text-align:center;font-weight:900">لا توجد باقة متاحة لهذا العميل</div>';
+}
+function goStep(n){
+  if(!myEmp)return showEl('pinBox');
+  if(!can('canAdd'))return alert('ليس لديك صلاحية');
+  if(n===2&&norm($('phone').value).length<7)return alert('أدخل رقم العميل');
+  if(n===5)updatePackageInfo();
+  if(n===7)$('summary').innerHTML='📞 '+esc($('phone').value)+'<br>👤 '+esc($('cName').value||'بدون اسم')+'<br>🚙 '+esc($('cModel').value||'-')+'<br>🔢 '+esc($('plate').value||'-')+' • '+esc($('pCity').value)+' • '+esc(plateCat)+'<br>🧽 '+esc(curCat)+'<br>'+(curPay==='باقة'?'🎁 باقة - خصم غسلة واحدة<br>💰 <b>0 درهم</b>':'💰 <b>'+esc($('amt').value)+' درهم</b>')+'<br>'+esc(curPay)+(curPhoto?'<br><img src="'+curPhoto+'" style="width:100%;height:140px;object-fit:cover;border-radius:12px">':'');
+  curStep=n;
+  for(let i=1;i<=7;i++)$('s'+i).style.display=i===n?'block':'none';
+  scrollTo(0,0);
+}
+const goBack=()=>curStep>1&&goStep(curStep-1);
+function keyPress(k){const p=$('phone');if(k==='⌫')p.value=p.value.slice(0,-1);else if(p.value.length<12)p.value+=k;onPhone()}
+function clearForm(){
+  $('phone').value=$('cName').value=$('plate').value=$('cModel').value='';
+  $('carBtn').textContent='اختر السيارة';$('custBanner').className='cust-banner';curPhoto='';
+  $('photoPrev').textContent='📸 اضغط للتصوير';
+  curCat='غسيل عادي';curPay='كاش';$('amt').value=60;setPay('كاش');
+  document.querySelectorAll('#catSeg button').forEach((b,i)=>b.classList.toggle('on',i===0));
+  setCT('letter');
+}
+const findCustomer=ph=>washes.filter(w=>norm(w.phone)===norm(ph)).at(-1);
+function onPhone(){
+  const b=$('custBanner');
+  if(norm($('phone').value).length<7){b.className='cust-banner';return}
+  const c=findCustomer($('phone').value);
+  const remaining=packageRemaining($('phone').value);
+  if(c){
+    b.className='cust-banner old';
+    b.textContent='✅ عميل سابق - '+(c.name||'')+(remaining?' • 🎁 باقة: '+remaining:'');
+    $('cName').value=c.name!==c.phone?c.name||'':'';
+    $('plate').value=c.plate||'';$('pCity').value=c.plateCity||'الشارقة';
+    plateCat=c.plateCat||'A';catType=c.plateCatType||'letter';renderPlateCats();
+    $('cModel').value=c.model||'';$('carBtn').textContent=c.model||'اختر السيارة';
+  }else{
+    b.className='cust-banner new';
+    b.textContent='🆕 عميل جديد'+(remaining?' • 🎁 باقة: '+remaining:'');
+  }
+}
+const CARS=["Toyota Camry","Toyota Corolla","Toyota Land Cruiser","Toyota Prado","Toyota Hilux","Nissan Patrol","Nissan Altima","Nissan Sunny","Hyundai Elantra","Hyundai Tucson","Kia Sportage","Kia Cerato","Honda Accord","Honda Civic","Mitsubishi Pajero","Mazda 6","Chevrolet Tahoe","GMC Yukon","Ford Explorer","Jeep Wrangler","Range Rover","Mercedes C-Class","BMW X5","Audi A4","Lexus LX","Suzuki Swift","MG ZS","Changan CS75","Haval H6","Tesla Model 3","Other"];
+let filteredCars=CARS.slice();
+function openLib(){$('libWrap').style.display='block';renderLib()}
+function renderLib(){const q=$('carSearch').value.toLowerCase();filteredCars=CARS.filter(c=>c.toLowerCase().includes(q));$('carLib').innerHTML=filteredCars.map((c,i)=>'<button onclick="pickCar('+i+')">🚗 '+esc(c)+'</button>').join('')}
+function pickCar(i){$('cModel').value=$('carBtn').textContent=filteredCars[i];$('libWrap').style.display='none'}
+function renderPlateCats(){
+  const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+  const items=catType==='letter'?letters.concat(letters.flatMap(a=>letters.map(b=>a+b))):Array.from({length:50},(_,i)=>String(i+1));
+  $('pCol').innerHTML=items.map(v=>'<button class="'+(v===plateCat?'on':'')+'" onclick="setPlateCat(\''+v+'\')">'+v+'</button>').join('');
+  $('pShow').textContent=plateCat;
+}
+function setCT(t){catType=t;plateCat=t==='letter'?'A':'1';$('bL').style.background=t==='letter'?'#2563EB':'#1E3A5F';$('bN').style.background=t==='number'?'#2563EB':'#1E3A5F';renderPlateCats()}
+function setPlateCat(v){plateCat=v;renderPlateCats()}
+function setCat(btn,name,price){curCat=name;document.querySelectorAll('#catSeg button').forEach(x=>x.classList.remove('on'));btn.classList.add('on');$('amt').value=price||''}
+function setPay(p){
+  curPay=p;
+  $('pay1').className=p==='كاش'?'on-cash':'';
+  $('pay2').className=p==='بنك'?'on-bank':'';
+  $('pay3').className=p.includes('آجل')?'on-credit':'';
+  $('pay4').className=p==='باقة'?'on-package':'';
+  updatePackageInfo();
+}
+function setSM(m){settleMethod=m;$('sCash').className=m==='كاش'?'on-cash':'';$('sBank').className=m==='بنك'?'on-bank':''}
+const chg=d=>$('amt').value=Math.max(0,Number($('amt').value||0)+d);
+function onPhoto(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const cv=document.createElement('canvas'),s=Math.min(1,800/Math.max(img.width,img.height));cv.width=img.width*s;cv.height=img.height*s;cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);curPhoto=cv.toDataURL('image/jpeg',.7);$('photoPrev').innerHTML='<img src="'+curPhoto+'" style="width:100%;height:140px;object-fit:cover">'};img.src=r.result};r.readAsDataURL(f)}
+
+async function addWash(){
+  if(!myEmp)return showEl('pinBox');
+  const phone=$('phone').value.trim();
+  if(norm(phone).length<7)return alert('أدخل رقم العميل');
+  const usingPackage=curPay==='باقة';
+  const pkg=usingPackage?usablePackage(phone):null;
+  if(usingPackage&&!pkg)return alert('لا توجد باقة متاحة أو الباقة خلصت أو انتهت');
+  const amount=usingPackage?0:Number($('amt').value||0);
+  if(!usingPackage&&!(amount>0))return alert('أدخل المبلغ');
+  const paid=!usingPackage&&!curPay.includes('آجل');
+  const id=db.collection('washes').doc().id;
+  const wash={
+    id,phone,plate:$('plate').value.trim(),plateCat,plateCatType:catType,plateCity:$('pCity').value,
+    name:$('cName').value.trim()||phone,model:$('cModel').value,carType:$('cType').value,cat:curCat,
+    amount,paidAmount:paid?amount:0,remaining:paid||usingPackage?0:amount,
+    cashAmount:paid&&curPay==='كاش'?amount:0,
+    bankAmount:paid&&curPay==='بنك'?amount:0,
+    settlements:paid?[{amount,date:today(),by:myEmp.name,method:curPay}]:[],
+    pay:curPay,date:today(),photo:curPhoto,createdAt:Date.now(),emp:myEmp.name,
+    packageId:pkg?pkg.id:''
+  };
+  try{
+    let writePromise;
+    if(pkg){
+      const batch=db.batch();
+      batch.update(db.collection('packages').doc(pkg.id),{
+        remaining:firebase.firestore.FieldValue.increment(-1)
+      });
+      batch.set(db.collection('washes').doc(id),wash);
+      writePromise=batch.commit();
+    }else{
+      writePromise=db.collection('washes').doc(id).set(wash);
+    }
+    await saveWrite(writePromise);
+    clearForm();showPage('p2');goStep(1);
+    alert(savedMessage(usingPackage?'✅ تم خصم غسلة من الباقة':'✅ تم الحفظ'));
+  }catch(e){alert('لم يتم الحفظ')}
+}
+function delWash(id){if(can('canDelete')&&confirm('حذف؟'))saveWrite(db.collection('washes').doc(id).delete()).catch(()=>{})}
+function openSettle(id){const w=washes.find(x=>x.id===id);if(!w||remOf(w)<=0)return;settleTarget={type:'one',id};$('settleT').textContent='سداد';$('settleInfo').textContent='المتبقي: '+remOf(w);$('settleAmt').value=remOf(w);setSM('كاش');showEl('settleBox')}
+function openSettleC(ph){const total=washes.filter(w=>norm(w.phone)===norm(ph)).reduce((s,w)=>s+remOf(w),0);if(total<=0)return;settleTarget={type:'cust',phone:ph};$('settleT').textContent='سداد عميل';$('settleInfo').textContent='المتبقي: '+total;$('settleAmt').value=total;setSM('كاش');showEl('settleBox')}
+async function doSettle(){
+  let left=Number($('settleAmt').value||0);if(!(left>0)||!settleTarget)return;
+  const list=settleTarget.type==='one'?washes.filter(w=>w.id===settleTarget.id):washes.filter(w=>norm(w.phone)===norm(settleTarget.phone)&&remOf(w)>0).sort((a,b)=>a.createdAt-b.createdAt);
+  const batch=db.batch();
+  for(const w of list){if(left<=0)break;const pay=Math.min(left,remOf(w));batch.update(db.collection('washes').doc(w.id),{paidAmount:paidOf(w)+pay,remaining:remOf(w)-pay,settlements:(w.settlements||[]).concat({amount:pay,date:today(),by:myEmp.name,method:settleMethod}),cashAmount:(w.cashAmount||0)+(settleMethod==='كاش'?pay:0),bankAmount:(w.bankAmount||0)+(settleMethod==='بنك'?pay:0),pay:remOf(w)-pay<=0?settleMethod:'آجل / حساب'});left-=pay}
+  await saveWrite(batch.commit());
+  hide('settleBox');alert(savedMessage('✅ تم السداد'));
+}
+function paidOn(d,m){
+  let s=0;
+  washes.forEach(w=>(w.settlements||[]).forEach(x=>{if(x.date===d&&x.method===m)s+=Number(x.amount||0)}));
+  packages.forEach(p=>(p.settlements||[]).forEach(x=>{if(x.date===d&&x.method===m)s+=Number(x.amount||0)}));
+  return s;
+}
+function calcDay(d){
+  const l=washes.filter(w=>w.date===d);
+  const packageSales=packages.filter(p=>p.date===d);
+  const total=l.reduce((s,w)=>s+Number(w.amount||0),0)+packageSales.reduce((s,p)=>s+Number(p.price||0),0);
+  const cash=paidOn(d,'كاش'),bank=paidOn(d,'بنك');
+  return{count:l.length,total,cash,bank,paid:cash+bank,unpaid:total-cash-bank};
+}
+function calcMonth(ym){const[y,m]=ym.split('-').map(Number),r={count:0,total:0,cash:0,bank:0,paid:0};for(let d=1;d<=new Date(y,m,0).getDate();d++){const x=calcDay(y+'-'+pad(m)+'-'+pad(d));Object.keys(r).forEach(k=>r[k]+=x[k])}r.unpaid=r.total-r.paid;return r}
+function calcYear(y){const r={count:0,total:0,cash:0,bank:0,paid:0};for(let m=1;m<=12;m++){const x=calcMonth(y+'-'+pad(m));Object.keys(r).forEach(k=>r[k]+=x[k])}r.unpaid=r.total-r.paid;return r}
+function getStats(){
+  const a={};
+  const ensure=(phone,name)=>{
+    const k=norm(phone);
+    a[k]=a[k]||{phone,name:name||phone,total:0,cash:0,bank:0,unpaid:0,count:0,last:'',packageRemaining:0,packageTotal:0};
+    return a[k];
+  };
+  washes.forEach(w=>{
+    const x=ensure(w.phone,w.name);
+    Object.assign(x,{name:w.name,plate:w.plate,plateCity:w.plateCity,model:w.model});
+    x.total+=Number(w.amount||0);x.cash+=Number(w.cashAmount||0);x.bank+=Number(w.bankAmount||0);x.unpaid+=remOf(w);x.count++;
+    if(w.date>x.last)x.last=w.date;
+  });
+  packages.forEach(p=>{
+    const x=ensure(p.phone,p.name);
+    x.total+=Number(p.price||0);
+    if(p.pay==='بنك')x.bank+=Number(p.price||0);else x.cash+=Number(p.price||0);
+    x.packageTotal+=Number(p.totalWashes||0);
+    if(packageUsable(p))x.packageRemaining+=Number(p.remaining||0);
+    if(p.date>x.last)x.last=p.date;
+  });
+  return Object.values(a).sort((x,y)=>y.total-x.total);
+}
+function fillSelectors(){
+  const dates=washes.map(w=>String(w.date)).concat(packages.map(p=>String(p.date)));
+  const months=[...new Set(dates.map(d=>d.slice(0,7)).concat(today().slice(0,7)))].sort();
+  const years=[...new Set(dates.map(d=>d.slice(0,4)).concat(today().slice(0,4)))].sort();
+  const pm=$('monthSel').value,py=$('yearSel').value;
+  $('monthSel').innerHTML=months.map(m=>'<option>'+m+'</option>').join('');$('monthSel').value=months.includes(pm)?pm:months.at(-1);
+  $('yearSel').innerHTML=years.map(y=>'<option>'+y+'</option>').join('');$('yearSel').value=years.includes(py)?py:years.at(-1);
+}
+function setTF(f){todayFilter=f;['fa','fp','fb','fu'].forEach(id=>$(id).classList.remove('on'));$({all:'fa',cash:'fp',bank:'fb',unpaid:'fu'}[f]).classList.add('on');render()}
+function setCF(f){custFilter=f;['ca','cc','cb','cu'].forEach(id=>$(id).classList.remove('on'));$({all:'ca',cash:'cc',bank:'cb',unpaid:'cu'}[f]).classList.add('on');render()}
+const badge=w=>w.pay==='باقة'
+  ? '<span class="b-package">🎁 باقة</span>'
+  : remOf(w)<=0
+    ? (w.pay==='بنك'?'<span class="b-bank">🏦 بنك</span>':'<span class="b-paid">💵 كاش</span>')
+    : '<span class="b-un">🔴 آجل '+remOf(w)+'</span>';
+function renderPresence(){
+  const on=navigator.onLine?presence.filter(o=>Date.now()-Number(o.lastSeen||0)<90000):[];
+  $('onlineTop').textContent=navigator.onLine?'🟢 أونلاين: '+(myEmp?on.length:'-'):'🟠 أوفلاين';
+  $('onlineCount').textContent=myEmp&&navigator.onLine?on.length:'-';
+  const html=myEmp?on.map(o=>'<div class="item">🟢 '+esc(o.name)+'</div>').join(''):'';
+  $('presenceList').innerHTML=html;$('onlineAdmin').innerHTML=html;
+}
+function render(){
+  updateSyncStatus();
+  if(!myEmp)return;
+  const t=today();
+  $('uaeDate').textContent='🇦🇪 '+new Intl.DateTimeFormat('ar-EG',{timeZone:'Asia/Dubai',weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}).format(new Date())+' • '+t;
+  let td=washes.filter(w=>w.date===t);
+  if(todayFilter==='cash')td=td.filter(w=>w.pay==='كاش');
+  if(todayFilter==='bank')td=td.filter(w=>w.pay==='بنك');
+  if(todayFilter==='unpaid')td=td.filter(w=>remOf(w)>0);
+  const q=$('searchToday').value.toLowerCase();
+  if(q)td=td.filter(w=>(w.phone+' '+w.plate+' '+w.model+' '+w.name).toLowerCase().includes(q));
+  const allToday=washes.filter(w=>w.date===t),c=calcDay(t);
+  $('tCash').textContent=c.cash;$('tBank').textContent=c.bank;$('tUn').textContent=allToday.reduce((s,w)=>s+remOf(w),0);$('tCnt').textContent=allToday.length;
+  $('todayPackages').innerHTML=packages.filter(p=>p.date===t).map(p=>
+    '<div class="item">🎁 <b>باقة جديدة</b><br>📞 '+esc(p.phone)+' • '+esc(p.name)+'<br>🚗 '+Number(p.totalWashes||0)+' غسلة • 💰 '+Number(p.price||0)+' درهم • '+esc(p.pay)+'<br>📅 '+esc(washDateTime(p))+'</div>'
+  ).join('');
+  $('todaySub').textContent=t+' • '+allToday.length+' غسيل';
+  $('todayList').innerHTML=td.slice().reverse().map(w=>'<div class="item">'+(can('canDelete')?'<button onclick="delWash(\''+w.id+'\')" style="float:left;background:#7F1D1D;color:#fff;border:0;border-radius:8px">×</button>':'')+'<b>📞 '+esc(w.phone)+'</b> • '+esc(w.name)+'<br>📅 <b>'+esc(washDateTime(w))+'</b><br><span class="plate">'+esc(w.plate||'-')+' | '+esc(w.plateCity||'')+' | '+esc(w.plateCat||'A')+'</span><br>🧽 '+esc(w.cat)+' • 💰 <b>'+Number(w.amount||0)+'</b><br>'+badge(w)+(remOf(w)>0?'<button onclick="openSettle(\''+w.id+'\')" style="width:100%;padding:11px;border:0;border-radius:10px;background:#F97316;color:#fff;font-weight:900;margin-top:6px">💰 سداد '+remOf(w)+'</button>':'')+(w.photo?'<img src="'+w.photo+'" style="width:100%;height:140px;object-fit:cover;border-radius:10px;margin-top:6px">':'')+'</div>').join('')||'لا يوجد غسيل اليوم';
+
+  const stats=getStats();
+  $('cntAll').textContent=stats.length;$('cntCash').textContent=stats.filter(a=>a.cash>0).length;$('cntBank').textContent=stats.filter(a=>a.bank>0).length;$('cntUnpaid').textContent=stats.filter(a=>a.unpaid>0).length;
+  let acc=stats.filter(a=>!norm($('searchPh').value)||norm(a.phone).includes(norm($('searchPh').value)));
+  if(custFilter==='cash')acc=acc.filter(a=>a.cash>0);
+  if(custFilter==='bank')acc=acc.filter(a=>a.bank>0);
+  if(custFilter==='unpaid')acc=acc.filter(a=>a.unpaid>0);
+  $('custFilterInfo').textContent='النتيجة: '+acc.length+' عميل';
+  $('custList').innerHTML=acc.map(a=>{
+    const history=customerWashes(a.phone).map(w=>
+      '<div class="wash-history">📅 <b>'+esc(washDateTime(w))+'</b><br>🧽 '+esc(w.cat||'-')+' • 💰 <b>'+Number(w.amount||0)+' درهم</b><br>🚙 '+esc(w.model||'-')+'<br><span class="plate">'+esc(w.plate||'-')+' | '+esc(w.plateCity||'')+' | '+esc(w.plateCat||'A')+'</span><br>'+badge(w)+'</div>'
+    ).join('');
+    const pkgs=customerPackages(a.phone).map(p=>
+      '<div class="wash-history">🎁 <b>باقة '+Number(p.totalWashes||0)+' غسلة</b><br>💰 '+Number(p.price||0)+' درهم • '+esc(p.pay)+'<br>✅ المتبقي: <b>'+Number(p.remaining||0)+'</b>'+(p.expiryDate?'<br>📅 الانتهاء: '+esc(p.expiryDate):'')+'<br>📅 الشراء: '+esc(washDateTime(p))+'</div>'
+    ).join('');
+    return '<div class="item"><b style="font-size:18px">📞 '+esc(a.phone)+'</b><br><b>👤 '+esc(a.name)+'</b><br>🚗 عدد الغسلات: <b>'+a.count+'</b>'+
+      '<div class="money-stack">'+
+      '<div class="money-row money-total"><span>💰 الإجمالي</span><span>'+a.total+' درهم</span></div>'+
+      '<div class="money-row money-cash"><span>💵 كاش</span><span>'+a.cash+' درهم</span></div>'+
+      '<div class="money-row money-bank"><span>🏦 بنك</span><span>'+a.bank+' درهم</span></div>'+
+      '<div class="money-row money-credit"><span>🔴 آجل</span><span>'+a.unpaid+' درهم</span></div>'+
+      '<div class="money-row money-package"><span>🎁 متبقي الباقة</span><span>'+a.packageRemaining+' غسلة</span></div></div>'+
+      (pkgs?'<div style="margin-top:12px;font-weight:900">🎁 الباقات:</div>'+pkgs:'')+
+      '<div style="margin-top:12px;font-weight:900">🧾 الغسلات بالتاريخ والوقت:</div>'+history+
+      (a.unpaid>0?'<button onclick="openSettleC(\''+esc(a.phone)+'\')" style="width:100%;padding:11px;border:0;border-radius:10px;background:#F97316;color:#fff;font-weight:900;margin-top:8px">💰 سداد '+a.unpaid+'</button>':'')+
+      '<button class="btn btn-package" onclick="openPackage(\''+esc(a.phone)+'\',\''+esc(a.name)+'\')">🎁 شراء باقة يدوية</button>'+
+      '<button onclick="quickAdd(\''+esc(a.phone)+'\')" style="width:100%;padding:12px;border:0;border-radius:10px;background:#2563EB;color:#fff;font-weight:900;margin-top:6px">➕ غسيل جديد</button></div>';
+  }).join('')||'لا يوجد عملاء';
+
+  renderPackagesPage();
+
+  const cats={};washes.forEach(w=>cats[w.cat]=(cats[w.cat]||0)+1);
+  $('catRep').innerHTML=Object.entries(cats).map(([k,v])=>esc(k)+' : '+v).join('<br>');
+  fillSelectors();
+  const mv=$('monthSel').value,[y,m]=mv.split('-').map(Number);
+  let h='<table><tr><th>يوم</th><th>عدد</th><th>إجمالي</th><th>كاش</th><th>بنك</th><th>آجل</th></tr>';
+  for(let d=1;d<=new Date(y,m,0).getDate();d++){const r=calcDay(y+'-'+pad(m)+'-'+pad(d));h+='<tr><td>'+d+'</td><td>'+(r.count||'-')+'</td><td>'+(r.total||'-')+'</td><td>'+(r.cash||'-')+'</td><td>'+(r.bank||'-')+'</td><td>'+(r.count||r.total?r.unpaid:'-')+'</td></tr>'}
+  $('monthTbl').innerHTML=h+'</table>';const mt=calcMonth(mv);$('monthBest').textContent='الشهر: '+mt.count+' • '+mt.total+' • كاش '+mt.cash+' • بنك '+mt.bank+' • آجل '+mt.unpaid;
+  const yv=$('yearSel').value;h='<table><tr><th>شهر</th><th>عدد</th><th>إجمالي</th><th>كاش</th><th>بنك</th><th>آجل</th></tr>';
+  for(let i=1;i<=12;i++){const r=calcMonth(yv+'-'+pad(i));h+='<tr><td>'+yv+'-'+pad(i)+'</td><td>'+(r.count||'-')+'</td><td>'+(r.total||'-')+'</td><td>'+(r.cash||'-')+'</td><td>'+(r.bank||'-')+'</td><td>'+(r.count||r.total?r.unpaid:'-')+'</td></tr>'}
+  $('yearTbl').innerHTML=h+'</table>';$('yearBest').textContent='السنة: '+calcYear(yv).count+' • '+calcYear(yv).total;
+
+  $('dataEditInfo').textContent=isAdmin()?'👑 أنت المدير: تقدر تعدّل بيانات أي عميل من زر ✏️ تعديل في الجدول':'التعديل في الجدول للمدير فقط';
+  $('custTbl').innerHTML=
+    '<table><tr><th>هاتف</th><th>اسم</th><th>لوحة</th><th>موديل</th><th>عدد</th><th>إجمالي</th><th>كاش</th><th>بنك</th><th>آجل</th><th>🎁 متبقي</th>'+(isAdmin()?'<th>تعديل</th>':'')+'</tr>'+
+    stats.map(a=>'<tr><td>'+esc(a.phone)+'</td><td>'+esc(a.name)+'</td><td>'+esc(a.plate||'-')+'</td><td>'+esc(a.model||'-')+'</td><td>'+a.count+'</td><td>'+a.total+'</td><td>'+a.cash+'</td><td>'+a.bank+'</td><td>'+a.unpaid+'</td><td>'+a.packageRemaining+'</td>'+(isAdmin()?'<td><button class="edit-table-btn" onclick="openEditCustomer(\''+esc(a.phone)+'\')">✏️ تعديل</button></td>':'')+'</tr>').join('')+
+    '</table>';
+  $('custBest').textContent='العملاء: '+stats.length;
+  renderPresence();renderEmp();
+}
+
+function openEditCustomer(phone){
+  if(!isAdmin())return alert('التعديل للمدير فقط');
+  const customer=getStats().find(a=>norm(a.phone)===norm(phone));
+  if(!customer)return;
+  editCustomerOldPhone=customer.phone;
+  $('editCustName').value=customer.name||'';
+  $('editCustPhone').value=customer.phone||'';
+  $('editCustPlate').value=customer.plate||'';
+  $('editCustCity').value=customer.plateCity||'الشارقة';
+  $('editCustModel').value=customer.model||'';
+  showEl('editCustomerBox');
+}
+function closeEditCustomer(){hide('editCustomerBox');editCustomerOldPhone=null}
+async function saveEditCustomer(){
+  if(!isAdmin())return alert('التعديل للمدير فقط');
+  if(!editCustomerOldPhone)return;
+  const newPhone=$('editCustPhone').value.trim(),newName=$('editCustName').value.trim();
+  if(norm(newPhone).length<7)return alert('أدخل رقم هاتف صحيح');
+  if(!newName)return alert('أدخل اسم العميل');
+  const batch=db.batch();
+  washes.filter(w=>norm(w.phone)===norm(editCustomerOldPhone)).forEach(w=>{
+    batch.update(db.collection('washes').doc(w.id),{
+      phone:newPhone,name:newName,plate:$('editCustPlate').value.trim(),
+      plateCity:$('editCustCity').value,model:$('editCustModel').value.trim(),
+      editedBy:myEmp.name,editedAt:Date.now()
+    });
+  });
+  packages.filter(p=>norm(p.phone)===norm(editCustomerOldPhone)).forEach(p=>{
+    batch.update(db.collection('packages').doc(p.id),{
+      phone:newPhone,name:newName,editedBy:myEmp.name,editedAt:Date.now()
+    });
+  });
+  await saveWrite(batch.commit());
+  closeEditCustomer();
+  alert(savedMessage('✅ تم تعديل بيانات العميل، وأنت في صفحة البيانات'));
+}
+
+function quickAdd(ph){showPage('p1');goStep(1);$('phone').value=ph;onPhone()}
+
+function csvCell(value){
+  return '"'+String(value??'').replace(/"/g,'""')+'"';
+}
+function makeCsv(rows){
+  return '\uFEFF'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n');
+}
+function showExport(name,content){
+  lastExport={name,content};
+  $('exportName').textContent=name;
+  $('exportTxt').value=content.replace(/^\uFEFF/,'');
+  showEl('exportBox');
+}
+async function shareExport(){
+  try{
+    const file=new File([lastExport.content],lastExport.name,{type:'text/csv;charset=utf-8'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:lastExport.name});
+      return;
+    }
+    if(navigator.share){
+      await navigator.share({title:lastExport.name,text:$('exportTxt').value});
+      return;
+    }
+    downloadExport();
+  }catch(e){
+    if(e&&e.name==='AbortError')return;
+    downloadExport();
+  }
+}
+function downloadExport(){
+  try{
+    const blob=new Blob([lastExport.content],{type:'text/csv;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;
+    a.download=lastExport.name;
+    a.style.display='none';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),3000);
+  }catch(e){
+    alert('التنزيل المباشر مش شغال هنا، استخدم مشاركة أو نسخ البيانات');
+  }
+}
+async function copyExport(){
+  const text=$('exportTxt').value;
+  try{
+    await navigator.clipboard.writeText(text);
+    alert('✅ تم نسخ البيانات، الصقها في Excel');
+  }catch(e){
+    $('exportTxt').focus();
+    $('exportTxt').select();
+    document.execCommand('copy');
+    alert('✅ تم نسخ البيانات، الصقها في Excel');
+  }
+}
+function requireExport(){
+  if(!myEmp){showEl('pinBox');return false}
+  if(!can('canExport')){alert('ليس لديك صلاحية Export');return false}
+  return true;
+}
+function expMonth(){
+  if(!requireExport())return;
+  const value=$('monthSel').value||today().slice(0,7);
+  const[y,m]=value.split('-').map(Number);
+  const rows=[['Day','Date','Count','Total','Cash','Bank','Credit']];
+  for(let d=1;d<=new Date(y,m,0).getDate();d++){
+    const date=y+'-'+pad(m)+'-'+pad(d);
+    const r=calcDay(date);
+    rows.push([d,date,r.count,r.total,r.cash,r.bank,r.unpaid]);
+  }
+  showExport('month-'+value+'.csv',makeCsv(rows));
+}
+function expYear(){
+  if(!requireExport())return;
+  const value=$('yearSel').value||today().slice(0,4);
+  const rows=[['Month','Count','Total','Cash','Bank','Credit']];
+  for(let m=1;m<=12;m++){
+    const r=calcMonth(value+'-'+pad(m));
+    rows.push([value+'-'+pad(m),r.count,r.total,r.cash,r.bank,r.unpaid]);
+  }
+  showExport('year-'+value+'.csv',makeCsv(rows));
+}
+function expCust(){
+  if(!requireExport())return;
+  const rows=[['Phone','Name','Plate','Plate City','Model','Count','Total','Cash','Bank','Credit','Package Remaining']];
+  getStats().forEach(a=>rows.push([a.phone,a.name,a.plate||'',a.plateCity||'',a.model||'',a.count,a.total,a.cash,a.bank,a.unpaid,a.packageRemaining]));
+  showExport('customers-'+today()+'.csv',makeCsv(rows));
+}
+function expPackages(){
+  if(!requireExport())return;
+  const rows=[['Phone','Name','Total Washes','Used','Remaining','Price','Payment','Purchase Date','Expiry Date','Status','Sold By']];
+  packages.slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).forEach(p=>{
+    const total=Number(p.totalWashes||0),remaining=Number(p.remaining||0);
+    rows.push([p.phone,p.name,total,Math.max(0,total-remaining),remaining,Number(p.price||0),p.pay||'',washDateTime(p),p.expiryDate||'',packageStatus(p),p.emp||'']);
+  });
+  showExport('packages-'+today()+'.csv',makeCsv(rows));
+}
+
+function enterApp(emp){
+  myEmp=emp;lastActivity=Date.now();
+  hide('pinBox');hide('setupBox');
+  $('who').textContent=(emp.role==='admin'?'👑 ':'👷 ')+emp.name;
+  showPage('p2');startPresence();
+}
+async function checkPin(){
+  const pin=$('pinIn').value.trim();
+  if(!validPin(pin)){$('pinErr').style.display='block';return}
+  const hash=await hashPin(pin);
+  let emp=emps.find(e=>e.active!==false&&e.pinHash===hash);
+  let legacy=false;
+  if(!emp){emp=emps.find(e=>e.active!==false&&String(e.pin||'')===pin);legacy=!!emp}
+  if(!emp){$('pinErr').style.display='block';return}
+  if(emp.role!=='admin'&&emp.boundPhoneUUID&&emp.boundPhoneUUID!==deviceId)return alert('هذا الحساب مرتبط بهاتف آخر');
+  const updates={};
+  if(legacy){updates.pinHash=hash;updates.pin=firebase.firestore.FieldValue.delete()}
+  if(emp.role!=='admin'&&!emp.boundPhoneUUID)updates.boundPhoneUUID=deviceId;
+  if(Object.keys(updates).length)saveWrite(db.collection('employees').doc(emp.id).update(updates)).catch(()=>{});
+  $('pinIn').value='';$('pinErr').style.display='none';
+  enterApp(emp);
+}
+async function saveSetup(){
+  const pin=$('admPin').value.trim();
+  if(!validPin(pin))return alert('الرقم السري من 4 إلى 6 أرقام');
+  const ref=db.collection('employees').doc();
+  const emp={id:ref.id,name:$('admName').value.trim()||'المدير',pinHash:await hashPin(pin),role:'admin',active:true,perms:Object.fromEntries(PERMS.map(([k])=>[k,true]))};
+  await saveWrite(ref.set({...emp,createdAt:Date.now()}));
+  enterApp(emp);
+}
+async function pinAlreadyUsed(pin,exceptId){
+  const hash=await hashPin(pin);
+  return emps.some(e=>e.id!==exceptId&&(e.pinHash===hash||String(e.pin||'')===pin));
+}
+async function addEmp(){
+  if(!isAdmin())return;
+  const name=$('newName').value.trim(),pin=$('newPin').value.trim();
+  if(!name||!validPin(pin))return alert('أدخل الاسم ورقماً سرياً من 4 إلى 6 أرقام');
+  if(await pinAlreadyUsed(pin))return alert('الرقم السري مستخدم');
+  await saveWrite(db.collection('employees').add({name,pinHash:await hashPin(pin),role:'worker',active:true,boundPhoneUUID:null,perms:readPerms('q'),createdAt:Date.now()}));
+  $('newName').value=$('newPin').value='';
+  alert(savedMessage('✅ تمت الإضافة، وأنت في الإدارة'));
+}
+function openEditEmp(id){
+  const e=emps.find(x=>x.id===id);if(!e)return;
+  editId=id;$('editName').value=e.name;$('editPin').value='';$('editActive').value=e.active===false?'false':'true';
+  $('editPerms').innerHTML=permCheckboxes('eq',e.perms||{});
+  showEl('editBox');
+}
+function closeEdit(){hide('editBox');editId=null}
+async function saveEditEmp(){
+  if(!isAdmin()||!editId)return;
+  const pin=$('editPin').value.trim();
+  if(pin&&!validPin(pin))return alert('الرقم السري من 4 إلى 6 أرقام');
+  if(pin&&await pinAlreadyUsed(pin,editId))return alert('الرقم السري مستخدم');
+  const update={name:$('editName').value.trim(),active:$('editActive').value==='true',perms:readPerms('eq')};
+  if(pin){update.pinHash=await hashPin(pin);update.pin=firebase.firestore.FieldValue.delete()}
+  await saveWrite(db.collection('employees').doc(editId).update(update));
+  closeEdit();alert(savedMessage('✅ تم التعديل، وأنت في الإدارة'));
+}
+async function toggleEmp(id){
+  const e=emps.find(x=>x.id===id);
+  if(!e||e.role==='admin')return;
+  if(confirm((e.active===false?'تشغيل ':'إيقاف ')+e.name+'؟')){
+    await saveWrite(db.collection('employees').doc(id).update({active:e.active===false}));
+    alert(savedMessage('✅ تم، وأنت في الإدارة'));
+  }
+}
+function renderEmp(){
+  if(!isAdmin()){$('empList').innerHTML='';return}
+  $('empList').innerHTML=emps.map(e=>{
+    const on=navigator.onLine&&presence.some(o=>o.name===e.name&&Date.now()-Number(o.lastSeen||0)<90000),stop=e.active===false;
+    return '<div class="card" style="'+(stop?'opacity:.7':'')+'">'+(on&&!stop?'🟢':'⚪')+' <b>'+esc(e.name)+'</b> • '+(e.role==='admin'?'👑 مدير':'موظف')+' • '+(stop?'⛔ موقوف':on?'أونلاين':'أوفلاين')+'<div style="display:flex;gap:6px;margin-top:8px"><button onclick="openEditEmp(\''+e.id+'\')" style="flex:1;padding:10px;border:0;border-radius:10px;background:#2563EB;color:#fff;font-weight:900">✏️ تعديل</button>'+(e.role!=='admin'?'<button onclick="toggleEmp(\''+e.id+'\')" style="flex:1;padding:10px;border:0;border-radius:10px;background:'+(stop?'#22C55E':'#F97316')+';color:#fff;font-weight:900">'+(stop?'✅ تشغيل':'⛔ إيقاف')+'</button>':'')+'</div>'+(e.role!=='admin'?'<div style="display:flex;gap:6px;margin-top:6px"><button onclick="unbindEmp(\''+e.id+'\')" style="flex:1;padding:8px;border:0;border-radius:10px;background:#4C1D95;color:#fff">🔓 فك ربط</button><button onclick="deleteEmp(\''+e.id+'\')" style="flex:1;padding:8px;border:0;border-radius:10px;background:#DC2626;color:#fff">🗑️ حذف</button></div>':'')+'</div>';
+  }).join('');
+}
+async function unbindEmp(id){await saveWrite(db.collection('employees').doc(id).update({boundPhoneUUID:null}));alert(savedMessage('✅ تم فك الربط'))}
+function deleteEmp(id){if(confirm('حذف الموظف؟'))saveWrite(db.collection('employees').doc(id).delete()).catch(()=>{})}
+
+async function backup(){
+  const json=JSON.stringify({washes,packages});
+  try{
+    const file=new File([json],'backup-'+today()+'.json',{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}
+  }catch(e){}
+  $('backupBox').style.display='block';$('backupTxt').value=json;
+}
+function copyB(){$('backupTxt').select();if(navigator.clipboard)navigator.clipboard.writeText($('backupTxt').value);alert('✅ تم النسخ')}
+async function importData(data){
+  if(!isAdmin()||!confirm('استيراد واستبدال البيانات؟'))return;
+  const washData=Array.isArray(data)?data:[STRIPPED]
+  const packageData=Array.isArray(data)?[]:(data.packages||[]);
+  const batch=db.batch();
+  washData.forEach(w=>{const id=String(w.id||db.collection('washes').doc().id);batch.set(db.collection('washes').doc(id),{...w,id})});
+  packageData.forEach(p=>{const id=String(p.id||db.collection('packages').doc().id);batch.set(db.collection('packages').doc(id),{...p,id})});
+  await saveWrite(batch.commit());
+  alert(savedMessage('✅ تم الاستيراد'));
+}
+function impFile(ev){const r=new FileReader();r.onload=()=>{try{importData(JSON.parse(r.result))}catch(e){alert('ملف غير صحيح')}};r.readAsText(ev.target.files[0])}
+function impPaste(){
+  const t=$('pasteBox').value.trim();
+  try{importData(JSON.parse(t))}catch(e){
+    try{importData(JSON.parse(t.slice(t.indexOf('['),t.lastIndexOf(']')+1)))}
+    catch(e2){alert('نسخة غير مكتملة')}
+  }
+}
+
+function heartbeat(){
+  if(myEmp&&navigator.onLine){
+    db.collection('presence').doc(deviceId).set({name:myEmp.name,lastSeen:Date.now()},{merge:true}).catch(()=>{});
+  }
+}
+function startPresence(){
+  heartbeat();
+  if(presenceStarted)return;
+  presenceStarted=true;
+  setInterval(heartbeat,20000);
+  db.collection('presence').onSnapshot(s=>{presence=s.docs.map(d=>d.data());renderPresence();renderEmp()},()=>{});
+  setInterval(renderPresence,30000);
+}
+function loadEmployees(){
+  db.collection('employees').onSnapshot({includeMetadataChanges:true},s=>{
+    emps=s.docs.map(d=>({id:d.id,...d.data()}));
+    if(!emps.length){hide('pinBox');showEl('setupBox')}
+    else if(!myEmp){hide('setupBox');showEl('pinBox')}
+    renderEmp();
+  },()=>{updateSyncStatus()});
+}
+function loadWashes(){
+  db.collection('washes').orderBy('createdAt').onSnapshot({includeMetadataChanges:true},s=>{
+    hasPendingWrites=s.metadata.hasPendingWrites;
+    washes=s.docs.map(d=>{
+      const w=d.data();
+      if(w.paidAmount==null){w.paidAmount=String(w.pay||'').includes('آجل')?0:Number(w.amount||0);w.remaining=Number(w.amount||0)-w.paidAmount}
+      w.settlements=Array.isArray(w.settlements)?w.settlements:(w.paidAmount?[{amount:w.paidAmount,date:w.date,method:w.pay}]:[]);
+      w.cashAmount=0;w.bankAmount=0;
+      w.settlements.forEach(x=>{if(x.method==='بنك')w.bankAmount+=Number(x.amount||0);else w.cashAmount+=Number(x.amount||0)});
+      return w;
+    });
+    updateSyncStatus();
+    render();
+  },()=>{updateSyncStatus()});
+}
+function loadPackages(){
+  db.collection('packages').orderBy('createdAt').onSnapshot({includeMetadataChanges:true},s=>{
+    if(s.metadata.hasPendingWrites)hasPendingWrites=true;
+    packages=s.docs.map(d=>({id:d.id,...d.data()}));
+    updateSyncStatus();
+    render();
+  },()=>{updateSyncStatus()});
+}
+setInterval(()=>{if(today()!==currentDay){currentDay=today();render();alert('🌙 يوم جديد بتوقيت الإمارات، العداد اتصفر')}},60000);
+$('langBtn').textContent=lang==='ar'?'EN':'عربي';
+document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+renderPlateCats();
+updateSyncStatus();
+
+db.enablePersistence({synchronizeTabs:true})
+  .catch(()=>{})
+  .finally(()=>{
+    loadEmployees();
+    loadWashes();
+    loadPackages();
+  });
+</script>
+</body>
+</html>
